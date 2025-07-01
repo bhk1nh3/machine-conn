@@ -5,7 +5,7 @@
 # http://bios.intranet.bosch.com/bioslv4.txt
 
 #
-# GitHub workflow for the automatic MWS XML pipeline build and deployment to
+# GitHub workflow for the automatic MACHINE CONNECTIVITY pipeline build and deployment to
 # our different Databricks workspaces hosted on Microsoft Azure.
 #
 
