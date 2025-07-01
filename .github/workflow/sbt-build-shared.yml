@@ -18,6 +18,7 @@ on:
   push:
     branches:
       - main
+      - 'feature/**'
   pull_request:
     types:
       - opened
@@ -37,7 +38,7 @@ jobs:
     # Calling the required workflow
     uses: bios-asc/de-shared-workflows/.github/workflows/sbt-common-build.yml@v0.2.0
     with:
-      publish_snapshot: 'false'
+      publish_snapshot: 'true'
     # Sets permissions for the workflow
     permissions:
       contents: write
