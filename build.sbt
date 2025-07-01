@@ -37,19 +37,10 @@ lazy val core = (project in file("."))
     packageSettings
   )
   .aggregate(
-    machineCommons,
     curvedataGeneric
   )
 
-lazy val machineCommons = (project in file("machine-commons"))
-  .settings(
-    name := "machine-commons",
-    // if we have fat jar we can use this otherwise it has to be published
-    // publishArtifact := false,
-    buildSettings,
-    pipelineSettings,
-    packageSettings
-  )
+
 
 lazy val curvedataGeneric = (project in file("curvedata-generic"))
   .settings(
@@ -57,7 +48,4 @@ lazy val curvedataGeneric = (project in file("curvedata-generic"))
     buildSettings,
     pipelineSettings,
     packageSettings
-  )
-  .dependsOn(
-    machineCommons
   )
