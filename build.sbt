@@ -29,7 +29,7 @@ enablePlugins(
 // TODO: change this
 lazy val core = (project in file("."))
   .settings(
-    name := "mes-pipelines",
+    name := "machine-conn-pipelines",
     publishArtifact := false,
     buildSettings,
     pipelineSettings,
