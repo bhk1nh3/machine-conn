@@ -1,5 +1,0 @@
-[debug] > Exec(compile, None, None)
-[debug] Evaluating tasks: curvedataGeneric / Compile / compile, Compile / compile
-[debug] Running task... Cancel: Signal, check cycles: false, forcegc: true
-[success] Total time: 7 s, completed Jul 1, 2025, 3:24:24 PM
-[debug] > Exec(idea-shell, None, None)
