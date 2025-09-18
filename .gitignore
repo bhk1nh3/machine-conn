@@ -1,0 +1,67 @@
+# IDE
+.idea
+.venv
+.vscode
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+jobs/__pycache__/
+*.py[cod]
+project/target/*
+project/project/*
+target/*
+**/target/*
+# sbt
+.bsp
+
+# Code coverage
+.coverage
+html
+htmlcov
+
+# Pytest
+.pytest_cache
+tests/.pytest_cache
+tests/html
+tests/htmlcov
+tests/.coverage
+tests/mypy-report
+
+# Spark
+jobs/spark-warehouse/
+jobs/metastore_db/
+
+# Distribution / packaging
+bin/
+build/
+develop-eggs/
+dist/
+eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+*.egg-info/
+.installed.cfg
+*.egg
+*.ipynb
+*egg-info*
+.eggs
+*.pyc
+build
+dist
+
+# Unit test / coverage reports
+.tox/
+.coverage
+.cache
+nosetests.xml
+coverage.xml
+
+# spark specifics
+derby.log
+metastore_db/
+
+# sbt
+.sbtops
