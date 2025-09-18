@@ -1,0 +1,67 @@
+# Copyright (c) 2025 Robert Bosch GmbH and its subsidiaries.
+# This program and the accompanying materials are made available under
+# the terms of the Bosch Internal Open Source License v4
+# which accompanies this distribution, and is available at
+# http://bios.intranet.bosch.com/bioslv4.txt
+
+#
+# GitHub workflow for the automatic MACHINE CONNECTIVITY pipeline build and deployment to
+# our different Databricks workspaces hosted on Microsoft Azure.
+#
+
+# Name of the workflow which appears also as batch designator
+name: 'MACHINE CONNECTIVITY Pipelines - sbt CI workflow'
+
+# Controls when the workflow will run
+on:
+  # Triggers the workflow on push or pull request events
+  push:
+    branches:
+      - main
+  pull_request:
+    types:
+      - opened
+      - reopened
+      - synchronize
+      - closed
+    branches:
+      - develop
+      - main
+
+# Multiple jobs are executed in parallel per default
+jobs:
+  # This job calls the basic build steps carried for SBT project defined here:
+  # https://github.boschdevcloud.com/bios-asc/de-shared-workflows
+  call-sbt-common-build:
+    name: 'Call SBT common build, test and publish'
+    # Calling the required workflow
+    uses: bios-asc/de-shared-workflows/.github/workflows/sbt-common-build.yml@v0.2.0
+    with:
+      publish_snapshot: 'false'
+    # Sets permissions for the workflow
+    permissions:
+      contents: write
+    # Inheriting secrets from the referred repository
+    secrets: inherit
+
+  # This job calls the docs and GitHub pages publishing and release process
+  call-shared-sbt-gh-build:
+    name: 'Shared (Pre)release workflow'
+    # Defining on which branches this job needs to run
+    if: ${{ github.ref == 'refs/heads/develop' || github.ref == 'refs/heads/main' }}
+    # Defining it depends on another workflow
+    needs: call-sbt-common-build
+    # Calling out the required workflow file
+    uses: bios-asc/de-shared-workflows/.github/workflows/sbt-gh-pages.yml@v0.2.0
+    # Sets permissions for the workflow
+    permissions:
+      actions: write
+      checks: write
+      contents: write
+      pages: write
+      id-token: write
+      packages: write
+      security-events: write
+      pull-requests: write
+    # Inheriting secrets form the referred repository
+    secrets: inherit
