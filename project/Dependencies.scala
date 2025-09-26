@@ -23,7 +23,7 @@ object Dependencies {
 
   val coreDependencies: Seq[ModuleID] = Seq(
     // TODO: Remove the snapshot dependency and add released version
-    "com.bosch.asc" % "vasapi_2.12" % "2.1.0",
+    "com.bosch.asc" % "vasapi_2.12" % "2.1.2",
     "org.apache.spark" %% "spark-core" % sparkVersion,
     "org.apache.spark" %% "spark-sql" % sparkVersion,
     "org.apache.spark" %% "spark-streaming" % sparkVersion,
@@ -53,7 +53,8 @@ object Dependencies {
   val testDependencies: Seq[ModuleID] = Seq(
     "org.mockito" %% "mockito-scala" % "1.17.37" % Test,
     "com.holdenkarau" %% "spark-testing-base" % s"${sparkVersion}_2.0.1" % Test,
-    "org.scalatest" %% "scalatest" % "3.2.19" % Test
+    "org.scalatest" %% "scalatest" % "3.2.19" % Test,
+    "io.delta" %% "delta-spark" % "3.3.1" % Test
   )
 
 }

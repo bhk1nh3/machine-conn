@@ -23,18 +23,26 @@ enablePlugins(
   ParadoxSitePlugin,
   ScalaUnidocPlugin,
   ScoverageSbtPlugin,
-  ScalafixPlugin
+  ScalafixPlugin,
+  CustomTasks
 )
 
 // TODO: change this
 lazy val core = (project in file("."))
   .settings(
     name := "machine-conn-pipelines",
-    publishArtifact := false,
+    // publish fat jar for deployment
+    addArtifact(assembly / artifact, assembly),
     buildSettings,
     pipelineSettings,
     paradoxSettings,
     packageSettings
+  )
+  .enablePlugins(
+    CustomTasks
+  )
+  .dependsOn(
+    curvedataGeneric
   )
   .aggregate(
     curvedataGeneric
@@ -45,6 +53,8 @@ lazy val core = (project in file("."))
 lazy val curvedataGeneric = (project in file("curvedata-generic"))
   .settings(
     name := "curvedata-generic-pipeline",
+    publishArtifact := false,
+    assembly / mainClass := Some(s"$organization.curvedata.CurvedataGeneric"),
     buildSettings,
     pipelineSettings,
     packageSettings

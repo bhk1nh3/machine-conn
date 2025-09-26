@@ -35,7 +35,7 @@ jobs:
   call-sbt-common-build:
     name: 'Call SBT common build, test and publish'
     # Calling the required workflow
-    uses: bios-asc/de-shared-workflows/.github/workflows/sbt-common-build.yml@v0.2.0
+    uses: bios-asc/de-shared-workflows/.github/workflows/sbt-common-build.yml@v0.2.2
     with:
       publish_snapshot: 'false'
     # Sets permissions for the workflow
@@ -52,7 +52,7 @@ jobs:
     # Defining it depends on another workflow
     needs: call-sbt-common-build
     # Calling out the required workflow file
-    uses: bios-asc/de-shared-workflows/.github/workflows/sbt-gh-pages.yml@v0.2.0
+    uses: bios-asc/de-shared-workflows/.github/workflows/sbt-gh-pages.yml@v0.2.2
     # Sets permissions for the workflow
     permissions:
       actions: write
@@ -64,4 +64,106 @@ jobs:
       security-events: write
       pull-requests: write
     # Inheriting secrets form the referred repository
+    secrets: inherit
+
+  # Prepare the content for the Databricks pipeline deployment
+  prepare-databricks-pipeline-deployment:
+    name: 'Prepare Databricks pipeline deployment'
+    # Set GitHub token permissions needed for the preparation steps
+    permissions:
+      contents: read
+    # Use a defined Linux runner with external connections
+    runs-on: [ raas-external-small ]
+    # Run after the successful SBT pipeline artifact build
+    needs: call-sbt-common-build
+    # Set the default shell to "Bash" for all runs
+    defaults:
+      run:
+        shell: bash
+    # Set job scoped environmental variables
+    env:
+      DEPLOYMENT_BUNDLE_PATH: curvedata-generic/conf/map/deploy
+      DEPLOYMENT_CONFIG_FILE: databricks-deployment-properties.json
+    # Define job outputs
+    outputs:
+      deployment_bundle_path: ${{ steps.set-variables.outputs.deployment_bundle_path }}
+      deployment_matrix: ${{ steps.set-variables.outputs.deployment_matrix }}
+      pipeline_artifacts: ${{ steps.set-variables.outputs.pipeline_artifacts }}
+      run_deployment: ${{ steps.set-variables.outputs.cleanup_deployment != 'true' }}
+    # Iterative execution of the preparation steps
+    steps:
+      # Checks-out your repository under $GITHUB_WORKSPACE
+      - name: 'Checkout repository'
+        # Current version is v4.2.2
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          sparse-checkout: ${{ env.DEPLOYMENT_BUNDLE_PATH }}
+          sparse-checkout-cone-mode: true
+      # Derive Databricks pipeline environment variables
+      - name: 'Derive environment variables'
+        run: |
+          if [ "$GITHUB_BASE_REF" == 'develop' -a "${GITHUB_HEAD_REF:0:8}" == 'feature/' ]; then
+            printf 'DEPLOYMENT_TARGET=development\n' \
+              >> "$GITHUB_ENV"
+            if [ "${{ github.event.action }}" == 'closed' ]; then
+              printf 'CLEANUP_DEPLOYMENT=true\n' \
+                >> "$GITHUB_ENV"
+            fi
+          elif [ "$GITHUB_BASE_REF" == 'main' -a "${GITHUB_HEAD_REF:0:8}" == 'release/' ]; then
+            printf 'DEPLOYMENT_TARGET=quality-assurance\n' \
+              >> "$GITHUB_ENV"
+            if [ "${{ github.event.action }}" == 'closed' ]; then
+              printf 'CLEANUP_DEPLOYMENT=true\n' \
+                >> "$GITHUB_ENV"
+            fi
+          elif [ "$GITHUB_REF_NAME" == 'main' ]; then
+            printf 'DEPLOYMENT_TARGET=production\n' \
+              >> "$GITHUB_ENV"
+          else
+            printf '::error %sThe head branch (%s) is misconfigured for Databricks deployments!\n' \
+              "title=Wrong Pull Request Setup::" "$GITHUB_HEAD_REF"
+            exit 1
+          fi
+      # Set Databricks pipeline deployment variables
+      - name: 'Set deployment variables'
+        id: set-variables
+        working-directory: ${{ env.DEPLOYMENT_BUNDLE_PATH }}
+        run: |
+          printf 'deployment_bundle_path=%s\n' "$DEPLOYMENT_BUNDLE_PATH" \
+            >> "$GITHUB_OUTPUT"
+          printf 'deployment_matrix=%s\n' \
+            "$(jq -c --arg target "$DEPLOYMENT_TARGET" \
+            '.bundle_targets[$target].deployment_matrix' "$DEPLOYMENT_CONFIG_FILE")" \
+            >> "$GITHUB_OUTPUT"
+          printf 'pipeline_artifacts=["%s"]\n' \
+            "${{ needs.call-sbt-common-build.outputs.artifact_url }}" \
+            >> "$GITHUB_OUTPUT"
+          printf 'cleanup_deployment=%s\n' "${CLEANUP_DEPLOYMENT:-false}" \
+            >> "$GITHUB_OUTPUT"
+
+  # Call the workflow containing the Databricks pipeline deployment steps
+  call-databricks-pipeline-deployment:
+    name: 'Call Databricks pipeline deployment'
+    uses: bios-asc/imagen/.github/workflows/shared-databricks-pipeline-deployment.yml@release/v2.1.0
+    needs: prepare-databricks-pipeline-deployment
+    permissions:
+      contents: read
+    strategy:
+      matrix:
+        ${{ fromJSON(needs.prepare-databricks-pipeline-deployment.outputs.deployment_matrix) }}
+      fail-fast: true
+      max-parallel: 3
+    concurrency:
+      group: ${{ format('{0}/{1}/{2}/{3}', github.repository, github.ref, github.workflow, matrix.environment) }}
+      cancel-in-progress: false
+    with:
+      environment: ${{ matrix.environment }}
+      bundle_path:
+        ${{ needs.prepare-databricks-pipeline-deployment.outputs.deployment_bundle_path }}
+      pipeline_artifacts:
+        ${{ needs.prepare-databricks-pipeline-deployment.outputs.pipeline_artifacts }}
+      run_deployment:
+        ${{ needs.prepare-databricks-pipeline-deployment.outputs.run_deployment == 'true' }}
+      cleanup_deployment:
+        ${{ needs.prepare-databricks-pipeline-deployment.outputs.run_deployment != 'true' }}
     secrets: inherit

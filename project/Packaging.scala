@@ -32,14 +32,38 @@ object Packaging {
       art.withClassifier(Some("assembly"))
     },
 
-    // avoid errors due to duplicate files in assembly
+    /*
+    * This is a custom merge strategy for the assembly plugin.
+    * It defines how to handle conflicts when merging files during building a fat jar.
+    * see: https://github.com/sbt/sbt-assembly#merge-strategy &
+    * https://stackoverflow.com/questions/25144484/sbt-assembly-deduplication-found-error
+    *
+    * Apart from conflicting files in META-INF and module-info.class (introduced by shared dependencies),
+    * conflicts could arise if:
+    *   - multiple subprojects depend on another subproject, that subproject's resources can cause conflicts
+    *       --> MergeStrategy.first or last are appropriate (keep only one version, since they are all the same)
+    *   - multiple subprojects contain resources with the same name, e.g., subproject1/resources/test1.txt & subproject1/resources/test1.txt
+    *       --> either change path to resources or use appropriate merge strategy (if file content is different, first or last might not be appropriate)
+     */
     assembly / assemblyMergeStrategy := {
+      // handle conflicting classes & packages
       case PathList("META-INF", xs*) => MergeStrategy.discard
       case x if x.endsWith("module-info.class") => MergeStrategy.discard
+
+      // for all other files, keep default merging strategy
       case x =>
         val oldStrategy = (assembly / assemblyMergeStrategy).value
         oldStrategy(x)
     },
+
+    /*
+    adjust the name of the assembly jar such that it fits the versioning scheme used by sbt publish.
+    this is to guarantee that `show assembly / assemblyJarName`
+    returns exactly the same name as the published artifact
+    */
+
+    assembly / assemblyJarName :=
+      s"${name.value}_${scalaBinaryVersion.value}-${version.value}-assembly.jar",
 
     /** Publish configuration
      *
