@@ -3,9 +3,7 @@
 @@@ index
 
 * [Overview](overview.md)
-* [Getting Started](getting-started.md)
 * [Further Resources](furtherresources.md)
-* [Release Notes](release-notes.md)
 
 @@@
 
