@@ -23,7 +23,7 @@ object Dependencies {
 
   val coreDependencies: Seq[ModuleID] = Seq(
     // TODO: Remove the snapshot dependency and add released version
-    "com.bosch.asc" % "vasapi_2.12" % "2.1.0",
+    "com.bosch.asc" % "vasapi_2.12" % "2.1.2",
     "org.apache.spark" %% "spark-core" % sparkVersion,
     "org.apache.spark" %% "spark-sql" % sparkVersion,
     "org.apache.spark" %% "spark-streaming" % sparkVersion,
