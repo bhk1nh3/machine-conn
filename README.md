@@ -15,6 +15,7 @@
 * [License](#license)
 * [How to use it](#use)
 * [How to build and test it](#build)
+* [Coverage Data](#coveragedata)
 * [How to contribute](#contribute)
 * [Used 3rd party Licenses](#licenses)
 * [Used encryption](#encryption)
@@ -23,7 +24,7 @@
 ## <a name="about">About</a>
 
 This repository includes data pipelines that transfer machine connectivity data to the Manufacturing Analytics Platform (MAP).
-Machine data is handled in a standardized way as defined in [this concept](https://inside-docupedia.bosch.com/confluence/display/AEProjectHouseDesignTest/%28machine-conn%29+high-level+design).
+Find more info in the [documentation](https://pages.github.boschdevcloud.com/bios-asc/machine-conn-pipelines/).
 
 ## <a name="maintainers">Maintainers</a>
 
@@ -41,12 +42,18 @@ Machine data is handled in a standardized way as defined in [this concept](https
 
 ## <a name="use">How to use it</a>
 
-[] to be added
+Refer to the [documentation](https://pages.github.boschdevcloud.com/bios-asc/machine-conn-pipelines/)
 
 ## <a name="build">How to build and test it</a>
 
 This application is an sbt project and can be built, tested and published using sbt. For details on how to set up and use
 sbt we refer to the sbt documentation and our internal [sbt configuration guidelines](https://inside-docupedia.bosch.com/confluence/display/AEProjectHouseDesignTest/Setting+up+a+Scala+development+environment).
+
+## <a name="coveragedata">Code Coverage</a>
+
+a code coverage report of this repository can be accessed here:
+
+:eight_spoked_asterisk: [Current code coverage](https://pages.github.boschdevcloud.com/bios-asc/machine-conn-pipelines/code-coverage-results.html)
 
 ## <a name="contribute">How to contribute</a>
 
@@ -55,9 +62,7 @@ users can make contributions to the contents of this repository.
 
 ## <a name="licenses">Used 3rd party Licenses</a>
 
-| Software                                                         | License                                                                            |
-|------------------------------------------------------------------|------------------------------------------------------------------------------------|
-| [Vasapi](https://github.boschdevcloud.com/bios-asc/vasapi) 	   | [BIOSL v4](https://github.boschdevcloud.com/bios-asc/vasapi/blob/main/LICENSE.txt) |
+You can find a complete list of used 3rd party components (incl. OSS components) in the [docs](https://pages.github.boschdevcloud.com/bios-asc/machine-conn-pipelines/machine-conn-pipelines-licenses.html).
 
 ## <a name="encryption">Used encryption</a>
 

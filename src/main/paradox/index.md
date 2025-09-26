@@ -1,0 +1,10 @@
+# Machine Connectivity Pipelines
+
+@@@ index
+
+* [Overview](overview.md)
+* [Further Resources](furtherresources.md)
+
+@@@
+
+Welcome to the Machine Connectivity Pipeline documentation. Use the menu on the left to explore the various sections and resources.
