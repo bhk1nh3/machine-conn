@@ -22,7 +22,7 @@
 
 ## <a name="about">About</a>
 
-This repository contains a app named curvedata generic data pipelines handling standard machine data provided by the machine connectivity converter at ME.
+This repository includes an application called CurveData, which manages generic data pipeline for handling standard machine data provided by the machine connectivity converter at ME.
 
 ## <a name="maintainers">Maintainers</a>
 
