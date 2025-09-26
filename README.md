@@ -22,7 +22,8 @@
 
 ## <a name="about">About</a>
 
-This repository includes an application called CurveData, which manages generic data pipeline for handling standard machine data provided by the machine connectivity converter at ME.
+This repository includes data pipelines that transfer machine connectivity data to the Manufacturing Analytics Platform (MAP).
+Machine data is handled in a standardized way as defined in [this concept](https://inside-docupedia.bosch.com/confluence/display/AEProjectHouseDesignTest/%28machine-conn%29+high-level+design).
 
 ## <a name="maintainers">Maintainers</a>
 
@@ -45,7 +46,7 @@ This repository includes an application called CurveData, which manages generic 
 ## <a name="build">How to build and test it</a>
 
 This application is an sbt project and can be built, tested and published using sbt. For details on how to set up and use
-sbt we refer to the sbt documentation and our internal sbt configuration guidelines.
+sbt we refer to the sbt documentation and our internal [sbt configuration guidelines](https://inside-docupedia.bosch.com/confluence/display/AEProjectHouseDesignTest/Setting+up+a+Scala+development+environment).
 
 ## <a name="contribute">How to contribute</a>
 
@@ -56,7 +57,7 @@ users can make contributions to the contents of this repository.
 
 | Software                                                         | License                                                                            |
 |------------------------------------------------------------------|------------------------------------------------------------------------------------|
-| [Bosch Vasapi](https://github.boschdevcloud.com/bios-asc/vasapi) | [BIOSL v4](https://github.boschdevcloud.com/bios-asc/vasapi/blob/main/LICENSE.txt) |
+| [Vasapi](https://github.boschdevcloud.com/bios-asc/vasapi) 	   | [BIOSL v4](https://github.boschdevcloud.com/bios-asc/vasapi/blob/main/LICENSE.txt) |
 
 ## <a name="encryption">Used encryption</a>
 
