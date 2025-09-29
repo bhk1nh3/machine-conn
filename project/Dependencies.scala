@@ -36,7 +36,9 @@ object Dependencies {
     "org.mockito" %% "mockito-scala" % "2.0.0" % Test,
     "com.holdenkarau" %% "spark-testing-base" % s"${sparkVersion}_2.0.1" % Test,
     "org.scalatest" %% "scalatest" % "3.2.19" % Test,
-    "io.delta" %% "delta-spark" % "3.3.1" % Test
+    "io.delta" %% "delta-spark" % "3.3.1" % Test,
+    "org.apache.iceberg" %% s"iceberg-spark-runtime-${sparkVersionPrefix}" % icebergVersion % Test,
+    "org.apache.spark" %% "spark-sql-kafka-0-10" % sparkVersion % Test
   )
 
 }
