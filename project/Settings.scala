@@ -38,7 +38,7 @@ object Settings {
      * scalacOptions in doc: scala compiler options for scaladoc creation
      *
      */
-    scalaVersion := "2.12.18", //Change also in Dependencies.scala
+    scalaVersion := "2.13.16", //Change also in Dependencies.scala
     scalacOptions := Seq(
       // warnings are reported as errors
       "-Xfatal-warnings",
@@ -52,8 +52,7 @@ object Settings {
       "-Xmacro-settings:materialize-derivations",
       "-Ywarn-dead-code",
       "-Ywarn-numeric-widen",
-      "-Ywarn-value-discard",
-      "-Ywarn-adapted-args"
+      "-Ywarn-value-discard"
     ),
     Compile / doc / scalacOptions := Seq(
       "-diagrams",

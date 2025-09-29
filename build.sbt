@@ -11,7 +11,6 @@ import Packaging.packageSettings
 import Settings.*
 
 lazy val buildSettings = Seq(
-  scalaVersion := "2.12.15",
   organization := "com.bosch.asc.pipelines",
   semanticdbEnabled := true,
   semanticdbVersion := scalafixSemanticdb.revision
@@ -27,7 +26,6 @@ enablePlugins(
   CustomTasks
 )
 
-// TODO: change this
 lazy val core = (project in file("."))
   .settings(
     name := "machine-conn-pipelines",
@@ -47,8 +45,6 @@ lazy val core = (project in file("."))
   .aggregate(
     curvedataGeneric
   )
-
-
 
 lazy val curvedataGeneric = (project in file("curvedata-generic"))
   .settings(
