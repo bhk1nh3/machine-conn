@@ -20,13 +20,13 @@ resources:
         - task_key: Setup_curve_data_Pipeline_Functions
           description: Create or update all related Curve Data pipeline functions.
           libraries:
-            - jar: ../artifacts/curvedata-generic-pipeline_*-assembly.jar
+            - jar: ../artifacts/machine-conn-pipelines_*-assembly.jar
           spark_jar_task:
             main_class_name: com.bosch.asc.pipelines.curvedata.CurvedataGeneric
             parameters: [
               map/init.functions.application.conf
             ]
-          job_cluster_key: dbw-jc-dbr-15-4lts-sn
+          job_cluster_key: dbw-jc-dbr-16-4lts-sn
           health:
             rules:
               - metric: RUN_DURATION_SECONDS
@@ -37,13 +37,13 @@ resources:
           depends_on:
             - task_key: Setup_curve_data_Pipeline_Functions
           libraries:
-            - jar: ../artifacts/curvedata-generic-pipeline_*-assembly.jar
+            - jar: ../artifacts/machine-conn-pipelines_*-assembly.jar
           spark_jar_task:
             main_class_name: com.bosch.asc.pipelines.curvedata.CurvedataGeneric
             parameters: [
               map/init.tables.application.conf
             ]
-          job_cluster_key: dbw-jc-dbr-15-4lts-sn
+          job_cluster_key: dbw-jc-dbr-16-4lts-sn
           health:
             rules:
               - metric: RUN_DURATION_SECONDS
@@ -55,13 +55,13 @@ resources:
             - task_key: Setup_curve_data_Pipeline_Tables
           run_if: ALL_SUCCESS
           libraries:
-            - jar: ../artifacts/curvedata-generic-pipeline_*-assembly.jar
+            - jar: ../artifacts/machine-conn-pipelines_*-assembly.jar
           spark_jar_task:
             main_class_name: com.bosch.asc.pipelines.curvedata.CurvedataGeneric
             parameters: [
               map/init.views.application.conf
             ]
-          job_cluster_key: dbw-jc-dbr-15-4lts-sn
+          job_cluster_key: dbw-jc-dbr-16-4lts-sn
           health:
             rules:
               - metric: RUN_DURATION_SECONDS
@@ -73,13 +73,13 @@ resources:
             - task_key: Setup_curve_data_Pipeline_Views
           run_if: ALL_SUCCESS
           libraries:
-            - jar: ../artifacts/curvedata-generic-pipeline_*-assembly.jar
+            - jar: ../artifacts/machine-conn-pipelines_*-assembly.jar
           spark_jar_task:
             main_class_name: com.bosch.asc.pipelines.curvedata.CurvedataGeneric
             parameters: [
               map/init.settings.application.conf
             ]
-          job_cluster_key: dbw-jc-dbr-15-4lts-sn
+          job_cluster_key: dbw-jc-dbr-16-4lts-sn
           health:
             rules:
               - metric: RUN_DURATION_SECONDS
@@ -93,9 +93,9 @@ resources:
           run_job_task:
             job_id: ${resources.jobs.machine-conn-pipeline-stream.id}
       job_clusters:
-        - job_cluster_key: dbw-jc-dbr-15-4lts-sn
+        - job_cluster_key: dbw-jc-dbr-16-4lts-sn
           new_cluster:
-            spark_version: 15.4.x-scala2.12
+            spark_version: 16.4.x-scala2.13
             spark_env_vars:
               DATABRICKS_CATALOG_NAME: ${var.DATABRICKS_CATALOG_NAME}
               DATABRICKS_BUNDLE_NAME: ${bundle.name}
@@ -123,18 +123,18 @@ resources:
         - task_key: Curve_Data_Pipeline_Stream_Landing_2_Raw
           description: Streaming pipeline processing Curve Data from landing topics to the tables in the raw layers.
           libraries:
-            - jar: ../artifacts/curvedata-generic-pipeline_*-assembly.jar
+            - jar: ../artifacts/machine-conn-pipelines_*-assembly.jar
           spark_jar_task:
             main_class_name: com.bosch.asc.pipelines.curvedata.CurvedataGeneric
             parameters: [
               map/process.tables.application.conf
             ]
-          job_cluster_key: dbw-jc-dbr-15-4lts-xs
+          job_cluster_key: dbw-jc-dbr-16-4lts-xs
           timeout_seconds: ${var.databricks_task_timeout}
       job_clusters:
-        - job_cluster_key: dbw-jc-dbr-15-4lts-xs
+        - job_cluster_key: dbw-jc-dbr-16-4lts-xs
           new_cluster:
-            spark_version: 15.4.x-scala2.12
+            spark_version: 16.4.x-scala2.13
             spark_env_vars:
               DATABRICKS_CATALOG_NAME: ${var.DATABRICKS_CATALOG_NAME}
               DATABRICKS_BUNDLE_NAME: ${bundle.name}
