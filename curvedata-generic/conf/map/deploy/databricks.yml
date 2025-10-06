@@ -40,7 +40,7 @@ variables:
 # These are the default workspace settings
 workspace:
   root_path: /Workspace/Users/${workspace.current_user.userName}/bundles/${bundle.name}
-  artifact_path: /Volumes/${var.DATABRICKS_CATALOG_NAME}/x_ppl/machine_conn/curvedata_generic/${bundle.name}/artifacts
+  artifact_path: /Volumes/${var.DATABRICKS_CATALOG_NAME}/x_ppl/machine-config/curvedata_generic/${bundle.name}/artifacts
 
 # These are the permissions to apply to experiments, jobs, models, and pipelines defined
 # in the "resources" mapping.
