@@ -91,7 +91,7 @@ resources:
             - task_key: Configure_curve_data_Pipeline_Properties
           run_if: ALL_SUCCESS
           run_job_task:
-            job_id: ${resources.jobs.machine-conn-pipeline-stream.id}
+            job_id: ${resources.jobs.curvedata-generic-pipeline-stream.id}
       job_clusters:
         - job_cluster_key: dbw-jc-dbr-16-4lts-sn
           new_cluster:
