@@ -27,7 +27,7 @@
         }
       },
       "cleanup_volume_paths": [
-        "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine_conn/curvedata_generic/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR"
+        "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/curvedata_generic/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR"
       ]
     },
     "quality-assurance": {
@@ -56,7 +56,7 @@
         }
       },
       "cleanup_volume_paths": [
-        "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine_conn/curvedata_generic/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR"
+        "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/curvedata_generic/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR"
       ]
     },
     "production": {
