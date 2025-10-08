@@ -1,0 +1,263 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CURVEDATA",
+  "type": "object",
+  "properties": {
+    "table": {
+      "type": "string"
+    },
+    "op_type": {
+      "type": "string"
+    },
+    "op_ts": {
+      "type": "string"
+    },
+    "current_ts": {
+      "type": "string"
+    },
+    "pos": {
+      "type": "string"
+    },
+    "primary_keys": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "tokens": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "message_name": {
+      "type": ["null", "string"]
+    },
+    "version": {
+      "type": ["null", "string"]
+    },
+    "unique_id": {
+      "type": ["null", "string"]
+    },
+    "event_category": {
+      "type": ["null", "string"]
+    },
+    "global_machine_identifier": {
+      "type": ["null", "string"]
+    },
+    "uniquepart_id": {
+      "type": ["null", "string"]
+    },
+    "location_id": {
+      "type": ["null", "string"]
+    },
+    "line_number": {
+      "type": ["null", "string"]
+    },
+    "station_number": {
+      "type": ["null", "string"]
+    },
+    "process_number": {
+      "type": ["null", "string"]
+    },
+    "process_prefix": {
+      "type": ["null", "string"]
+    },
+    "result_timestamp": {
+      "type": ["null", "string"]
+    },
+    "reference_key": {
+      "type": ["null", "string"]
+    },
+    "not_parseable": {
+      "type": ["null", "string"]
+    },
+    "event_metadata": {
+      "type": ["null", "array"],
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": ["null", "string"]
+          },
+          "value": {
+            "type": ["null", "string"]
+          },
+          "category": {
+            "type": ["null", "string"]
+          }
+        }
+      }
+    },
+    "event_result_value": {
+      "type": ["null", "array"],
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": ["null", "string"]
+          },
+          "value": {
+            "type": ["null", "string"]
+          },
+          "result": {
+            "type": ["null", "string"]
+          },
+          "lolim": {
+            "type": ["null", "string"]
+          },
+          "uplim": {
+            "type": ["null", "string"]
+          },
+          "setvalue": {
+            "type": ["null", "string"]
+          },
+          "checktype": {
+            "type": ["null", "string"]
+          },
+          "unit": {
+            "type": ["null", "string"]
+          },
+          "datatype": {
+            "type": ["null", "string"]
+          }
+        }
+      }
+    },
+    "curvedata": {
+      "type": ["null", "array"],
+      "items": {
+        "type": "object",
+        "properties": {
+          "subset_name": {
+            "type": ["null", "string"]
+          },
+          "data_source_type": {
+            "type": ["null", "string"]
+          },
+          "x_unit": {
+            "type": ["null", "string"]
+          },
+          "x_name": {
+            "type": ["null", "string"]
+          },
+          "y1_unit": {
+            "type": ["null", "string"]
+          },
+          "y1_name": {
+            "type": ["null", "string"]
+          },
+          "y2_unit": {
+            "type": ["null", "string"]
+          },
+          "y2_name": {
+            "type": ["null", "string"]
+          },
+          "y3_unit": {
+            "type": ["null", "string"]
+          },
+          "y3_name": {
+            "type": ["null", "string"]
+          },
+          "y4_unit": {
+            "type": ["null", "string"]
+          },
+          "y4_name": {
+            "type": ["null", "string"]
+          },
+          "y5_unit": {
+            "type": ["null", "string"]
+          },
+          "y5_name": {
+            "type": ["null", "string"]
+          },
+          "y6_unit": {
+            "type": ["null", "string"]
+          },
+          "y6_name": {
+            "type": ["null", "string"]
+          },
+          "y7_unit": {
+            "type": ["null", "string"]
+          },
+          "y7_name": {
+            "type": ["null", "string"]
+          },
+          "y8_unit": {
+            "type": ["null", "string"]
+          },
+          "y8_name": {
+            "type": ["null", "string"]
+          },
+          "y9_unit": {
+            "type": ["null", "string"]
+          },
+          "y9_name": {
+            "type": ["null", "string"]
+          },
+          "y10_unit": {
+            "type": ["null", "string"]
+          },
+          "y10_name": {
+            "type": ["null", "string"]
+          },
+          "curve": {
+            "type": ["null", "array"],
+            "items": {
+              "type": "object",
+              "properties": {
+                "x": {
+                  "type": ["null", "number"]
+                },
+                "y1": {
+                  "type": ["null", "number"]
+                },
+                "y2": {
+                  "type": ["null", "number"]
+                },
+                "y3": {
+                  "type": ["null", "number"]
+                },
+                "y4": {
+                  "type": ["null", "number"]
+                },
+                "y5": {
+                  "type": ["null", "number"]
+                },
+                "y6": {
+                  "type": ["null", "number"]
+                },
+                "y7": {
+                  "type": ["null", "number"]
+                },
+                "y8": {
+                  "type": ["null", "number"]
+                },
+                "y9": {
+                  "type": ["null", "number"]
+                },
+                "y10": {
+                  "type": ["null", "number"]
+                }
+              }
+            }
+          },
+          "curve_metadata": {
+            "type": ["null", "array"],
+            "items": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": ["null", "string"]
+                },
+                "value": {
+                  "type": ["null", "string"]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
