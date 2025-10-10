@@ -4,7 +4,6 @@
 
 * [Overview](overview.md)
 * [Further Resources](furtherresources.md)
-* [Release Notes](release-notes.md)
 
 @@@
 
