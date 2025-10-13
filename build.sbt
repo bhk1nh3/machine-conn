@@ -11,6 +11,7 @@ import Packaging.packageSettings
 import Settings.*
 
 lazy val buildSettings = Seq(
+  crossScalaVersions := Seq("2.12.18","2.13.16"),
   organization := "com.bosch.asc.pipelines",
   semanticdbEnabled := true,
   semanticdbVersion := scalafixSemanticdb.revision
