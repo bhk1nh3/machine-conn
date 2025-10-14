@@ -35,7 +35,7 @@ variables:
     default: IdM2BCD_bmlpdp_me_emea_p_
   teams_notification_channel_id:
     description: The identifier of the MS Teams channel for observability specific notifications.
-    default: 2750838d-2a5e-40ce-9168-837204f69308
+    default: 84b44b9c-f0e8-45bd-8cff-b015421323d0
 
 # These are the default workspace settings
 workspace:

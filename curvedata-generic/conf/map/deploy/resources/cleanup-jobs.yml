@@ -16,6 +16,11 @@ resources:
       queue:
         enabled: true
       max_concurrent_runs: 1
+      webhook_notifications:
+        on_failure:
+          - id: ${var.teams_notification_channel_id}
+        on_success:
+          - id: ${var.teams_notification_channel_id}
       tasks:
         - task_key: Cleanup_curve_data_Pipeline_VIEW
           description: Drop all related curve data pipeline views.
