@@ -37,7 +37,7 @@ jobs:
     # Calling the required workflow
     uses: bios-asc/de-shared-workflows/.github/workflows/sbt-common-build.yml@v0.4.1
     with:
-      publish_snapshot: 'true'
+      publish_snapshot: 'false'
     # Sets permissions for the workflow
     permissions:
       contents: write
