@@ -11,7 +11,7 @@ import Packaging.packageSettings
 import Settings.*
 
 lazy val buildSettings = Seq(
-  scalaVersion := "2.12.15",
+  crossScalaVersions := Seq("2.12.18","2.13.16"),
   organization := "com.bosch.asc.pipelines",
   semanticdbEnabled := true,
   semanticdbVersion := scalafixSemanticdb.revision
@@ -23,28 +23,35 @@ enablePlugins(
   ParadoxSitePlugin,
   ScalaUnidocPlugin,
   ScoverageSbtPlugin,
-  ScalafixPlugin
+  ScalafixPlugin,
+  CustomTasks
 )
 
-// TODO: change this
 lazy val core = (project in file("."))
   .settings(
     name := "machine-conn-pipelines",
-    publishArtifact := false,
+    // publish fat jar for deployment
+    addArtifact(assembly / artifact, assembly),
     buildSettings,
     pipelineSettings,
     paradoxSettings,
     packageSettings
   )
+  .enablePlugins(
+    CustomTasks
+  )
+  .dependsOn(
+    curvedataGeneric
+  )
   .aggregate(
     curvedataGeneric
   )
 
-
-
 lazy val curvedataGeneric = (project in file("curvedata-generic"))
   .settings(
     name := "curvedata-generic-pipeline",
+    publishArtifact := false,
+    assembly / mainClass := Some(s"$organization.curvedata.CurvedataGeneric"),
     buildSettings,
     pipelineSettings,
     packageSettings

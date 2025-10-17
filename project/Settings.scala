@@ -11,12 +11,9 @@ import sbt.Keys.{resolvers, *}
 import com.lightbend.paradox.sbt.ParadoxPlugin.autoImport.*
 import com.typesafe.sbt.site.SiteScaladocPlugin.autoImport.SiteScaladoc
 import sbt.Keys.{baseDirectory, mappings, sourceDirectory}
-import com.typesafe.sbt.site.SitePlugin.autoImport.{makeSite, siteSubdirName, siteSourceDirectory}
+import com.typesafe.sbt.site.SitePlugin.autoImport.{makeSite, siteSourceDirectory, siteSubdirName}
 import Dependencies.*
-import scoverage.ScoverageKeys.{
-  coverageEnabled,
-  coverageExcludedFiles
-}
+import scoverage.ScoverageKeys.{coverageEnabled, coverageExcludedFiles}
 
 object Settings {
 
@@ -38,8 +35,9 @@ object Settings {
      * scalacOptions in doc: scala compiler options for scaladoc creation
      *
      */
-    scalaVersion := "2.12.18", //Change also in Dependencies.scala
-    scalacOptions := Seq(
+    scalaVersion := "2.13.16", //Change also in Dependencies.scala
+    scalacOptions :=  {
+      val baseOptions = Seq(
       // warnings are reported as errors
       "-Xfatal-warnings",
       // linting options
@@ -53,8 +51,18 @@ object Settings {
       "-Ywarn-dead-code",
       "-Ywarn-numeric-widen",
       "-Ywarn-value-discard",
-      "-Ywarn-adapted-args"
-    ),
+      "-Xlint:nullary-unit"
+      )
+      if (scalaVersion.value.startsWith("2.12")) baseOptions
+      else
+        baseOptions ++ Seq(
+          // Additional compiler warnings enabled only in Scala 2.13+
+          // (not supported or cause errors in Scala 2.12)
+          "-Wunused:imports",
+          "-Wvalue-discard",
+          "-Wnumeric-widen"
+        )
+    },
     Compile / doc / scalacOptions := Seq(
       "-diagrams",
       "-groups",
@@ -88,7 +96,14 @@ object Settings {
     Test / logBuffered := false,
     Test / javaOptions ++= Seq(
       "-Xms1G",
-      "-Xmx4G"
+      "-Xmx8G",
+      "-Dnet.bytebuddy.experimental=true",
+      "--add-exports=java.base/sun.nio.ch=ALL-UNNAMED",
+      "--add-opens=java.base/java.nio=ALL-UNNAMED",
+      "--add-opens=java.base/sun.nio.ch=ALL-UNNAMED",
+      "--add-opens=java.base/sun.nio.cs=ALL-UNNAMED",
+      "--add-opens=java.base/java.net=ALL-UNNAMED",
+      "--add-opens=java.base/java.lang=ALL-UNNAMED"
     ),
 
     /**
@@ -109,7 +124,7 @@ object Settings {
    */
   lazy val commonSettings: Seq[Def.Setting[?]] = baseSettings ++
     Seq(
-      libraryDependencies ++= commonDependencies ++ coreDependencies ++ testDependencies,
+      libraryDependencies ++= coreDependencies ++ testDependencies,
       dependencyOverrides ++= fixedDependencies,
     )
 

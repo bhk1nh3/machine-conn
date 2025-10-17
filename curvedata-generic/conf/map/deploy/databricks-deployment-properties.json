@@ -1,0 +1,83 @@
+{
+  "bundle_name": "curvedata-generic-pipeline",
+  "bundle_targets": {
+    "development": {
+      "deployment_matrix": {
+        "include": [
+          {
+            "environment": "dbw-me-bmlp-emea-d4s-d"
+          }
+          ]
+      },
+      "process_jobs": {
+        "curvedata-generic-pipeline-setup": {
+          "run_flags": [
+            "--refresh-all",
+            "--restart",
+            "--no-wait"
+          ]
+        }
+      },
+      "cleanup_jobs": {
+        "curvedata-generic-pipeline-cleanup": {
+          "run_flags": [
+            "--refresh-all",
+            "--restart"
+          ]
+        }
+      },
+      "cleanup_volume_paths": [
+        "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/curvedata_generic/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR"
+      ]
+    },
+    "quality-assurance": {
+      "deployment_matrix": {
+        "include": [
+          {
+            "environment": "dbw-me-bmlp-emea-d4s-q"
+          }
+        ]
+      },
+      "process_jobs": {
+        "curvedata-generic-setup": {
+          "run_flags": [
+            "--refresh-all",
+            "--restart",
+            "--no-wait"
+          ]
+        }
+      },
+      "cleanup_jobs": {
+        "curvedata-generic-cleanup": {
+          "run_flags": [
+            "--refresh-all",
+            "--restart"
+          ]
+        }
+      },
+      "cleanup_volume_paths": [
+        "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/curvedata_generic/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR"
+      ]
+    },
+    "production": {
+      "deployment_matrix": {
+        "include": [
+          {
+            "environment": "dbw-me-bmlp-emea-d4s-p"
+          }
+        ]
+      },
+      "process_jobs": {
+        "curvedata-generic-setup": {
+          "run_flags": [
+            "--refresh-all",
+            "--restart",
+            "--no-wait"
+          ]
+        }
+      },
+      "cleanup_jobs": {},
+      "cleanup_volume_paths": []
+    }
+  }
+}
