@@ -39,7 +39,7 @@
         ]
       },
       "process_jobs": {
-        "curvedata-generic-setup": {
+        "curvedata-generic-pipeline-setup": {
           "run_flags": [
             "--refresh-all",
             "--restart",
@@ -48,7 +48,7 @@
         }
       },
       "cleanup_jobs": {
-        "curvedata-generic-cleanup": {
+        "curvedata-generic-pipeline-cleanup": {
           "run_flags": [
             "--refresh-all",
             "--restart"
@@ -68,7 +68,7 @@
         ]
       },
       "process_jobs": {
-        "curvedata-generic-setup": {
+        "curvedata-generic-pipeline-setup": {
           "run_flags": [
             "--refresh-all",
             "--restart",
