@@ -1,0 +1,18 @@
+{
+  "folders": [
+    {
+      "path": "."
+    }
+  ],
+  "settings": {
+    "window.zoomLevel": 0,
+    "json.schemas": [
+      {
+        "fileMatch": [
+          "curvedata-generic/conf/map/deploy/databricks-deployment-properties.json"
+        ],
+        "url": "../usr/share/schemas/databricks-deployment-properties.schema.json"
+      }
+    ]
+  }
+}
