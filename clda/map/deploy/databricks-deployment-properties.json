@@ -1,0 +1,68 @@
+{
+  "bundle_name": "clda-collective-machinedata-pipeline",
+  "bundle_targets": {
+    "development": {
+      "deployment_matrix": {
+        "include": [
+          {
+            "environment": "dbw-map-emea-anp-d4s-d"
+          }
+        ]
+      },
+      "process_jobs": {
+        "clda-collective-machinedata-pipeline-stream": {
+          "run_flags": [
+            "--refresh-all",
+            "--restart",
+            "--no-wait"
+          ]
+        }
+      },
+      "cleanup_jobs": {},
+      "cleanup_volume_paths": [
+        "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR"
+      ]
+    },
+    "quality-assurance": {
+      "deployment_matrix": {
+        "include": [
+          {
+            "environment": "dbw-map-emea-anp-d4s-q"
+          }
+        ]
+      },
+      "process_jobs": {
+        "clda-collective-machinedata-pipeline-stream": {
+          "run_flags": [
+            "--refresh-all",
+            "--restart",
+            "--no-wait"
+          ]
+        }
+      },
+      "cleanup_jobs": {},
+      "cleanup_volume_paths": [
+        "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR"
+      ]
+    },
+    "production": {
+      "deployment_matrix": {
+        "include": [
+          {
+            "environment": "dbw-map-emea-anp-d4s-p"
+          }
+        ]
+      },
+      "process_jobs": {
+        "clda-collective-machinedata-pipeline-stream": {
+          "run_flags": [
+            "--refresh-all",
+            "--restart",
+            "--no-wait"
+          ]
+        }
+      },
+      "cleanup_jobs": {}
+    }
+  }
+}

@@ -42,9 +42,15 @@ lazy val core = (project in file("."))
   )
   .dependsOn(
     curvedataGeneric
+    ,environmentCabinet
+    ,plcEnergydata
+    ,xtsCycletime
   )
   .aggregate(
     curvedataGeneric
+    ,environmentCabinet
+    ,plcEnergydata
+    ,xtsCycletime
   )
 
 lazy val curvedataGeneric = (project in file("curvedata-generic"))
@@ -52,6 +58,37 @@ lazy val curvedataGeneric = (project in file("curvedata-generic"))
     name := "curvedata-generic-pipeline",
     publishArtifact := false,
     assembly / mainClass := Some(s"$organization.curvedata.CurvedataGeneric"),
+    buildSettings,
+    pipelineSettings,
+    packageSettings
+  )
+
+
+lazy val environmentCabinet = (project in file("clda/environment_cabinet"))
+  .settings(
+    name := "environment-cabinet-pipeline",
+    publishArtifact := false,
+    assembly / mainClass := Some(s"$organization.clda.EnvironmentCabinet"),
+    buildSettings,
+    pipelineSettings,
+    packageSettings
+  )
+
+lazy val plcEnergydata = (project in file("clda/plc_energydata"))
+  .settings(
+    name := "plc-energydata-pipeline",
+    publishArtifact := false,
+    assembly / mainClass := Some(s"$organization.clda.PlcEnergydata"),
+    buildSettings,
+    pipelineSettings,
+    packageSettings
+  )
+
+lazy val xtsCycletime = (project in file("clda/xts-cycletime"))
+  .settings(
+    name := "xts-cycletime-pipeline",
+    publishArtifact := false,
+    assembly / mainClass := Some(s"$organization.clda.XtsCycletime"),
     buildSettings,
     pipelineSettings,
     packageSettings
