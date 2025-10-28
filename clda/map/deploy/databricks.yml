@@ -1,4 +1,4 @@
-# Copyright (c) 2025 Robert Bosch GmbH and its subsidiaries.
+# Copyright (c) 2024 Robert Bosch GmbH and its subsidiaries.
 # This program and the accompanying materials are made available under
 # the terms of the Bosch Internal Open Source License v4
 # which accompanies this distribution, and is available at
@@ -7,6 +7,7 @@
 # This is a Databricks asset bundle definition according to the schema:
 # yaml-language-server: $schema=/usr/share/schemas/databricks-bundle-configuration.schema.json
 # See https://docs.databricks.com/dev-tools/bundles/index.html for documentation.
+
 bundle:
   name: ${var.DATABRICKS_BUNDLE_DESIGNATOR}
   databricks_cli_version: ">= 0.247.1"
@@ -29,11 +30,17 @@ variables:
   databricks_task_timeout:
     description: The Databricks job tasks timeout in seconds to automatically cancel long running processes.
     default: 0
+  databricks_group_prefix:
+    description: The Databricks account group prefix of the environment specific data access roles.
+    default: IdM2BCD_bmlpdp_me_emea_p_
+  teams_notification_channel_id:
+    description: The identifier of the MS Teams channel for observability specific notifications.
+    default: 84b44b9c-f0e8-45bd-8cff-b015421323d0
 
 # These are the default workspace settings
 workspace:
   root_path: /Workspace/Users/${workspace.current_user.userName}/bundles/${bundle.name}
-  artifact_path: /Volumes/${var.DATABRICKS_CATALOG_NAME}/x_ppl/anp-config/${bundle.name}/artifacts
+  artifact_path: /Volumes/${var.DATABRICKS_CATALOG_NAME}/x_ppl/machine-config/curvedata_generic/${bundle.name}/artifacts
 
 # These are the permissions to apply to experiments, jobs, models, and pipelines defined
 # in the "resources" mapping.
@@ -45,8 +52,6 @@ permissions:
 include:
   - resources/*-jobs.yml
 
-# Defines deployment targets for the bundle with unique workspace settings, included artifacts
-# and job details
 targets:
   # The target for development purposes. This target is the default.
   development:
@@ -55,7 +60,7 @@ targets:
       user_name: ${workspace.current_user.userName}
     permissions:
       - level: CAN_MANAGE
-        group_name: IdM2BCD_bmlpdp_me_emea_d_d4s_anp_devops
+        group_name: IdM2BCD_bmlpdp_me_emea_d_d4s_machine_devops
       - level: CAN_VIEW
         group_name: IdM2BCD_bmlpdp_me_emea_d_d4s_vasapi_devops
     presets:
@@ -66,17 +71,18 @@ targets:
         bundle_target: ${bundle.target}
         github_actor: ${var.GITHUB_ACTOR}
         github_reference: ${var.GITHUB_REF}
-        space_name: "anp"
     variables:
       databricks_bundle_suffix: "_${var.DATABRICKS_BUNDLE_MODIFIER}"
       databricks_task_timeout: 14400
+      databricks_group_prefix: IdM2BCD_bmlpdp_me_emea_d_
+      teams_notification_channel_id: d38fd3c0-65f8-48cc-b757-14f790ed287a
   # The target for quality assessment and testing purposes.
   quality-assurance:
     run_as:
       user_name: ${workspace.current_user.userName}
     permissions:
       - level: CAN_MANAGE
-        group_name: IdM2BCD_bmlpdp_me_emea_q_d4s_anp_devops
+        group_name: IdM2BCD_bmlpdp_me_emea_q_d4s_machine_devops
       - level: CAN_VIEW
         group_name: IdM2BCD_bmlpdp_me_emea_q_d4s_vasapi_devops
     presets:
@@ -86,9 +92,10 @@ targets:
         bundle_target: ${bundle.target}
         github_actor: ${var.GITHUB_ACTOR}
         github_reference: ${var.GITHUB_REF}
-        space_name: "anp"
     variables:
       databricks_task_timeout: 604800
+      databricks_group_prefix: IdM2BCD_bmlpdp_me_emea_q_
+      teams_notification_channel_id: 1c60b21f-3a33-40dc-97af-1d7fc78a47f2
   # The target for production deployment.
   production:
     mode: production
@@ -96,7 +103,7 @@ targets:
       user_name: ${workspace.current_user.userName}
     permissions:
       - level: CAN_MANAGE
-        group_name: IdM2BCD_bmlpdp_me_emea_p_d4s_anp_devops
+        group_name: IdM2BCD_bmlpdp_me_emea_p_d4s_machine_devops
       - level: CAN_VIEW
         group_name: IdM2BCD_bmlpdp_me_emea_p_d4s_vasapi_devops
     presets:
@@ -106,5 +113,3 @@ targets:
         bundle_target: ${bundle.target}
         github_actor: ${var.GITHUB_ACTOR}
         github_reference: ${var.GITHUB_REF}
-        space_name: "anp"
-
