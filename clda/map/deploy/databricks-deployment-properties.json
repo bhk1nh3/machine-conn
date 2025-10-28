@@ -5,7 +5,7 @@
       "deployment_matrix": {
         "include": [
           {
-            "environment": "dbw-map-emea-anp-d4s-d"
+            "environment": "dbw-me-bmlp-emea-d4s-d"
           }
         ]
       },
@@ -27,7 +27,7 @@
       "deployment_matrix": {
         "include": [
           {
-            "environment": "dbw-map-emea-anp-d4s-q"
+            "environment": "dbw-me-bmlp-emea-d4s-q"
           }
         ]
       },
@@ -49,7 +49,7 @@
       "deployment_matrix": {
         "include": [
           {
-            "environment": "dbw-map-emea-anp-d4s-p"
+            "environment": "dbw-me-bmlp-emea-d4s-p"
           }
         ]
       },
