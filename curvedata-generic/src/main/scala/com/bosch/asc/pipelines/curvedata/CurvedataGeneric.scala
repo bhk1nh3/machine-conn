@@ -8,10 +8,7 @@
 
 package com.bosch.asc.pipelines.curvedata
 
-import com.bosch.asc.pipelines.curvedata.udfs.CurveDataGenericUdf
-import com.bosch.asc.vasapi.Pipeline
-import org.apache.spark.internal.Logging
-import org.apache.spark.sql.SparkSession
+import com.bosch.asc.pipelines.machineconn.BasePipeline
 
 object CurvedataGeneric extends BasePipeline {
 
