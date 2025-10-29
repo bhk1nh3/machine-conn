@@ -40,8 +40,16 @@ lazy val core = (project in file("."))
   .enablePlugins(
     CustomTasks
   )
+  .dependsOn(
+    basePipeline
+    ,curvedataGeneric
+    ,environmentCabinet
+    ,plcEnergydata
+    ,xtsCycletime
+  )
   .aggregate(
-    curvedataGeneric
+    basePipeline
+    ,curvedataGeneric
     ,environmentCabinet
     ,plcEnergydata
     ,xtsCycletime
