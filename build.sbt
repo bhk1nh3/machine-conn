@@ -40,18 +40,28 @@ lazy val core = (project in file("."))
   .enablePlugins(
     CustomTasks
   )
-  .dependsOn(
-    curvedataGeneric
-    ,environmentCabinet
-    ,plcEnergydata
-    ,xtsCycletime
-  )
   .aggregate(
     curvedataGeneric
     ,environmentCabinet
     ,plcEnergydata
     ,xtsCycletime
   )
+
+
+/**
+ * base pipeline project. contains all common code and dependencies to be re-used across pipelines
+ */
+lazy val basePipeline = (project in file("base-pipeline"))
+  .settings(
+    name := "base-pipeline",
+    buildSettings,
+    pipelineSettings,
+    packageSettings,
+    // do not publish separately
+    publish := false,
+    assembly / mainClass := Some(s"$organization.machineconn.BasePipeline")
+  )
+
 
 lazy val curvedataGeneric = (project in file("curvedata-generic"))
   .settings(
@@ -61,6 +71,9 @@ lazy val curvedataGeneric = (project in file("curvedata-generic"))
     buildSettings,
     pipelineSettings,
     packageSettings
+  )
+  .dependsOn(
+    basePipeline
   )
 
 
@@ -73,6 +86,9 @@ lazy val environmentCabinet = (project in file("clda/environment_cabinet"))
     pipelineSettings,
     packageSettings
   )
+  .dependsOn(
+    basePipeline
+  )
 
 lazy val plcEnergydata = (project in file("clda/plc_energydata"))
   .settings(
@@ -83,6 +99,9 @@ lazy val plcEnergydata = (project in file("clda/plc_energydata"))
     pipelineSettings,
     packageSettings
   )
+  .dependsOn(
+    basePipeline
+  )
 
 lazy val xtsCycletime = (project in file("clda/xts-cycletime"))
   .settings(
@@ -92,4 +111,7 @@ lazy val xtsCycletime = (project in file("clda/xts-cycletime"))
     buildSettings,
     pipelineSettings,
     packageSettings
+  )
+  .dependsOn(
+    basePipeline
   )
