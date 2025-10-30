@@ -8,6 +8,8 @@
 
 package com.bosch.asc.pipelines.clda
 
+import com.bosch.asc.pipelines.machineconn.BasePipeline
+
 object XtsCycletime extends BasePipeline {
 
   /** Main method for the Pipeline.
