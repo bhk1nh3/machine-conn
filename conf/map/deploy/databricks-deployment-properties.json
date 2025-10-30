@@ -1,5 +1,5 @@
 {
-  "bundle_name": "curvedata-generic-pipeline",
+  "bundle_name": "machine-conn-pipelines",
   "bundle_targets": {
     "development": {
       "deployment_matrix": {
@@ -11,6 +11,13 @@
       },
       "process_jobs": {
         "curvedata-generic-pipeline-setup": {
+          "run_flags": [
+            "--refresh-all",
+            "--restart",
+            "--no-wait"
+          ]
+        },
+        "clda-collective-machinedata-pipeline-stream": {
           "run_flags": [
             "--refresh-all",
             "--restart",
@@ -45,6 +52,13 @@
             "--restart",
             "--no-wait"
           ]
+        },
+        "clda-collective-machinedata-pipeline-stream": {
+          "run_flags": [
+            "--refresh-all",
+            "--restart",
+            "--no-wait"
+          ]
         }
       },
       "cleanup_jobs": {
@@ -69,6 +83,13 @@
       },
       "process_jobs": {
         "curvedata-generic-pipeline-setup": {
+          "run_flags": [
+            "--refresh-all",
+            "--restart",
+            "--no-wait"
+          ]
+        },
+        "clda-collective-machinedata-pipeline-stream": {
           "run_flags": [
             "--refresh-all",
             "--restart",

@@ -18,6 +18,12 @@ on:
   push:
     branches:
       - main
+    paths:
+      - 'project/**'
+      - 'conf/**'
+      - 'base-pipeline/src/main/**'
+      - 'curvedata-generic/**'
+      - 'clda/**'
   pull_request:
     types:
       - opened
@@ -27,6 +33,12 @@ on:
     branches:
       - develop
       - main
+    paths:
+      - 'project/**'
+      - 'conf/**'
+      - 'base-pipeline/src/main/**'
+      - 'curvedata-generic/**'
+      - 'clda/**'
 
 # Multiple jobs are executed in parallel per default
 jobs:
@@ -82,7 +94,7 @@ jobs:
         shell: bash
     # Set job scoped environmental variables
     env:
-      DEPLOYMENT_BUNDLE_PATH: curvedata-generic/conf/map/deploy
+      DEPLOYMENT_BUNDLE_PATH: conf/map/deploy
       DEPLOYMENT_CONFIG_FILE: databricks-deployment-properties.json
     # Define job outputs
     outputs:
