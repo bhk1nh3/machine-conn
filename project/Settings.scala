@@ -35,7 +35,7 @@ object Settings {
      * scalacOptions in doc: scala compiler options for scaladoc creation
      *
      */
-    scalaVersion := "2.13.16", //Change also in Dependencies.scala
+    scalaVersion := "2.13.16",
     scalacOptions :=  {
       val baseOptions = Seq(
       // warnings are reported as errors
