@@ -111,7 +111,7 @@ lazy val plcEnergydata = (project in file("clda/plc_energydata"))
     basePipeline
   )
 
-lazy val xtsCycletime = (project in file("clda/xts-cycletime"))
+lazy val xtsCycletime = (project in file("clda/xts_cycletime"))
   .settings(
     name := "xts-cycletime-pipeline",
     publishArtifact := false,
