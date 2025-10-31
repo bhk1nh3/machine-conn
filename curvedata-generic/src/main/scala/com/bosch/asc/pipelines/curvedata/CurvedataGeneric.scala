@@ -9,6 +9,7 @@
 package com.bosch.asc.pipelines.curvedata
 
 import com.bosch.asc.pipelines.machineconn.BasePipeline
+import com.bosch.asc.pipelines.curvedata.udfs.CurveDataGenericUdf
 
 object CurvedataGeneric extends BasePipeline {
 
