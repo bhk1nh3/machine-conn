@@ -19,7 +19,7 @@ import org.scalatest.matchers.must.Matchers
 
 import scala.util.{Failure, Success}
 
-class XtsCycletimeTest
+class PipelineSetupTest
     extends AnyFlatSpec
     with Matchers
     with BeforeAndAfter

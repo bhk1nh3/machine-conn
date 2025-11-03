@@ -17,6 +17,10 @@ import org.apache.spark.sql.SparkSession
   */
 trait BasePipeline extends Logging {
 
+  def registerCustomUDFs(): Unit = {
+    ()
+  }
+
   /** Run method for vasapi pipelines.
     *
     * If the pipeline is run with the spark-submit command, the main method is
@@ -39,6 +43,9 @@ trait BasePipeline extends Logging {
     val machineConfig = Pipeline.readVasapiConfig(confLocator)
     logInfo("vasapi configuration loaded")
 
+    // Placeholder for custom UDF registration
+    registerCustomUDFs()
+    
     // vasapi generic pipeline registration
     Pipeline.registerUDFs(machineConfig)
     Pipeline.runVasapiInits(machineConfig)

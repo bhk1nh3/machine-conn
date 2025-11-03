@@ -8,8 +8,6 @@
 
 package com.bosch.asc.pipelines.machineconn
 
-import com.bosch.asc.pipelines.machineconn.BasePipeline
-
 object PipelineSetup extends BasePipeline {
 
   /** Main method for the Pipeline.
