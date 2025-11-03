@@ -12,6 +12,7 @@ bundle:
   name: ${var.DATABRICKS_BUNDLE_DESIGNATOR}
   databricks_cli_version: ">= 0.247.1"
 
+
 # These are global (capitalized) and local custom variables for use throughout the bundle.
 variables:
   DATABRICKS_CATALOG_NAME:
