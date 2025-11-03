@@ -13,7 +13,7 @@ import com.bosch.asc.pipelines.machineconn.BasePipeline
 
 object CurvedataGeneric extends BasePipeline {
 
-  override registerCustomUDFs(): Unit = {
+  override def registerCustomUDFs(): Unit = {
     CurveDataGenericUdf.register()
   }
   
