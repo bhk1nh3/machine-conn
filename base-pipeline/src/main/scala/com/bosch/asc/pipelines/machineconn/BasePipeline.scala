@@ -17,6 +17,11 @@ import org.apache.spark.sql.SparkSession
   */
 trait BasePipeline extends Logging {
 
+  implicit val spark: SparkSession = SparkSession
+    .builder()
+    .enableHiveSupport()
+    .getOrCreate()
+
   def registerCustomUDFs(): Unit = {
     ()
   }
@@ -34,18 +39,13 @@ trait BasePipeline extends Logging {
   def run(confLocator: Option[String]): Unit = {
     logInfo("starting anp vasapi application")
 
-    implicit val spark: SparkSession = SparkSession
-      .builder()
-      .enableHiveSupport()
-      .getOrCreate()
-
     // determine vasapi config source and read it accordingly
     val machineConfig = Pipeline.readVasapiConfig(confLocator)
     logInfo("vasapi configuration loaded")
 
     // Placeholder for custom UDF registration
     registerCustomUDFs()
-    
+
     // vasapi generic pipeline registration
     Pipeline.registerUDFs(machineConfig)
     Pipeline.runVasapiInits(machineConfig)

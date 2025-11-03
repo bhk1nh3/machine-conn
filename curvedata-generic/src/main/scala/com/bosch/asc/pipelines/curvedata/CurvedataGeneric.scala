@@ -16,7 +16,7 @@ object CurvedataGeneric extends BasePipeline {
   override def registerCustomUDFs(): Unit = {
     CurveDataGenericUdf.register()
   }
-  
+
   /** Main method for the Pipeline.
     *
     * @param args
