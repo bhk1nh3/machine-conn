@@ -12,6 +12,7 @@
 # Name of the workflow which appears also as batch designator
 name: 'MACHINE CONNECTIVITY Pipelines - sbt CI workflow'
 
+
 # Controls when the workflow will run
 on:
   # Triggers the workflow on push or pull request events
