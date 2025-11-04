@@ -89,60 +89,8 @@ resources:
         on_success:
           - id: ${var.teams_notification_channel_id}
       tasks:
-        - task_key: Setup_curve_data_Pipeline_Functions
-          description: Create or update all related Curve Data pipeline functions.
-          libraries:
-            - jar: ../artifacts/machine-conn-pipelines_*-assembly.jar
-          spark_jar_task:
-            main_class_name: com.bosch.asc.pipelines.curvedata.CurvedataGeneric
-            parameters: [
-              map/init.functions.application.conf
-            ]
-          job_cluster_key: dbw-jc-dbr-16-4lts-sn
-          health:
-            rules:
-              - metric: RUN_DURATION_SECONDS
-                op: GREATER_THAN
-                value: 600
-        - task_key: Setup_curve_data_Pipeline_Tables
-          description: Create or update all related Curve Data pipeline tables.
-          depends_on:
-            - task_key: Setup_curve_data_Pipeline_Functions
-          libraries:
-            - jar: ../artifacts/machine-conn-pipelines_*-assembly.jar
-          spark_jar_task:
-            main_class_name: com.bosch.asc.pipelines.curvedata.CurvedataGeneric
-            parameters: [
-              map/init.tables.application.conf
-            ]
-          job_cluster_key: dbw-jc-dbr-16-4lts-sn
-          health:
-            rules:
-              - metric: RUN_DURATION_SECONDS
-                op: GREATER_THAN
-                value: 300
-        - task_key: Setup_curve_data_Pipeline_Views
-          description: Create or update all related Curve Data views when the underlying tables exist.
-          depends_on:
-            - task_key: Setup_curve_data_Pipeline_Tables
-          run_if: ALL_SUCCESS
-          libraries:
-            - jar: ../artifacts/machine-conn-pipelines_*-assembly.jar
-          spark_jar_task:
-            main_class_name: com.bosch.asc.pipelines.curvedata.CurvedataGeneric
-            parameters: [
-              map/init.views.application.conf
-            ]
-          job_cluster_key: dbw-jc-dbr-16-4lts-sn
-          health:
-            rules:
-              - metric: RUN_DURATION_SECONDS
-                op: GREATER_THAN
-                value: 300
         - task_key: Configure_curve_data_Pipeline_Properties
           description: Configure Curve Data pipeline table and view properties.
-          depends_on:
-            - task_key: Setup_curve_data_Pipeline_Views
           run_if: ALL_SUCCESS
           libraries:
             - jar: ../artifacts/machine-conn-pipelines_*-assembly.jar
@@ -183,6 +131,7 @@ resources:
             single_user_name: ${workspace.current_user.userName}
             is_single_node: true
             num_workers: 1
+            
     curvedata-generic-pipeline-stream:
       name: Curve Data Pipeline Stream
       description: Streaming Curve Data pipeline processing data from landing to raw layers.
