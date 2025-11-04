@@ -10,14 +10,7 @@
           ]
       },
       "process_jobs": {
-        "curvedata-generic-pipeline-setup": {
-          "run_flags": [
-            "--refresh-all",
-            "--restart",
-            "--no-wait"
-          ]
-        },
-        "clda-collective-machinedata-pipeline-stream": {
+        "machine-pipelines-setup-init": {
           "run_flags": [
             "--refresh-all",
             "--restart",
@@ -46,14 +39,7 @@
         ]
       },
       "process_jobs": {
-        "curvedata-generic-pipeline-setup": {
-          "run_flags": [
-            "--refresh-all",
-            "--restart",
-            "--no-wait"
-          ]
-        },
-        "clda-collective-machinedata-pipeline-stream": {
+        "machine-pipelines-setup-init": {
           "run_flags": [
             "--refresh-all",
             "--restart",
@@ -82,14 +68,7 @@
         ]
       },
       "process_jobs": {
-        "curvedata-generic-pipeline-setup": {
-          "run_flags": [
-            "--refresh-all",
-            "--restart",
-            "--no-wait"
-          ]
-        },
-        "clda-collective-machinedata-pipeline-stream": {
+        "machine-pipelines-setup-init": {
           "run_flags": [
             "--refresh-all",
             "--restart",
