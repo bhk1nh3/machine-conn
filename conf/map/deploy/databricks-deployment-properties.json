@@ -19,6 +19,12 @@
         }
       },
       "cleanup_jobs": {
+        "machine-pipelines-setup-cleanup": {
+          "run_flags": [
+            "--refresh-all",
+            "--restart"
+          ]
+        },
         "curvedata-generic-pipeline-cleanup": {
           "run_flags": [
             "--refresh-all",
@@ -48,6 +54,12 @@
         }
       },
       "cleanup_jobs": {
+        "machine-pipelines-setup-cleanup": {
+          "run_flags": [
+            "--refresh-all",
+            "--restart"
+          ]
+        },
         "curvedata-generic-pipeline-cleanup": {
           "run_flags": [
             "--refresh-all",

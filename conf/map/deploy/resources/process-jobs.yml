@@ -163,7 +163,7 @@ resources:
           spark_jar_task:
             main_class_name: com.bosch.asc.pipelines.curvedata.CurvedataGeneric
             parameters: [
-              map/process.tables.application.conf
+              map-curvedata-generic/process.tables.application.conf
             ]
           job_cluster_key: dbw-jc-dbr-16-4lts-xs
           timeout_seconds: ${var.databricks_task_timeout}
