@@ -11,7 +11,7 @@
 resources:
   jobs:
     machine-pipelines-setup-cleanup:
-      name: Curve Data Pipeline Cleanup
+      name: Machine Pipeline Setup Cleanup
       description: Remove functions related to the machine data pipelines.
       queue:
         enabled: true
