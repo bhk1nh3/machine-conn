@@ -1,14 +1,14 @@
-package com.bosch.asc.pipelines.curvedata.udfs
+package com.bosch.asc.pipelines.machineconn.udfs
 
-import com.bosch.asc.pipelines.curvedata.conf.MetadataPlants
-import com.bosch.asc.pipelines.curvedata.model.Plant
+import com.bosch.asc.pipelines.machineconn.conf.MetadataPlants
+import com.bosch.asc.pipelines.machineconn.model.Plant
 import com.bosch.asc.vasapi.udf.VasapiUDF
 import org.apache.spark.internal.Logging
 import org.apache.spark.sql.SparkSession
 import org.apache.spark.sql.expressions.UserDefinedFunction
 import org.apache.spark.sql.functions.udf
 
-object CurveDataGenericUdf extends VasapiUDF with Logging {
+object MachineConnUdf extends VasapiUDF with Logging {
 
   private val metadataPlants: Seq[Plant] =
     MetadataPlants(confResourcePath = "other/plant-metadata.conf").plants
@@ -25,7 +25,7 @@ object CurveDataGenericUdf extends VasapiUDF with Logging {
     for {
       (name, udf) <- udfs
     } {
-      logInfo(s"registering curvedata udf: $name")
+      logInfo(s"registering machineconn udf: $name")
       spark.udf.register(name, udf)
     }
   }
@@ -37,7 +37,7 @@ object CurveDataGenericUdf extends VasapiUDF with Logging {
     *   if timezone cannot be retried - this avoids undefined timestamp
     *   conversions
     */
-  private[curvedata] def getSapPlantIdByTopic(
+  private[machineconn] def getSapPlantIdByTopic(
       plants: Seq[Plant]
   )(topic: String): String = {
 

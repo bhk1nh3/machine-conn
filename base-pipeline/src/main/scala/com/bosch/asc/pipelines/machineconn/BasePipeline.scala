@@ -12,6 +12,8 @@ import com.bosch.asc.vasapi.Pipeline
 import org.apache.spark.internal.Logging
 import org.apache.spark.sql.SparkSession
 
+import com.bosch.asc.pipelines.machineconn.udfs.MachineConnUdf
+
 /** Generic representation of a data pipeline including a re-usable run method.
   * Can be used in concrete implementations of Machine Connectivity pipelines.
   */
@@ -21,6 +23,8 @@ trait BasePipeline extends Logging {
     .builder()
     .enableHiveSupport()
     .getOrCreate()
+
+  MachineConnUdf.register()
 
   def registerCustomUDFs(): Unit = {
     ()

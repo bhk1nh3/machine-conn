@@ -6,7 +6,7 @@
  * http://bios.intranet.bosch.com/bioslv4.txt
  */
 
-package com.bosch.asc.pipelines.curvedata.model
+package com.bosch.asc.pipelines.machineconn.model
 
 /** Metadata attributes for one plant
   *
