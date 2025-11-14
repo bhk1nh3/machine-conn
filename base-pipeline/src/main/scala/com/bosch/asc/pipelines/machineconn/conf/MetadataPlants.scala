@@ -14,7 +14,8 @@ import pureconfig.generic.auto._
 
 /** Metadata for all plants
   * @param plants
-  * a collection of [[com.bosch.asc.pipelines.machineconn.model.Plant]] objects
+  *   a collection of [[com.bosch.asc.pipelines.machineconn.model.Plant]]
+  *   objects
   */
 final case class MetadataPlants(
     plants: Seq[Plant]
