@@ -5,7 +5,6 @@
  * which accompanies this distribution, and is available at
  * http://bios.intranet.bosch.com/bioslv4.txt
  */
-
 package com.bosch.asc.pipelines.machineconn.conf
 
 import com.bosch.asc.pipelines.machineconn.model.Plant
