@@ -5,6 +5,7 @@
  * which accompanies this distribution, and is available at
  * http://bios.intranet.bosch.com/bioslv4.txt
  */
+
 package com.bosch.asc.pipelines.machineconn.conf
 
 import com.bosch.asc.pipelines.machineconn.model.Plant
@@ -13,7 +14,7 @@ import pureconfig.generic.auto._
 
 /** Metadata for all plants
   * @param plants
-  *   a collection of [[com.bosch.asc.pipelines.machineconn.model.Plant]] objects
+  * a collection of [[com.bosch.asc.pipelines.machineconn.model.Plant]] objects
   */
 final case class MetadataPlants(
     plants: Seq[Plant]
