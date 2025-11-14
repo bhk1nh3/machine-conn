@@ -8,7 +8,7 @@
 
 package com.bosch.asc.pipelines.curvedata
 
-import com.bosch.asc.pipelines.curvedata.udfs.CurveDataGenericUdf
+import com.bosch.asc.pipelines.machineconn.udfs.MachineConnUdf
 import com.bosch.asc.vasapi.testing.{VasapiSparkSessionHelper, VasapiValidator}
 import com.bosch.asc.vasapi.{Pipeline, Vasapi}
 import com.holdenkarau.spark.testing.DataFrameSuiteBase
@@ -49,9 +49,6 @@ class CurvedataGenericMapTest
 
     // make sure the test database exists before attempting to register tables
     vasapiTestSpark.sql("CREATE DATABASE IF NOT EXISTS db")
-
-    // register all udfs so that spark can parse the pipeline
-    CurveDataGenericUdf.register()
   }
 
   /** clean up after all tests
