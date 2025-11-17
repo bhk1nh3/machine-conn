@@ -9,7 +9,7 @@
     "json.schemas": [
       {
         "fileMatch": [
-          "curvedata-generic/conf/map/deploy/databricks-deployment-properties.json"
+          "conf/map/deploy/databricks-deployment-properties.json"
         ],
         "url": "../usr/share/schemas/databricks-deployment-properties.schema.json"
       }

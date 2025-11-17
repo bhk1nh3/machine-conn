@@ -41,11 +41,51 @@ lazy val core = (project in file("."))
     CustomTasks
   )
   .dependsOn(
-    curvedataGeneric
+    basePipeline
+    ,setupInit
+    ,curvedataGeneric
+    ,environmentCabinet
+    ,plcEnergydata
+    ,xtsCycletime
   )
   .aggregate(
-    curvedataGeneric
+    basePipeline
+    ,setupInit
+    ,curvedataGeneric
+    ,environmentCabinet
+    ,plcEnergydata
+    ,xtsCycletime
   )
+
+
+/**
+ * base pipeline project. contains all common code and dependencies to be re-used across pipelines
+ */
+lazy val basePipeline = (project in file("base-pipeline"))
+  .settings(
+    name := "base-pipeline",
+    buildSettings,
+    pipelineSettings,
+    packageSettings,
+    // do not publish separately
+    publish := false,
+    assembly / mainClass := Some(s"$organization.machineconn.BasePipeline")
+  )
+
+
+lazy val setupInit = (project in file("setup-init"))
+  .settings(
+    name := "setup-init-pipeline",
+    publishArtifact := false,
+    assembly / mainClass := Some(s"$organization.machineconn.PipelineSetup"),
+    buildSettings,
+    pipelineSettings,
+    packageSettings
+  )
+  .dependsOn(
+    basePipeline
+  )
+
 
 lazy val curvedataGeneric = (project in file("curvedata-generic"))
   .settings(
@@ -55,4 +95,47 @@ lazy val curvedataGeneric = (project in file("curvedata-generic"))
     buildSettings,
     pipelineSettings,
     packageSettings
+  )
+  .dependsOn(
+    basePipeline
+  )
+
+
+lazy val environmentCabinet = (project in file("clda/environment_cabinet"))
+  .settings(
+    name := "environment-cabinet-pipeline",
+    publishArtifact := false,
+    assembly / mainClass := Some(s"$organization.clda.EnvironmentCabinet"),
+    buildSettings,
+    pipelineSettings,
+    packageSettings
+  )
+  .dependsOn(
+    basePipeline
+  )
+
+lazy val plcEnergydata = (project in file("clda/plc_energydata"))
+  .settings(
+    name := "plc-energydata-pipeline",
+    publishArtifact := false,
+    assembly / mainClass := Some(s"$organization.clda.PlcEnergydata"),
+    buildSettings,
+    pipelineSettings,
+    packageSettings
+  )
+  .dependsOn(
+    basePipeline
+  )
+
+lazy val xtsCycletime = (project in file("clda/xts_cycletime"))
+  .settings(
+    name := "xts-cycletime-pipeline",
+    publishArtifact := false,
+    assembly / mainClass := Some(s"$organization.clda.XtsCycletime"),
+    buildSettings,
+    pipelineSettings,
+    packageSettings
+  )
+  .dependsOn(
+    basePipeline
   )

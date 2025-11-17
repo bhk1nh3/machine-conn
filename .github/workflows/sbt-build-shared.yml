@@ -12,12 +12,20 @@
 # Name of the workflow which appears also as batch designator
 name: 'MACHINE CONNECTIVITY Pipelines - sbt CI workflow'
 
+
 # Controls when the workflow will run
 on:
   # Triggers the workflow on push or pull request events
   push:
     branches:
       - main
+    paths:
+      - 'project/**'
+      - 'conf/**'
+      - 'base-pipeline/src/main/**'
+      - 'setup-init/**'
+      - 'curvedata-generic/**'
+      - 'clda/**'
   pull_request:
     types:
       - opened
@@ -27,6 +35,13 @@ on:
     branches:
       - develop
       - main
+    paths:
+      - 'project/**'
+      - 'conf/**'
+      - 'base-pipeline/src/main/**'
+      - 'setup-init/**'
+      - 'curvedata-generic/**'
+      - 'clda/**'
 
 # Multiple jobs are executed in parallel per default
 jobs:
@@ -82,7 +97,7 @@ jobs:
         shell: bash
     # Set job scoped environmental variables
     env:
-      DEPLOYMENT_BUNDLE_PATH: curvedata-generic/conf/map/deploy
+      DEPLOYMENT_BUNDLE_PATH: conf/map/deploy
       DEPLOYMENT_CONFIG_FILE: databricks-deployment-properties.json
     # Define job outputs
     outputs:

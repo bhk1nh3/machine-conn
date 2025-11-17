@@ -1,0 +1,97 @@
+{
+  "bundle_name": "machine-conn-pipelines",
+  "bundle_targets": {
+    "development": {
+      "deployment_matrix": {
+        "include": [
+          {
+            "environment": "dbw-me-bmlp-emea-d4s-d"
+          }
+          ]
+      },
+      "process_jobs": {
+        "machine-pipelines-setup-init": {
+          "run_flags": [
+            "--refresh-all",
+            "--restart",
+            "--no-wait"
+          ]
+        }
+      },
+      "cleanup_jobs": {
+        "machine-pipelines-setup-cleanup": {
+          "run_flags": [
+            "--refresh-all",
+            "--restart"
+          ]
+        },
+        "curvedata-generic-pipeline-cleanup": {
+          "run_flags": [
+            "--refresh-all",
+            "--restart"
+          ]
+        }
+      },
+      "cleanup_volume_paths": [
+        "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/curvedata_generic/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR",
+        "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/clda/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR"
+      ]
+    },
+    "quality-assurance": {
+      "deployment_matrix": {
+        "include": [
+          {
+            "environment": "dbw-me-bmlp-emea-d4s-q"
+          }
+        ]
+      },
+      "process_jobs": {
+        "machine-pipelines-setup-init": {
+          "run_flags": [
+            "--refresh-all",
+            "--restart",
+            "--no-wait"
+          ]
+        }
+      },
+      "cleanup_jobs": {
+        "machine-pipelines-setup-cleanup": {
+          "run_flags": [
+            "--refresh-all",
+            "--restart"
+          ]
+        },
+        "curvedata-generic-pipeline-cleanup": {
+          "run_flags": [
+            "--refresh-all",
+            "--restart"
+          ]
+        }
+      },
+      "cleanup_volume_paths": [
+        "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/curvedata_generic/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR",
+        "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/clda/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR"
+      ]
+    },
+    "production": {
+      "deployment_matrix": {
+        "include": [
+          {
+            "environment": "dbw-me-bmlp-emea-d4s-p"
+          }
+        ]
+      },
+      "process_jobs": {
+        "machine-pipelines-setup-init": {
+          "run_flags": [
+            "--refresh-all",
+            "--restart",
+            "--no-wait"
+          ]
+        }
+      },
+      "cleanup_jobs": {},
+      "cleanup_volume_paths": []
+    }
+  }
+}
