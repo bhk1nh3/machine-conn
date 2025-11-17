@@ -24,10 +24,8 @@ trait BasePipeline extends Logging {
     .enableHiveSupport()
     .getOrCreate()
 
-  MachineConnUdf.register()
-
   def registerCustomUDFs(): Unit = {
-    ()
+    MachineConnUdf.register()
   }
 
   /** Run method for vasapi pipelines.
