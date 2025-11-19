@@ -39,7 +39,6 @@ resources:
           run_if: ALL_SUCCESS
           run_job_task:
             job_id: ${resources.jobs.curvedata-generic-pipeline-stream.id}
-            wait_for_completion: false
 
         - task_key: Run_clda_collective_machinedata_Pipeline_Stream
           description: Start the CLDA streaming pipeline.
@@ -48,7 +47,6 @@ resources:
           run_if: ALL_SUCCESS
           run_job_task:
             job_id: ${resources.jobs.clda-collective-machinedata-pipeline-stream.id}
-            wait_for_completion: false
 
         - task_key: Run_ipn_processes_eps_Pipeline_Stream
           description: Start the EPS ipn_processes streaming pipeline.
@@ -57,7 +55,6 @@ resources:
           run_if: ALL_SUCCESS
           run_job_task:
             job_id: ${resources.jobs.ipn-processes-pipeline-stream.id}
-            wait_for_completion: false
 
       job_clusters:
         - job_cluster_key: dbw-jc-dbr-16-4lts-sn
@@ -189,7 +186,7 @@ resources:
               max_workers: 2
 
     ipn-processes-pipeline-stream:
-      name: Curve Data Pipeline Stream
+      name: IPN Processes Pipeline Stream
       description: Streaming pipelines processing data for processes in IPN from landing to raw layers.
       queue:
         enabled: true
