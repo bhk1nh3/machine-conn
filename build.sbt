@@ -48,6 +48,7 @@ lazy val core = (project in file("."))
     ,plcEnergydata
     ,xtsCycletime
     ,lbwVisionDbc
+    ,curvedataOpp
   )
   .aggregate(
     basePipeline
@@ -57,6 +58,7 @@ lazy val core = (project in file("."))
     ,plcEnergydata
     ,xtsCycletime
     ,lbwVisionDbc
+    ,curvedataOpp
   )
 
 
@@ -94,6 +96,19 @@ lazy val curvedataGeneric = (project in file("curvedata-generic"))
     name := "curvedata-generic-pipeline",
     publishArtifact := false,
     assembly / mainClass := Some(s"$organization.curvedata.CurvedataGeneric"),
+    buildSettings,
+    pipelineSettings,
+    packageSettings
+  )
+  .dependsOn(
+    basePipeline
+  )
+
+lazy val curvedataOpp = (project in file("curvedata-opp"))
+  .settings(
+    name := "curvedata-opp-pipeline",
+    publishArtifact := false,
+    assembly / mainClass := Some(s"$organization.curvedata.CurvedataOpp"),
     buildSettings,
     pipelineSettings,
     packageSettings
