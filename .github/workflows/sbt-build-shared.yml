@@ -26,6 +26,7 @@ on:
       - 'setup-init/**'
       - 'curvedata-generic/**'
       - 'clda/**'
+      - 'src/**'
   pull_request:
     types:
       - opened
@@ -42,6 +43,7 @@ on:
       - 'setup-init/**'
       - 'curvedata-generic/**'
       - 'clda/**'
+      - 'src/**'
 
 # Multiple jobs are executed in parallel per default
 jobs:
