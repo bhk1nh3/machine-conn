@@ -1,0 +1,193 @@
+# Copyright (c) 2025 Robert Bosch GmbH and its subsidiaries.
+# This program and the accompanying materials are made available under
+# the terms of the Bosch Internal Open Source License v4
+# which accompanies this distribution, and is available at
+# http://bios.intranet.bosch.com/bioslv4.txt
+
+
+resources:
+  jobs:
+    machine-pipelines-setup-init:
+      name: Machine Data Pipeline Base Setup
+      description: Initial setup of common functions for the Machine Data pipelines.
+      queue:
+        enabled: true
+      max_concurrent_runs: 1
+      webhook_notifications:
+        on_failure:
+          - id: ${var.teams_notification_channel_id}
+        on_success:
+          - id: ${var.teams_notification_channel_id}
+      tasks:
+        - task_key: Configure_Machine_Data_Pipeline_Functions
+          description: Configure Machine Data Pipeline Functions
+          libraries:
+            - jar: ../artifacts/machine-conn-pipelines_*-assembly.jar
+          spark_jar_task:
+            main_class_name: com.bosch.asc.pipelines.machineconn.PipelineSetup
+            parameters: [
+              map-setup-init/init.functions.application.conf
+            ]
+          job_cluster_key: dbw-jc-dbr-16-4lts-sn
+          health:
+            rules:
+              - metric: RUN_DURATION_SECONDS
+                op: GREATER_THAN
+                value: 300
+
+        - task_key: Run_curve_data_Pipeline_Stream
+          description: Start the Curve Data streaming pipeline.
+          depends_on:
+            - task_key: Configure_Machine_Data_Pipeline_Functions
+          run_if: ALL_SUCCESS
+          run_job_task:
+            job_id: ${resources.jobs.curvedata-generic-pipeline-stream.id}
+            wait_for_completion: false
+
+        - task_key: Run_clda_collective_machinedata_Pipeline_Stream
+          description: Start the CLDA streaming pipeline.
+          depends_on:
+            - task_key: Configure_Machine_Data_Pipeline_Functions
+          run_if: ALL_SUCCESS
+          run_job_task:
+            job_id: ${resources.jobs.clda-collective-machinedata-pipeline-stream.id}
+            wait_for_completion: false
+
+      job_clusters:
+        - job_cluster_key: dbw-jc-dbr-16-4lts-sn
+          new_cluster:
+            spark_version: 16.4.x-scala2.13
+            spark_env_vars:
+              DATABRICKS_CATALOG_NAME: ${var.DATABRICKS_CATALOG_NAME}
+              DATABRICKS_BUNDLE_NAME: ${bundle.name}
+              DATABRICKS_BUNDLE_SUFFIX: ${var.databricks_bundle_suffix}
+              DATABRICKS_GROUP_PREFIX: ${var.databricks_group_prefix}
+            azure_attributes:
+              availability: ON_DEMAND_AZURE
+            node_type_id: Standard_D4d_v4
+            runtime_engine: STANDARD
+            enable_elastic_disk: true
+            kind: CLASSIC_PREVIEW
+            data_security_mode: DATA_SECURITY_MODE_DEDICATED
+            single_user_name: ${workspace.current_user.userName}
+            is_single_node: true
+            num_workers: 1
+
+
+    clda-collective-machinedata-pipeline-stream:
+      name: CLDA Machinedata Pipeline Stream
+      description: Streaming pipeline processing CLDA machine data.
+      queue:
+        enabled: true
+      max_concurrent_runs: 1
+      continuous:
+        pause_status: PAUSED
+      tasks:
+        - task_key: CLDA_environment_cabinet_Pipeline_Stream
+          description: Streaming pipeline CLDA environment-cabinet from landing topics to the tables
+          libraries:
+            - jar: ../artifacts/machine-conn-pipelines*-assembly.jar
+          spark_jar_task:
+            main_class_name: com.bosch.asc.pipelines.clda.EnvironmentCabinet
+            parameters: [
+              "map-environment-cabinet/process.tables.application.conf"
+            ]
+          job_cluster_key: dbw-jc-dbr-16-4lts-xs
+          timeout_seconds: ${var.databricks_task_timeout}
+
+        - task_key: CLDA_plc_energydata_Pipeline_Stream
+          description: Streaming pipeline CLDA plc-energydata from landing topics to the tables
+          libraries:
+            - jar: ../artifacts/machine-conn-pipelines*-assembly.jar
+          spark_jar_task:
+            main_class_name: com.bosch.asc.pipelines.clda.PlcEnergydata
+            parameters: [
+              "map-plc-energydata/process.tables.application.conf"
+            ]
+          job_cluster_key: dbw-jc-dbr-16-4lts-xs
+          timeout_seconds: ${var.databricks_task_timeout}
+
+        - task_key: CLDA_xts_cycletime_Pipeline_Stream
+          description: Streaming pipeline CLDA xts-cycletime from landing topics to the tables
+          libraries:
+            - jar: ../artifacts/machine-conn-pipelines*-assembly.jar
+          spark_jar_task:
+            main_class_name: com.bosch.asc.pipelines.clda.XtsCycletime
+            parameters: [
+              "map-xts-cycletime/process.tables.application.conf"
+            ]
+          job_cluster_key: dbw-jc-dbr-16-4lts-xs
+          timeout_seconds: ${var.databricks_task_timeout}
+
+      
+      job_clusters:
+        - job_cluster_key: "dbw-jc-dbr-16-4lts-xs"
+          new_cluster:
+            spark_version: 16.4.x-scala2.13
+            spark_env_vars:
+              DATABRICKS_CATALOG_NAME: ${var.DATABRICKS_CATALOG_NAME}
+              DATABRICKS_BUNDLE_NAME: ${bundle.name}
+              DATABRICKS_BUNDLE_SUFFIX: ${var.databricks_bundle_suffix}
+              DATABRICKS_GROUP_PREFIX: ${var.databricks_group_prefix}
+            azure_attributes:
+              availability: ON_DEMAND_AZURE
+            driver_node_type_id: Standard_E4d_v4
+            node_type_id: Standard_E4d_v4
+            runtime_engine: STANDARD
+            enable_elastic_disk: true
+            kind: CLASSIC_PREVIEW
+            data_security_mode: DATA_SECURITY_MODE_DEDICATED
+            single_user_name: ${workspace.current_user.userName}
+            num_workers: 2
+            autoscale:
+              min_workers: 0
+              max_workers: 2
+
+        
+    curvedata-generic-pipeline-stream:
+      name: Curve Data Pipeline Stream
+      description: Streaming Curve Data pipeline processing data from landing to raw layers.
+      queue:
+        enabled: true
+      max_concurrent_runs: 1
+      webhook_notifications:
+        on_failure:
+          - id: ${var.teams_notification_channel_id}
+        on_success:
+          - id: ${var.teams_notification_channel_id}
+      continuous:
+        pause_status: PAUSED
+      tasks:
+        - task_key: Curve_Data_Pipeline_Stream_Landing_2_Raw
+          description: Streaming pipeline processing Curve Data from landing topics to the tables in the raw layers.
+          libraries:
+            - jar: ../artifacts/machine-conn-pipelines_*-assembly.jar
+          spark_jar_task:
+            main_class_name: com.bosch.asc.pipelines.curvedata.CurvedataGeneric
+            parameters: [
+              map-curvedata-generic/process.tables.application.conf
+            ]
+          job_cluster_key: dbw-jc-dbr-16-4lts-xs
+          timeout_seconds: ${var.databricks_task_timeout}
+      job_clusters:
+        - job_cluster_key: dbw-jc-dbr-16-4lts-xs
+          new_cluster:
+            spark_version: 16.4.x-scala2.13
+            spark_env_vars:
+              DATABRICKS_CATALOG_NAME: ${var.DATABRICKS_CATALOG_NAME}
+              DATABRICKS_BUNDLE_NAME: ${bundle.name}
+              DATABRICKS_BUNDLE_SUFFIX: ${var.databricks_bundle_suffix}
+              DATABRICKS_GROUP_PREFIX: ${var.databricks_group_prefix}
+            azure_attributes:
+              availability: ON_DEMAND_AZURE
+            driver_node_type_id: Standard_E4d_v4
+            node_type_id: Standard_E4d_v4
+            runtime_engine: STANDARD
+            enable_elastic_disk: true
+            kind: CLASSIC_PREVIEW
+            data_security_mode: DATA_SECURITY_MODE_DEDICATED
+            single_user_name: ${workspace.current_user.userName}
+            num_workers: 2
+            autoscale:
+              min_workers: 0
+              max_workers: 2
