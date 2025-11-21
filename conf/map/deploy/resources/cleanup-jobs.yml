@@ -100,6 +100,54 @@ resources:
             is_single_node: true
             num_workers: 1
 
+    curvedata-opp-pipeline-cleanup:
+      name: Curve Data OPP Pipeline Cleanup
+      description: Remove tables, views and others related to the curve data pipeline.
+      queue:
+        enabled: true
+      max_concurrent_runs: 1
+      webhook_notifications:
+        on_failure:
+          - id: ${var.teams_notification_channel_id}
+        on_success:
+          - id: ${var.teams_notification_channel_id}
+      tasks:
+        - task_key: Cleanup_curve_data_Pipeline_Tables
+          description: Drop all related curve data pipeline tables and views.
+          libraries:
+            - jar: ../artifacts/machine-conn-pipelines_*-assembly.jar
+          spark_jar_task:
+            main_class_name: com.bosch.asc.pipelines.curvedata.CurvedataOPP
+            parameters: [
+              map-curvedata-opp/cleanup.tables.application.conf
+            ]
+          job_cluster_key: dbw-jc-dbr-16-4lts-sn
+          health:
+            rules:
+              - metric: RUN_DURATION_SECONDS
+                op: GREATER_THAN
+                value:
+                  600
+      job_clusters:
+        - job_cluster_key: dbw-jc-dbr-16-4lts-sn
+          new_cluster:
+            spark_version: 16.4.x-scala2.13
+            spark_env_vars:
+              DATABRICKS_CATALOG_NAME: ${var.DATABRICKS_CATALOG_NAME}
+              DATABRICKS_BUNDLE_NAME: ${bundle.name}
+              DATABRICKS_BUNDLE_SUFFIX: ${var.databricks_bundle_suffix}
+              DATABRICKS_GROUP_PREFIX: ${var.databricks_group_prefix}
+            azure_attributes:
+              availability: ON_DEMAND_AZURE
+            node_type_id: Standard_D4d_v4
+            runtime_engine: STANDARD
+            enable_elastic_disk: true
+            kind: CLASSIC_PREVIEW
+            data_security_mode: DATA_SECURITY_MODE_DEDICATED
+            single_user_name: ${workspace.current_user.userName}
+            is_single_node: true
+            num_workers: 1
+
     clda-pipeline-cleanup:
       name: CLDA Data Pipeline Cleanup
       description: Remove tables, views and others related to the clda data pipelines.

@@ -108,7 +108,7 @@ lazy val curvedataOpp = (project in file("curvedata-opp"))
   .settings(
     name := "curvedata-opp-pipeline",
     publishArtifact := false,
-    assembly / mainClass := Some(s"$organization.curvedata.CurvedataOpp"),
+    assembly / mainClass := Some(s"$organization.curvedata.CurvedataOPP"),
     buildSettings,
     pipelineSettings,
     packageSettings
