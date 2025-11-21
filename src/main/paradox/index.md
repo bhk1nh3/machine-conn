@@ -3,6 +3,9 @@
 @@@ index
 
 * [Overview](overview.md)
+* [CurveData Generic](curvedata-generic.md)
+* [Open Production Protocol (OPP)](opp.md)
+* [CLDA Pipelines](clda.md)
 * [Further Resources](furtherresources.md)
 
 @@@
