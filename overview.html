@@ -38,7 +38,10 @@
 <div class="nav-toc">
 <ul>
   <li><a href="overview.html" class="active page">Overview</a></li>
-  <li><a href="furtherresources.html" class="page">furtherresources.html</a></li>
+  <li><a href="curvedata-generic.html" class="page">Curvedata Generic</a></li>
+  <li><a href="opp.html" class="page">Open Production Protocol (OPP)</a></li>
+  <li><a href="clda.html" class="page">CLDA Data Pipelines</a></li>
+  <li><a href="furtherresources.html" class="page">Further Resources</a></li>
 </ul>
 </div>
 
@@ -76,7 +79,10 @@ C16.952,7,17,6.553,17,6c0-0.553-0.048-1-0.6-1H3.6C3.048,5,3,5.447,3,6C3,6.553,3.
 <div class="nav-toc">
 <ul>
   <li><a href="overview.html" class="active page">Overview</a></li>
-  <li><a href="furtherresources.html" class="page">furtherresources.html</a></li>
+  <li><a href="curvedata-generic.html" class="page">Curvedata Generic</a></li>
+  <li><a href="opp.html" class="page">Open Production Protocol (OPP)</a></li>
+  <li><a href="clda.html" class="page">CLDA Data Pipelines</a></li>
+  <li><a href="furtherresources.html" class="page">Further Resources</a></li>
 </ul>
 </div>
 
@@ -104,93 +110,17 @@ C16.952,7,17,6.553,17,6c0-0.553-0.048-1-0.6-1H3.6C3.048,5,3,5.447,3,6C3,6.553,3.
 <h1><a href="#overview" name="overview" class="anchor"><span class="anchor-link"></span></a>Overview</h1>
 <p>This page contains an overview on the components of this project. See <a href="https://inside-docupedia.bosch.com/confluence/x/7prRjg">this</a> page for more detailed information.</p>
 <h2><a href="#curvedata-generic" name="curvedata-generic" class="anchor"><span class="anchor-link"></span></a>CurveData Generic</h2>
-<p>CurveData generic is a data structure that attempts to standardize machine connectivity data into a common format, enabling simpler usage for users and applications. It was initially developed as part of the <a href="https://inside-docupedia.bosch.com/confluence/x/tpL86w">CLDA project</a> and its data pipelines.</p>
-<p>A sample for such a message looks as follows:</p>
-<pre class="prettyprint"><code class="language-json">{
-  &quot;message_name&quot;: &quot;&quot;,
-  &quot;version&quot;: &quot;&quot;,
-  &quot;unique_id&quot;: &quot;&quot;,
-  &quot;global_machine_identifier&quot;: &quot;&quot;,
-  &quot;not_parseable&quot;: &quot;false&quot;,
-  &quot;event_category&quot;: &quot;PartProcess&quot;,
-  &quot;uniquepart_id&quot;: &quot;01221009003991072506043330A20179&quot;,
-  &quot;location_id&quot;: &quot;00000000020602450001100310001&quot;,
-  &quot;line_number&quot;: &quot;0206&quot;,
-  &quot;station_number&quot;: &quot;&quot;,
-  &quot;process_number&quot;: &quot;624&quot;,
-  &quot;process_prefix&quot;: &quot;uva&quot;,
-  &quot;result_timestamp&quot;: &quot;2025-06-07T12:14:00.000Z&quot;,
-  &quot;reference_key&quot;: &quot;206.245.1.1.31.1_20250607141319&quot;,
-  &quot;event_metadata&quot;: [
-    {
-      &quot;key&quot;: &quot;&quot;,
-      &quot;value&quot;: &quot;&quot;
-    }
-  ],
-  &quot;event_result_value&quot;: [
-    {
-      &quot;name&quot;: &quot;&quot;,
-      &quot;value&quot;: &quot;&quot;,
-      &quot;result&quot;: &quot;9&quot;,
-      &quot;lolim&quot;: &quot;0&quot;,
-      &quot;uplim&quot;: &quot;0&quot;,
-      &quot;setvalue&quot;: &quot;0&quot;,
-      &quot;checktype&quot;: &quot;3&quot;,
-      &quot;unit&quot;: &quot;&quot;,
-      &quot;datatype&quot;: &quot;4&quot;
-    }
-  ],
-  &quot;curvedata&quot;: [
-    {
-      &quot;subset_name&quot;: &quot;mover_position&quot;,
-      &quot;type&quot;: &quot;uv_tunnel&quot;,
-      &quot;x_unit&quot;: &quot;msec&quot;,
-      &quot;y1_unit&quot;: &quot;mm&quot;,
-      &quot;y2_unit&quot;: &quot;mm&quot;,
-      &quot;y3_unit&quot;: &quot;mm&quot;,
-      &quot;x_name&quot;: &quot;uvameastime&quot;,
-      &quot;y1_name&quot;: &quot;uvaxaxispos&quot;,
-      &quot;y2_name&quot;: &quot;uvayaxispos&quot;,
-      &quot;y3_name&quot;: &quot;uvazaxispos&quot;,
-      &quot;curve&quot;: [
-        {
-          &quot;x&quot;: 0.0,
-          &quot;y1&quot;: 6180.0293,
-          &quot;y2&quot;: 58.9999,
-          &quot;y3&quot;: 19.4999
-        },
-        {
-          &quot;x&quot;: 10.0,
-          &quot;y1&quot;: 6180.015,
-          &quot;y2&quot;: 58.9999,
-          &quot;y3&quot;: 19.4999
-        },
-        {
-          &quot;x&quot;: 20.0,
-          &quot;y1&quot;: 6180.0093,
-          &quot;y2&quot;: 58.9999,
-          &quot;y3&quot;: 19.4999
-        }
-      ],
-      &quot;curve_metadata&quot;: [
-        {
-          &quot;key&quot;: &quot;adtmeasvalues&quot;,
-          &quot;value&quot;: &quot;302&quot;
-        }
-      ]
-    }
-  ]
-}
-</code></pre>
-<p>The <code>curvedata-generic</code> module in this repository implements a pipeline that transfers machine connectivity data in this format to the Manufacturing Analytics Platform (MAP). It uses the <a href="https://github.boschdevcloud.com/bios-asc/vasapi">vasapi library</a> to consume <code>curvedata-generic</code> messages published to kafka and transport them to MAP (Databricks on Azure).</p>
+<p>CurveData generic is a data structure that attempts to standardize machine connectivity data into a common format, enabling simpler usage for users and applications. It was initially developed as part of the <a href="https://inside-docupedia.bosch.com/confluence/x/tpL86w">CLDA project</a> and its data pipelines. See <a href="curvedata-generic.html">this sub-page</a> for more details.</p>
 <h2><a href="#opp-openproductionprotocol" name="opp-openproductionprotocol" class="anchor"><span class="anchor-link"></span></a>OPP - OpenProductionProtocol</h2>
 <p>To quote from the <a href="https://github.boschdevcloud.com/NexeedFoundation/OpenProductionProtocol/tree/master">OPP repository</a>:</p>
 <blockquote>
   <p>Open Production Protocol (OPP) is an application-level protocol, that uses standardized domain events (in form of JSON messages) for the information exchange between machines and solutions in manufacturing.</p>
 </blockquote>
-<p>This data structure is recently emerging as a new standard for machine connectivity data across BBM. An implementation for a transport pipeline to MAP will be added in future releases to this repository.</p>
+<p>This data structure is recently emerging as a new standard for machine connectivity data across BBM. See <a href="opp.html">this sub-page</a> for more details.</p>
+<h2><a href="#clda-pipelines" name="clda-pipelines" class="anchor"><span class="anchor-link"></span></a>CLDA Pipelines</h2>
+<p>A set of machine connectivity pipelines developed as part of the cluster line 2 data project (CLDA). See <a href="clda.html">this sub-page</a> for more details.</p>
 <div class="nav-next">
-<p><strong>Next:</strong> <a href="furtherresources.html">furtherresources.html</a></p>
+<p><strong>Next:</strong> <a href="curvedata-generic.html">Curvedata Generic</a></p>
 </div>
 </div>
 <div class="large-3 show-for-large column" data-sticky-container>
@@ -203,6 +133,7 @@ C16.952,7,17,6.553,17,6c0-0.553-0.048-1-0.6-1H3.6C3.048,5,3,5.447,3,6C3,6.553,3.
   <ul>
     <li><a href="overview.html#curvedata-generic" class="header">CurveData Generic</a></li>
     <li><a href="overview.html#opp-openproductionprotocol" class="header">OPP - OpenProductionProtocol</a></li>
+    <li><a href="overview.html#clda-pipelines" class="header">CLDA Pipelines</a></li>
   </ul></li>
 </ul>
 </div>
