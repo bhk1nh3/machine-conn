@@ -4,9 +4,8 @@
   "title": "OPP (One Production Protocol) Schema",
   "description": "Schema for Manufacturing Execution System (MES) OPP messages",
   "type": "object",
-  "required": ["msg_header"],
   "properties": {
-    "msg_header": {
+    "header": {
       "type": "object",
       "description": "OPP header",
       "properties": {
@@ -42,10 +41,19 @@
                 "area": {
                   "type": "string"
                 },
+                "sapPlantId": {
+                  "type": "string"
+                },
+                "processPrefix": {
+                  "type": "string"
+                },
                 "fuNo": {
                   "type": "string"
                 },
                 "lineNo": {
+                  "type": "string"
+                },
+                "processNumber": {
                   "type": "string"
                 },
                 "plant": {
@@ -88,7 +96,7 @@
         }
       }
     },
-    "msg_body": {
+    "body": {
       "type": "object",
       "description": "OPP body",
       "properties": {

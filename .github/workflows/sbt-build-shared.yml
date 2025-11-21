@@ -25,6 +25,7 @@ on:
       - 'base-pipeline/src/main/**'
       - 'setup-init/**'
       - 'curvedata-generic/**'
+      - 'curvedata-opp/**'
       - 'clda/**'
   pull_request:
     types:
@@ -41,6 +42,7 @@ on:
       - 'base-pipeline/src/main/**'
       - 'setup-init/**'
       - 'curvedata-generic/**'
+      - 'curvedata-opp/**'
       - 'clda/**'
 
 # Multiple jobs are executed in parallel per default
