@@ -4,7 +4,6 @@
 # which accompanies this distribution, and is available at
 # http://bios.intranet.bosch.com/bioslv4.txt
 
-
 resources:
   jobs:
     machine-pipelines-setup-init:
@@ -25,9 +24,7 @@ resources:
             - jar: ../artifacts/machine-conn-pipelines_*-assembly.jar
           spark_jar_task:
             main_class_name: com.bosch.asc.pipelines.machineconn.PipelineSetup
-            parameters: [
-              map-setup-init/init.functions.application.conf
-            ]
+            parameters: [map-setup-init/init.functions.application.conf]
           job_cluster_key: dbw-jc-dbr-16-4lts-sn
           health:
             rules:
@@ -73,7 +70,6 @@ resources:
             is_single_node: true
             num_workers: 1
 
-
     clda-collective-machinedata-pipeline-stream:
       name: CLDA Machinedata Pipeline Stream
       description: Streaming pipeline processing CLDA machine data.
@@ -89,9 +85,8 @@ resources:
             - jar: ../artifacts/machine-conn-pipelines*-assembly.jar
           spark_jar_task:
             main_class_name: com.bosch.asc.pipelines.clda.EnvironmentCabinet
-            parameters: [
-              "map-environment-cabinet/process.tables.application.conf"
-            ]
+            parameters:
+              ["map-environment-cabinet/process.tables.application.conf"]
           job_cluster_key: dbw-jc-dbr-16-4lts-xs
           timeout_seconds: ${var.databricks_task_timeout}
 
@@ -101,9 +96,7 @@ resources:
             - jar: ../artifacts/machine-conn-pipelines*-assembly.jar
           spark_jar_task:
             main_class_name: com.bosch.asc.pipelines.clda.PlcEnergydata
-            parameters: [
-              "map-plc-energydata/process.tables.application.conf"
-            ]
+            parameters: ["map-plc-energydata/process.tables.application.conf"]
           job_cluster_key: dbw-jc-dbr-16-4lts-xs
           timeout_seconds: ${var.databricks_task_timeout}
 
@@ -113,13 +106,21 @@ resources:
             - jar: ../artifacts/machine-conn-pipelines*-assembly.jar
           spark_jar_task:
             main_class_name: com.bosch.asc.pipelines.clda.XtsCycletime
-            parameters: [
-              "map-xts-cycletime/process.tables.application.conf"
-            ]
+            parameters: ["map-xts-cycletime/process.tables.application.conf"]
           job_cluster_key: dbw-jc-dbr-16-4lts-xs
           timeout_seconds: ${var.databricks_task_timeout}
 
-      
+        - task_key: CLDA_twa_discrete_values_Pipeline_Stream
+          description: Streaming pipeline CLDA xts-cycletime from landing topics to the tables
+          libraries:
+            - jar: ../artifacts/machine-conn-pipelines*-assembly.jar
+          spark_jar_task:
+            main_class_name: com.bosch.asc.pipelines.clda.TwaDiscreteValues
+            parameters:
+              ["map-twa-discrete-values/process.tables.application.conf"]
+          job_cluster_key: dbw-jc-dbr-16-4lts-xs
+          timeout_seconds: ${var.databricks_task_timeout}
+
       job_clusters:
         - job_cluster_key: "dbw-jc-dbr-16-4lts-xs"
           new_cluster:
@@ -143,7 +144,6 @@ resources:
               min_workers: 0
               max_workers: 2
 
-        
     curvedata-generic-pipeline-stream:
       name: Curve Data Pipeline Stream
       description: Streaming Curve Data pipeline processing data from landing to raw layers.
@@ -164,9 +164,7 @@ resources:
             - jar: ../artifacts/machine-conn-pipelines_*-assembly.jar
           spark_jar_task:
             main_class_name: com.bosch.asc.pipelines.curvedata.CurvedataGeneric
-            parameters: [
-              map-curvedata-generic/process.tables.application.conf
-            ]
+            parameters: [map-curvedata-generic/process.tables.application.conf]
           job_cluster_key: dbw-jc-dbr-16-4lts-xs
           timeout_seconds: ${var.databricks_task_timeout}
       job_clusters:
