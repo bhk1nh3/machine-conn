@@ -48,6 +48,7 @@ lazy val core = (project in file("."))
     ,plcEnergydata
     ,xtsCycletime
     ,twaDiscreteValues
+    ,adtDiscreteValues
   )
   .aggregate(
     basePipeline
@@ -57,6 +58,7 @@ lazy val core = (project in file("."))
     ,plcEnergydata
     ,xtsCycletime
     ,twaDiscreteValues
+    ,adtDiscreteValues
   )
 
 
@@ -147,6 +149,19 @@ lazy val twaDiscreteValues = (project in file("clda/twa_discrete_values"))
     name := "twa-discrete-values-pipeline",
     publishArtifact := false,
     assembly / mainClass := Some(s"$organization.clda.TwaDiscreteValues"),
+    buildSettings,
+    pipelineSettings,
+    packageSettings
+  )
+  .dependsOn(
+    basePipeline
+  )
+
+lazy val adtDiscreteValues = (project in file("clda/adt_discrete_values"))
+  .settings(
+    name := "adt-discrete-values-pipeline",
+    publishArtifact := false,
+    assembly / mainClass := Some(s"$organization.clda.AdtDiscreteValues"),
     buildSettings,
     pipelineSettings,
     packageSettings

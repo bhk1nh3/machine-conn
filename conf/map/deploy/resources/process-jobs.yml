@@ -111,13 +111,24 @@ resources:
           timeout_seconds: ${var.databricks_task_timeout}
 
         - task_key: CLDA_twa_discrete_values_Pipeline_Stream
-          description: Streaming pipeline CLDA xts-cycletime from landing topics to the tables
+          description: Streaming pipeline CLDA twa process data from landing topics to the tables
           libraries:
             - jar: ../artifacts/machine-conn-pipelines*-assembly.jar
           spark_jar_task:
             main_class_name: com.bosch.asc.pipelines.clda.TwaDiscreteValues
             parameters:
               ["map-twa-discrete-values/process.tables.application.conf"]
+          job_cluster_key: dbw-jc-dbr-16-4lts-xs
+          timeout_seconds: ${var.databricks_task_timeout}
+
+        - task_key: CLDA_adt_discrete_values_Pipeline_Stream
+          description: Streaming pipeline CLDA adt process data from landing topics to the tables
+          libraries:
+            - jar: ../artifacts/machine-conn-pipelines*-assembly.jar
+          spark_jar_task:
+            main_class_name: com.bosch.asc.pipelines.clda.AdtDiscreteValues
+            parameters:
+              ["map-adt-discrete-values/process.tables.application.conf"]
           job_cluster_key: dbw-jc-dbr-16-4lts-xs
           timeout_seconds: ${var.databricks_task_timeout}
 
