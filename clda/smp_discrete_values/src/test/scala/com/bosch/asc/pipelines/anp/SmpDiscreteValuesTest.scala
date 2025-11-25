@@ -19,7 +19,7 @@ import org.scalatest.matchers.must.Matchers
 
 import scala.util.{Failure, Success}
 
-class TwaDiscreteValuesTest
+class SmpDiscreteValuesTest
     extends AnyFlatSpec
     with Matchers
     with BeforeAndAfter
