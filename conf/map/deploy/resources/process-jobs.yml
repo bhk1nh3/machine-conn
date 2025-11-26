@@ -49,15 +49,6 @@ resources:
             job_id: ${resources.jobs.curvedata-opp-pipeline-stream.id}
             wait_for_completion: false
 
-        - task_key: Run_curve_data_OPP_Flattened_Pipeline_Stream
-          description: Start the Curve Data OPP streaming pipeline.
-          depends_on:
-            - task_key: Configure_Machine_Data_Pipeline_Functions
-          run_if: ALL_SUCCESS
-          run_job_task:
-            job_id: ${resources.jobs.curvedata-opp-flattened-pipeline-stream.id}
-            wait_for_completion: false
-
         - task_key: Run_clda_collective_machinedata_Pipeline_Stream
           description: Start the CLDA streaming pipeline.
           depends_on:
