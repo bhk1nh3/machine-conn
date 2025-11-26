@@ -22,7 +22,7 @@ resources:
         - task_key: Configure_Machine_Data_Pipeline_Functions
           description: Configure Machine Data Pipeline Functions
           libraries:
-            - jar: ../artifacts/machine-conn-pipelines_*-assembly.jar
+            - jar: ../artifacts/machine-conn-pipelines*-assembly.jar
           spark_jar_task:
             main_class_name: com.bosch.asc.pipelines.machineconn.PipelineSetup
             parameters: [
@@ -165,7 +165,7 @@ resources:
         - task_key: Curve_Data_Pipeline_Stream_Landing_2_Raw
           description: Streaming pipeline processing Curve Data from landing topics to the tables in the raw layers.
           libraries:
-            - jar: ../artifacts/machine-conn-pipelines_*-assembly.jar
+            - jar: ../artifacts/machine-conn-pipelines*-assembly.jar
           spark_jar_task:
             main_class_name: com.bosch.asc.pipelines.curvedata.CurvedataGeneric
             parameters: [
@@ -211,7 +211,7 @@ resources:
         - task_key: Curve_Data_Pipeline_Stream_Landing_2_Raw
           description: Streaming pipeline processing Curve Data from landing topics to the tables in the raw layers.
           libraries:
-            - jar: ../artifacts/machine-conn-pipelines_*-assembly.jar
+            - jar: ../artifacts/machine-conn-pipelines*-assembly.jar
           spark_jar_task:
             main_class_name: com.bosch.asc.pipelines.curvedata.CurvedataOPP
             parameters: [
@@ -277,7 +277,7 @@ resources:
         - task_key: Curve_Data_OPP_Pipeline_Stream_Landing_2_Raw
           description: Streaming pipeline processing Curve Data OPP from landing topics to the tables in the raw layers.
           libraries:
-            - jar: ../artifacts/machine-conn-pipelines_*-assembly.jar
+            - jar: ../artifacts/machine-conn-pipelines*-assembly.jar
           spark_jar_task:
             main_class_name: com.bosch.asc.pipelines.curvedata.CurvedataOPP
             parameters: [
@@ -325,7 +325,7 @@ resources:
         - task_key: OPP_Flattened_Pipeline_Stream_Raw_2_Harmonized
           description: Streaming pipeline processing OPP from raw topics to the tables in the harmonized layers.
           libraries:
-            - jar: ../artifacts/machine-conn-pipelines_*-assembly.jar
+            - jar: ../artifacts/machine-conn-pipelines*-assembly.jar
           spark_jar_task:
             main_class_name: com.bosch.asc.pipelines.curvedata.CurvedataOPP
             parameters: [
