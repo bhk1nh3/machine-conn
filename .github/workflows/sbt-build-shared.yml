@@ -10,8 +10,7 @@
 #
 
 # Name of the workflow which appears also as batch designator
-name: 'MACHINE CONNECTIVITY Pipelines - sbt CI workflow'
-
+name: "MACHINE CONNECTIVITY Pipelines - sbt CI workflow"
 
 # Controls when the workflow will run
 on:
@@ -20,12 +19,13 @@ on:
     branches:
       - main
     paths:
-      - 'project/**'
-      - 'conf/**'
-      - 'base-pipeline/src/main/**'
-      - 'setup-init/**'
-      - 'curvedata-generic/**'
-      - 'clda/**'
+      - "project/**"
+      - "conf/**"
+      - "base-pipeline/src/main/**"
+      - "setup-init/**"
+      - "curvedata-generic/**"
+      - "clda/**"
+      - "ipn_processes_eps/**"
   pull_request:
     types:
       - opened
@@ -36,23 +36,24 @@ on:
       - develop
       - main
     paths:
-      - 'project/**'
-      - 'conf/**'
-      - 'base-pipeline/src/main/**'
-      - 'setup-init/**'
-      - 'curvedata-generic/**'
-      - 'clda/**'
+      - "project/**"
+      - "conf/**"
+      - "base-pipeline/src/main/**"
+      - "setup-init/**"
+      - "curvedata-generic/**"
+      - "clda/**"
+      - "ipn_processes_eps/**"
 
 # Multiple jobs are executed in parallel per default
 jobs:
   # This job calls the basic build steps carried for SBT project defined here:
   # https://github.boschdevcloud.com/bios-asc/de-shared-workflows
   call-sbt-common-build:
-    name: 'Call SBT common build, test and publish'
+    name: "Call SBT common build, test and publish"
     # Calling the required workflow
     uses: bios-asc/de-shared-workflows/.github/workflows/sbt-common-build.yml@v0.4.1
     with:
-      publish_snapshot: 'true'
+      publish_snapshot: "true"
     # Sets permissions for the workflow
     permissions:
       contents: write
@@ -61,7 +62,7 @@ jobs:
 
   # This job calls the docs and GitHub pages publishing and release process
   call-shared-sbt-gh-build:
-    name: 'Shared (Pre)release workflow'
+    name: "Shared (Pre)release workflow"
     # Defining on which branches this job needs to run
     if: ${{ github.ref == 'refs/heads/develop' || github.ref == 'refs/heads/main' }}
     # Defining it depends on another workflow
@@ -83,12 +84,12 @@ jobs:
 
   # Prepare the content for the Databricks pipeline deployment
   prepare-databricks-pipeline-deployment:
-    name: 'Prepare Databricks pipeline deployment'
+    name: "Prepare Databricks pipeline deployment"
     # Set GitHub token permissions needed for the preparation steps
     permissions:
       contents: read
     # Use a defined Linux runner with external connections
-    runs-on: [ raas-external-small ]
+    runs-on: [raas-external-small]
     # Run after the successful SBT pipeline artifact build
     needs: call-sbt-common-build
     # Set the default shell to "Bash" for all runs
@@ -108,14 +109,14 @@ jobs:
     # Iterative execution of the preparation steps
     steps:
       # Checks-out your repository under $GITHUB_WORKSPACE
-      - name: 'Checkout repository'
+      - name: "Checkout repository"
         # Current version is v4.2.2
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           sparse-checkout: ${{ env.DEPLOYMENT_BUNDLE_PATH }}
           sparse-checkout-cone-mode: true
       # Derive Databricks pipeline environment variables
-      - name: 'Derive environment variables'
+      - name: "Derive environment variables"
         run: |
           if [ "$GITHUB_BASE_REF" == 'develop' -a "${GITHUB_HEAD_REF:0:8}" == 'feature/' ]; then
             printf 'DEPLOYMENT_TARGET=development\n' \
@@ -140,7 +141,7 @@ jobs:
             exit 1
           fi
       # Set Databricks pipeline deployment variables
-      - name: 'Set deployment variables'
+      - name: "Set deployment variables"
         id: set-variables
         working-directory: ${{ env.DEPLOYMENT_BUNDLE_PATH }}
         run: |
@@ -158,14 +159,13 @@ jobs:
 
   # Call the workflow containing the Databricks pipeline deployment steps
   call-databricks-pipeline-deployment:
-    name: 'Call Databricks pipeline deployment'
+    name: "Call Databricks pipeline deployment"
     uses: bios-asc/imagen/.github/workflows/shared-databricks-pipeline-deployment.yml@release/v2.1.0
     needs: prepare-databricks-pipeline-deployment
     permissions:
       contents: read
     strategy:
-      matrix:
-        ${{ fromJSON(needs.prepare-databricks-pipeline-deployment.outputs.deployment_matrix) }}
+      matrix: ${{ fromJSON(needs.prepare-databricks-pipeline-deployment.outputs.deployment_matrix) }}
       fail-fast: true
       max-parallel: 3
     concurrency:
@@ -173,12 +173,8 @@ jobs:
       cancel-in-progress: false
     with:
       environment: ${{ matrix.environment }}
-      bundle_path:
-        ${{ needs.prepare-databricks-pipeline-deployment.outputs.deployment_bundle_path }}
-      pipeline_artifacts:
-        ${{ needs.prepare-databricks-pipeline-deployment.outputs.pipeline_artifacts }}
-      run_deployment:
-        ${{ needs.prepare-databricks-pipeline-deployment.outputs.run_deployment == 'true' }}
-      cleanup_deployment:
-        ${{ needs.prepare-databricks-pipeline-deployment.outputs.run_deployment != 'true' }}
+      bundle_path: ${{ needs.prepare-databricks-pipeline-deployment.outputs.deployment_bundle_path }}
+      pipeline_artifacts: ${{ needs.prepare-databricks-pipeline-deployment.outputs.pipeline_artifacts }}
+      run_deployment: ${{ needs.prepare-databricks-pipeline-deployment.outputs.run_deployment == 'true' }}
+      cleanup_deployment: ${{ needs.prepare-databricks-pipeline-deployment.outputs.run_deployment != 'true' }}
     secrets: inherit
