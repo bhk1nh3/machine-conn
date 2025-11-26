@@ -142,11 +142,11 @@ lazy val xtsCycletime = (project in file("clda/xts_cycletime"))
     basePipeline
   )
 
-lazy val lbwVisionDbc = (project in file("ipn_processes_eps/lbw_vision"))
+lazy val lbwVisionDbc = (project in file("ipn-processes-eps/lbw_vision"))
   .settings(
     name := "lbw-vision-dbc-pipeline",
     publishArtifact := false,
-    assembly / mainClass := Some(s"$organization.ipn_processes_eps.LbwVisionDbc"),
+    assembly / mainClass := Some(s"$organization.ipn-processes-eps.LbwVisionDbc"),
     buildSettings,
     pipelineSettings,
     packageSettings

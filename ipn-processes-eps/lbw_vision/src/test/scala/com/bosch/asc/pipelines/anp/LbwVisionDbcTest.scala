@@ -6,7 +6,7 @@
  * http://bios.intranet.bosch.com/bioslv4.txt
  */
 
-package com.bosch.asc.pipelines.ipn_processes_eps
+package com.bosch.asc.pipelines.ipn-processes-eps
 
 import com.bosch.asc.vasapi.{Pipeline, Vasapi}
 import com.bosch.asc.vasapi.testing.{VasapiSparkSessionHelper, VasapiValidator}

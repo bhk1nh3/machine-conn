@@ -48,7 +48,7 @@ resources:
           run_job_task:
             job_id: ${resources.jobs.clda-collective-machinedata-pipeline-stream.id}
 
-        - task_key: Run_ipn_processes_eps_Pipeline_Stream
+        - task_key: Run_ipn-processes-eps_Pipeline_Stream
           description: Start the EPS ipn_processes streaming pipeline.
           depends_on:
             - task_key: Configure_Machine_Data_Pipeline_Functions
@@ -204,7 +204,7 @@ resources:
           libraries:
             - jar: ../artifacts/machine-conn-pipelines_*-assembly.jar
           spark_jar_task:
-            main_class_name: com.bosch.asc.pipelines.ipn_processes_eps.LbwVisionDbc
+            main_class_name: com.bosch.asc.pipelines.ipn-processes-eps.LbwVisionDbc
             parameters: [map-lbw-vision-dbc/process.tables.application.conf]
           job_cluster_key: dbw-jc-dbr-16-4lts-xs
           timeout_seconds: ${var.databricks_task_timeout}
