@@ -6,7 +6,7 @@
  * http://bios.intranet.bosch.com/bioslv4.txt
  */
 
-package com.bosch.asc.pipelines.ipn-processes-eps
+package com.bosch.asc.pipelines.ipn_processes_eps
 
 import com.bosch.asc.pipelines.machineconn.BasePipeline
 

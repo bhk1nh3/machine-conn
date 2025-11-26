@@ -146,7 +146,7 @@ lazy val lbwVisionDbc = (project in file("ipn-processes-eps/lbw_vision"))
   .settings(
     name := "lbw-vision-dbc-pipeline",
     publishArtifact := false,
-    assembly / mainClass := Some(s"$organization.ipn-processes-eps.LbwVisionDbc"),
+    assembly / mainClass := Some(s"$organization.ipn_processes_eps.LbwVisionDbc"),
     buildSettings,
     pipelineSettings,
     packageSettings
