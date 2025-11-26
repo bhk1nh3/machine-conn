@@ -218,7 +218,11 @@ resources:
               map-curvedata-opp/init.catalog.application.conf
             ]
           job_cluster_key: dbw-jc-dbr-16-4lts-xs
-          timeout_seconds: ${var.databricks_task_timeout}
+          health:
+            rules:
+              - metric: RUN_DURATION_SECONDS
+                op: GREATER_THAN
+                value: 300
         - task_key: Run_curve_data_OPP_Pipeline_Stream
           description: Start the Curve Data OPP streaming pipeline.
           depends_on:
@@ -226,15 +230,13 @@ resources:
           run_if: ALL_SUCCESS
           run_job_task:
             job_id: ${resources.jobs.curvedata-opp-pipeline-stream.id}
-            wait_for_completion: false
         - task_key: Run_curve_data_OPP_Pipeline_Stream
-          description: Start the Curve Data OPP streaming pipeline.
+          description: Start the Curve Data OPP Flattening pipeline.
           depends_on:
             - task_key: Curve_Data_Pipeline_Stream_Landing_2_Raw
           run_if: ALL_SUCCESS
           run_job_task:
             job_id: ${resources.jobs.curvedata-opp-flattened-pipeline-stream.id}
-            wait_for_completion: false
       job_clusters:
         - job_cluster_key: dbw-jc-dbr-16-4lts-xs
           new_cluster:
@@ -307,7 +309,7 @@ resources:
               max_workers: 2
 
     curvedata-opp-flattened-pipeline-stream:
-      name: OPP Flattened Pipeline Stream
+      name: Curve Data OPP Flattened Pipeline Stream
       description: Streaming OPP pipeline processing data from raw to harmonized layers.
       queue:
         enabled: true
