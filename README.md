@@ -31,6 +31,7 @@ Find more info in the [documentation](https://pages.github.boschdevcloud.com/bio
 * [Andreas Kreitschmann](mailto:andreas.kreitschmann@de.bosch.com)
 * [Gururajan Sinduja](mailto:Sinduja.Gururajan@in.bosch.com)
 * [Poornima Durgappa Naik](mailto:poornimadurgappa.naik@in.bosch.com)
+* [Olaf Timpe](mailto:Olaf.Timpe@de.bosch.com)
 
 ## <a name="license">License</a>
 
