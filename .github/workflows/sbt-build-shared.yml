@@ -25,7 +25,7 @@ on:
       - "setup-init/**"
       - "curvedata-generic/**"
       - "clda/**"
-      - "ipn-processes-eps/**"
+      - "ipn_processes_eps/**"
   pull_request:
     types:
       - opened
@@ -42,7 +42,7 @@ on:
       - "setup-init/**"
       - "curvedata-generic/**"
       - "clda/**"
-      - "ipn-processes-eps/**"
+      - "ipn_processes_eps/**"
 
 # Multiple jobs are executed in parallel per default
 jobs:
