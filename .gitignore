@@ -30,6 +30,7 @@ tests/mypy-report
 # Spark
 jobs/spark-warehouse/
 jobs/metastore_db/
+**/spark-warehouse/**
 
 # Distribution / packaging
 bin/

@@ -70,7 +70,23 @@ object Settings {
       "-no-link-warnings"
     ),
     Compile / unmanagedResourceDirectories += baseDirectory.value / "conf",
-    autoAPIMappings := true
+    autoAPIMappings := true,
+
+    Test / fork := true,
+    Test / parallelExecution := false,
+    Test / logBuffered := false,
+    Test / unmanagedResourceDirectories += baseDirectory.value / "conf",
+    Test / libraryDependencies ++= testDependencies,
+    Test / javaOptions ++= Seq(
+      "-Xms1G",
+      "-Xmx4G",
+      "--add-exports=java.base/sun.nio.ch=ALL-UNNAMED",
+      "--add-opens=java.base/java.nio=ALL-UNNAMED",
+      "--add-opens=java.base/sun.nio.ch=ALL-UNNAMED",
+      "--add-opens=java.base/sun.nio.cs=ALL-UNNAMED",
+      "--add-opens=java.base/java.net=ALL-UNNAMED",
+      "--add-opens=java.base/java.lang=ALL-UNNAMED"
+    )
   )
 
 
