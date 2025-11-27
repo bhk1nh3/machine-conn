@@ -104,19 +104,6 @@ lazy val curvedataGeneric = (project in file("curvedata-generic"))
     basePipeline
   )
 
-lazy val curvedataOpp = (project in file("curvedata-opp"))
-  .settings(
-    name := "curvedata-opp-pipeline",
-    publishArtifact := false,
-    assembly / mainClass := Some(s"$organization.curvedata.CurvedataOPP"),
-    buildSettings,
-    pipelineSettings,
-    packageSettings
-  )
-  .dependsOn(
-    basePipeline
-  )
-
 
 lazy val environmentCabinet = (project in file("clda/environment_cabinet"))
   .settings(
@@ -162,6 +149,20 @@ lazy val lbwVisionDbc = (project in file("ipn_processes_eps/lbw_vision"))
     name := "lbw-vision-dbc-pipeline",
     publishArtifact := false,
     assembly / mainClass := Some(s"$organization.ipn_processes_eps.LbwVisionDbc"),
+    buildSettings,
+    pipelineSettings,
+    packageSettings
+  )
+  .dependsOn(
+    basePipeline
+  )
+
+
+lazy val curvedataOpp = (project in file("curvedata-opp"))
+  .settings(
+    name := "curvedata-opp-pipeline",
+    publishArtifact := false,
+    assembly / mainClass := Some(s"$organization.curvedata.CurvedataOPP"),
     buildSettings,
     pipelineSettings,
     packageSettings

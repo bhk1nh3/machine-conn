@@ -239,6 +239,7 @@ resources:
             autoscale:
               min_workers: 0
               max_workers: 2
+
     curvedata-opp-pipeline-setup:
       name: Curve Data Opp Pipeline Setup
       description: Setup Curve Data OPP pipeline.
