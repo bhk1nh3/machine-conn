@@ -39,7 +39,6 @@ class PmxViscomXmlEventsGenerator(
     s"${conf.projectRole}_${conf.projectSpace}"
   )
 
-
   def getTableIdentifier(tableName: String, operationType: String): String = {
     val tableIdentifier: String = this.tableSchema match {
       case Some(db) =>
@@ -163,9 +162,11 @@ class PmxViscomXmlEventsGenerator(
       // Align columns to destination table schema
       val destSchema = spark.table(conf.finalTableName).schema
       val destTypes = destSchema.fields.map(f => f.name -> f.dataType).toMap
-      val orderedCols: Seq[org.apache.spark.sql.Column] = destSchema.fieldNames.toSeq.map { name =>
-        if (deltaTarget.columns.contains(name)) col(name) else lit(null).cast(destTypes(name)).as(name)
-      }
+      val orderedCols: Seq[org.apache.spark.sql.Column] =
+        destSchema.fieldNames.toSeq.map { name =>
+          if (deltaTarget.columns.contains(name)) col(name)
+          else lit(null).cast(destTypes(name)).as(name)
+        }
       val finalOut = deltaTarget.select(orderedCols: _*)
 
       finalOut.write
@@ -177,13 +178,20 @@ class PmxViscomXmlEventsGenerator(
         s"Delta data appended into ${catalog}.${schema}.${conf.finalTableName} table"
       )
     } else {
-      val tableIdentifier: String = getTableIdentifier(conf.finalTableName, "writing")
-      val withMes = generateMesLocationId(finalDf).withColumnRenamed("oiHaranErrorCode", "oiErrorCode")
+      val tableIdentifier: String =
+        getTableIdentifier(conf.finalTableName, "writing")
+      val withMes = generateMesLocationId(finalDf).withColumnRenamed(
+        "oiHaranErrorCode",
+        "oiErrorCode"
+      )
       val icebergSchema = spark.table(tableIdentifier).schema
-      val icebergTypes = icebergSchema.fields.map(f => f.name -> f.dataType).toMap
-      val icebergCols: Seq[org.apache.spark.sql.Column] = icebergSchema.fieldNames.toSeq.map { name =>
-        if (withMes.columns.contains(name)) col(name) else lit(null).cast(icebergTypes(name)).as(name)
-      }
+      val icebergTypes =
+        icebergSchema.fields.map(f => f.name -> f.dataType).toMap
+      val icebergCols: Seq[org.apache.spark.sql.Column] =
+        icebergSchema.fieldNames.toSeq.map { name =>
+          if (withMes.columns.contains(name)) col(name)
+          else lit(null).cast(icebergTypes(name)).as(name)
+        }
       val target = withMes.select(icebergCols: _*).dropDuplicates()
       target.writeTo(tableIdentifier).overwritePartitions()
       log.info(s"Iceberg data written into $tableIdentifier table")
