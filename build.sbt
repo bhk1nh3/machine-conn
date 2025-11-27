@@ -63,6 +63,7 @@ lazy val core = (project in file("."))
     ,adtDiscreteValues
     ,smpDiscreteValues
     ,lbwVisionDbc
+    ,viscomAoiXml
   )
 
 
@@ -195,6 +196,20 @@ lazy val lbwVisionDbc = (project in file("ipn_processes_eps/lbw_vision"))
     publishArtifact := false,
     assembly / mainClass := Some(s"$organization.ipn_processes_eps.LbwVisionDbc"),
 
+    buildSettings,
+    pipelineSettings,
+    packageSettings
+  )
+  .dependsOn(
+    basePipeline
+  )
+
+
+lazy val viscomAoiXml = (project in file("viscom-aoi-xml"))
+  .settings(
+    name := "viscom-aoi-xml-pipeline",
+    publishArtifact := false,
+    assembly / mainClass := Some(s"$organization.viscomaoi.ViscomAoiXml"),
     buildSettings,
     pipelineSettings,
     packageSettings

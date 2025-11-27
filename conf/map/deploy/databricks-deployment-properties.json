@@ -30,11 +30,18 @@
             "--refresh-all",
             "--restart"
           ]
+        },
+        "viscom-aoi-xml-pipeline-cleanup": {
+          "run_flags": [
+            "--refresh-all",
+            "--restart"
+          ]
         }
       },
       "cleanup_volume_paths": [
         "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/curvedata_generic/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR",
-        "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/clda/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR"
+        "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/clda/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR",
+        "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/viscom_aoi_xml/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR"
       ]
     },
     "quality-assurance": {
@@ -66,11 +73,18 @@
             "--refresh-all",
             "--restart"
           ]
+        },
+        "viscom-aoi-xml-pipeline-cleanup": {
+          "run_flags": [
+            "--refresh-all",
+            "--restart"
+          ]
         }
       },
       "cleanup_volume_paths": [
         "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/curvedata_generic/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR",
-        "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/clda/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR"
+        "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/clda/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR",
+        "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/viscom_aoi_xml/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR"
       ]
     },
     "production": {
