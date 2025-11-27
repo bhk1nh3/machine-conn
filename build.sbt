@@ -181,6 +181,14 @@ lazy val smpDiscreteValues = (project in file("clda/smp_discrete_values"))
     publishArtifact := false,
     assembly / mainClass := Some(s"$organization.clda.SmpDiscreteValues"),
 
+    buildSettings,
+    pipelineSettings,
+    packageSettings
+  )
+  .dependsOn(
+    basePipeline
+  )
+
 lazy val lbwVisionDbc = (project in file("ipn_processes_eps/lbw_vision"))
   .settings(
     name := "lbw-vision-dbc-pipeline",
