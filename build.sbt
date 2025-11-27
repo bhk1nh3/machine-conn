@@ -50,6 +50,7 @@ lazy val core = (project in file("."))
     ,twaDiscreteValues
     ,adtDiscreteValues
     ,smpDiscreteValues
+    ,lbwVisionDbc
   )
   .aggregate(
     basePipeline
@@ -61,6 +62,7 @@ lazy val core = (project in file("."))
     ,twaDiscreteValues
     ,adtDiscreteValues
     ,smpDiscreteValues
+    ,lbwVisionDbc
   )
 
 
@@ -146,6 +148,7 @@ lazy val xtsCycletime = (project in file("clda/xts_cycletime"))
     basePipeline
   )
 
+
 lazy val twaDiscreteValues = (project in file("clda/twa_discrete_values"))
   .settings(
     name := "twa-discrete-values-pipeline",
@@ -177,6 +180,13 @@ lazy val smpDiscreteValues = (project in file("clda/smp_discrete_values"))
     name := "smp-discrete-values-pipeline",
     publishArtifact := false,
     assembly / mainClass := Some(s"$organization.clda.SmpDiscreteValues"),
+
+lazy val lbwVisionDbc = (project in file("ipn_processes_eps/lbw_vision"))
+  .settings(
+    name := "lbw-vision-dbc-pipeline",
+    publishArtifact := false,
+    assembly / mainClass := Some(s"$organization.ipn_processes_eps.LbwVisionDbc"),
+
     buildSettings,
     pipelineSettings,
     packageSettings
