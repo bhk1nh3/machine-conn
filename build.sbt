@@ -51,6 +51,7 @@ lazy val core = (project in file("."))
     ,adtDiscreteValues
     ,smpDiscreteValues
     ,lbwVisionDbc
+    ,viscomAoiXml
   )
   .aggregate(
     basePipeline
