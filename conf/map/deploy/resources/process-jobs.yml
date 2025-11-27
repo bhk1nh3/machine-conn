@@ -217,7 +217,7 @@ resources:
             parameters: [
               map-curvedata-opp/init.catalog.application.conf
             ]
-          job_cluster_key: dbw-jc-dbr-16-4lts-xs
+          job_cluster_key: dbw-jc-dbr-16-4lts-sn
           health:
             rules:
               - metric: RUN_DURATION_SECONDS
@@ -238,7 +238,7 @@ resources:
           run_job_task:
             job_id: ${resources.jobs.curvedata-opp-flattened-pipeline-stream.id}
       job_clusters:
-        - job_cluster_key: dbw-jc-dbr-16-4lts-xs
+        - job_cluster_key: dbw-jc-dbr-16-4lts-sn
           new_cluster:
             spark_version: 16.4.x-scala2.13
             spark_env_vars:
@@ -283,10 +283,10 @@ resources:
             parameters: [
               map-curvedata-opp/process.tables.application.conf
             ]
-          job_cluster_key: dbw-jc-dbr-16-4lts-xs
+          job_cluster_key: dbw-jc-dbr-16-4lts-sn
           timeout_seconds: ${var.databricks_task_timeout}
       job_clusters:
-        - job_cluster_key: dbw-jc-dbr-16-4lts-xs
+        - job_cluster_key: dbw-jc-dbr-16-4lts-sn
           new_cluster:
             spark_version: 16.4.x-scala2.13
             spark_env_vars:
