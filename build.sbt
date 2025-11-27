@@ -47,6 +47,7 @@ lazy val core = (project in file("."))
     ,environmentCabinet
     ,plcEnergydata
     ,xtsCycletime
+    ,lbwVisionDbc
   )
   .aggregate(
     basePipeline
@@ -55,6 +56,7 @@ lazy val core = (project in file("."))
     ,environmentCabinet
     ,plcEnergydata
     ,xtsCycletime
+    ,lbwVisionDbc
   )
 
 
@@ -132,6 +134,19 @@ lazy val xtsCycletime = (project in file("clda/xts_cycletime"))
     name := "xts-cycletime-pipeline",
     publishArtifact := false,
     assembly / mainClass := Some(s"$organization.clda.XtsCycletime"),
+    buildSettings,
+    pipelineSettings,
+    packageSettings
+  )
+  .dependsOn(
+    basePipeline
+  )
+
+lazy val lbwVisionDbc = (project in file("ipn_processes_eps/lbw_vision"))
+  .settings(
+    name := "lbw-vision-dbc-pipeline",
+    publishArtifact := false,
+    assembly / mainClass := Some(s"$organization.ipn_processes_eps.LbwVisionDbc"),
     buildSettings,
     pipelineSettings,
     packageSettings
