@@ -18,7 +18,7 @@ import pureconfig.ConfigSource
 import org.apache.spark.sql.types._
 import pureconfig.generic.auto._
 
-case class PmxViscomXmlEventsGeneratorConf(
+final case class PmxViscomXmlEventsGeneratorConf(
     projectRole: String,
     projectSpace: String,
     haranTableName: String,
@@ -39,64 +39,6 @@ class PmxViscomXmlEventsGenerator(
     s"${conf.projectRole}_${conf.projectSpace}"
   )
 
-  private lazy val targetSchema: StructType = StructType(
-    Seq(
-      StructField("oiUuid", StringType),
-      StructField("oiHaranUuid", StringType),
-      StructField("oiEventId", StringType),
-      StructField("oiHaranEventId", StringType),
-      StructField("oiInspectionTime", TimestampType),
-      StructField("oiHaranInspectionTime", TimestampType),
-      StructField("meslocationId", StringType),
-      StructField("meslineno", StringType),
-      StructField("mesprocessname", StringType),
-      StructField("mesprocessno", IntegerType),
-      StructField("messtationindex", IntegerType),
-      StructField("messtationno", IntegerType),
-      StructField("mestoolpos", IntegerType),
-      StructField("mesFunctionNo", IntegerType),
-      StructField("mesworkpos", IntegerType),
-      StructField("oiUniquepartId", StringType),
-      StructField("oiidentifier", StringType),
-      StructField("oiHaranIdentifier", StringType),
-      StructField("oiMachineID", StringType),
-      StructField("oiWorkingCode", IntegerType),
-      StructField("oiProgramName", StringType),
-      StructField("oiWorkPartFailCount", IntegerType),
-      StructField("oiProcessresult", IntegerType),
-      StructField("oiHaranProcessresult", IntegerType),
-      StructField("oiHaranNioBit", IntegerType),
-      StructField("oiniobit", IntegerType),
-      StructField("oiAck", IntegerType),
-      StructField("oiCheckAllFeature", IntegerType),
-      StructField("oiCheckFeature", IntegerType),
-      StructField("oiCheckType", StringType),
-      StructField("oiCheckValue", IntegerType),
-      StructField("oiHaranErrorCode", IntegerType),
-      StructField("oiErrorImage", StringType),
-      StructField("oiErrorText", StringType),
-      StructField("oiHaranErrorText", StringType),
-      StructField("oiErrorXPosImage", IntegerType),
-      StructField("oiErrorXSize", IntegerType),
-      StructField("oiErrorYPosImage", IntegerType),
-      StructField("oiErrorYSize", IntegerType),
-      StructField("oiImageNo", IntegerType),
-      StructField("oiObjectId", StringType),
-      StructField("oiPackage", StringType),
-      StructField("oiPinNo", IntegerType),
-      StructField("oiPos", IntegerType),
-      StructField("oiPosNo", StringType),
-      StructField("oiScrapAck", IntegerType),
-      StructField("oiSystemName", StringType),
-      StructField("oiTypeNo", IntegerType),
-      StructField("oiUxPosImage", IntegerType),
-      StructField("oiUyPosImage", IntegerType),
-      StructField("oiWindowNo", IntegerType),
-      StructField("oiHaranvincamAngle", IntegerType),
-      StructField("insert_timestamp", TimestampType),
-      StructField("insert_year", StringType)
-    )
-  )
 
   def getTableIdentifier(tableName: String, operationType: String): String = {
     val tableIdentifier: String = this.tableSchema match {
@@ -204,7 +146,7 @@ class PmxViscomXmlEventsGenerator(
       val catalog = sys.env.getOrElse("DATABRICKS_CATALOG_NAME", "")
       val schema = sys.env.getOrElse(
         "DATABRICKS_STRUCTURED_SCHEMA_NAME",
-        "x_viscom_raw_structured"
+        "x_machine_raw_structured"
       )
       if (catalog.nonEmpty) spark.sql(s"USE CATALOG ${catalog}")
       if (schema.nonEmpty) spark.sql(s"USE ${schema}")
@@ -220,13 +162,11 @@ class PmxViscomXmlEventsGenerator(
 
       // Align columns to destination table schema
       val destSchema = spark.table(conf.finalTableName).schema
-      val destTypes =
-        destSchema.fields.iterator.map(f => f.name -> f.dataType).toMap
-      val orderedCols = destSchema.fieldNames.iterator.map { name =>
-        if (deltaTarget.columns.contains(name)) col(name)
-        else lit(null).cast(destTypes(name)).as(name)
-      }.toArray
-      val finalOut = deltaTarget.select(orderedCols.toIndexedSeq: _*)
+      val destTypes = destSchema.fields.map(f => f.name -> f.dataType).toMap
+      val orderedCols: Seq[org.apache.spark.sql.Column] = destSchema.fieldNames.toSeq.map { name =>
+        if (deltaTarget.columns.contains(name)) col(name) else lit(null).cast(destTypes(name)).as(name)
+      }
+      val finalOut = deltaTarget.select(orderedCols: _*)
 
       finalOut.write
         .format("delta")
@@ -237,21 +177,15 @@ class PmxViscomXmlEventsGenerator(
         s"Delta data appended into ${catalog}.${schema}.${conf.finalTableName} table"
       )
     } else {
-      val tableIdentifier: String =
-        getTableIdentifier(conf.finalTableName, "writing")
-      val target_temp = generateMesLocationId(finalDf)
-
-      val cols = scala.collection.immutable.ArraySeq
-        .unsafeWrapArray(targetSchema.fieldNames)
-        .map(col)
-      val t = target_temp
-        .select(cols: _*)
-        .withColumnRenamed("oiHaranErrorCode", "oiErrorCode")
-      val target = t.dropDuplicates()
-      target
-        .writeTo(tableIdentifier)
-        .overwritePartitions()
-
+      val tableIdentifier: String = getTableIdentifier(conf.finalTableName, "writing")
+      val withMes = generateMesLocationId(finalDf).withColumnRenamed("oiHaranErrorCode", "oiErrorCode")
+      val icebergSchema = spark.table(tableIdentifier).schema
+      val icebergTypes = icebergSchema.fields.map(f => f.name -> f.dataType).toMap
+      val icebergCols: Seq[org.apache.spark.sql.Column] = icebergSchema.fieldNames.toSeq.map { name =>
+        if (withMes.columns.contains(name)) col(name) else lit(null).cast(icebergTypes(name)).as(name)
+      }
+      val target = withMes.select(icebergCols: _*).dropDuplicates()
+      target.writeTo(tableIdentifier).overwritePartitions()
       log.info(s"Iceberg data written into $tableIdentifier table")
     }
   }
