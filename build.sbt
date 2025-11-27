@@ -47,6 +47,7 @@ lazy val core = (project in file("."))
     ,environmentCabinet
     ,plcEnergydata
     ,xtsCycletime
+    ,viscomAoiXml
     ,lbwVisionDbc
   )
   .aggregate(
