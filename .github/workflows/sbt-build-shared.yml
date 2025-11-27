@@ -25,6 +25,7 @@ on:
       - 'base-pipeline/src/main/**'
       - 'setup-init/**'
       - 'curvedata-generic/**'
+      - 'atlas-copco/**'
       - 'clda/**'
       - 'src/**'
   pull_request:
@@ -42,6 +43,7 @@ on:
       - 'base-pipeline/src/main/**'
       - 'setup-init/**'
       - 'curvedata-generic/**'
+      - 'atlas-copco/**'
       - 'clda/**'
       - 'src/**'
 

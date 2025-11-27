@@ -47,6 +47,7 @@ lazy val core = (project in file("."))
     ,environmentCabinet
     ,plcEnergydata
     ,xtsCycletime
+    ,atlasCopco
   )
   .aggregate(
     basePipeline
@@ -55,6 +56,7 @@ lazy val core = (project in file("."))
     ,environmentCabinet
     ,plcEnergydata
     ,xtsCycletime
+    ,atlasCopco
   )
 
 
@@ -132,6 +134,19 @@ lazy val xtsCycletime = (project in file("clda/xts_cycletime"))
     name := "xts-cycletime-pipeline",
     publishArtifact := false,
     assembly / mainClass := Some(s"$organization.clda.XtsCycletime"),
+    buildSettings,
+    pipelineSettings,
+    packageSettings
+  )
+  .dependsOn(
+    basePipeline
+  )
+
+lazy val atlasCopco = (project in file("atlas-copco"))
+  .settings(
+    name := "atlas-copco-pipeline",
+    publishArtifact := false,
+    assembly / mainClass := Some(s"$organization.tightening.AtlasCopco"),
     buildSettings,
     pipelineSettings,
     packageSettings
