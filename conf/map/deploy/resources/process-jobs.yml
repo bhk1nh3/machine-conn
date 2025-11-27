@@ -211,7 +211,7 @@ resources:
         - task_key: EPS_lbw_vision
           description: Streaming pipeline processing EPS lbw_vison_dbc data from landing topics to the tables in the raw layers.
           libraries:
-            - jar: ../artifacts/machine-conn-pipelines_*-assembly.jar
+            - jar: ../artifacts/machine-conn-pipelines*-assembly.jar
           spark_jar_task:
             main_class_name: com.bosch.asc.pipelines.ipn_processes_eps.LbwVisionDbc
             parameters: [map-lbw-vision-dbc/process.tables.application.conf]
