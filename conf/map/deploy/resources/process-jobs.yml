@@ -331,10 +331,10 @@ resources:
             parameters: [
               map-curvedata-opp/process.flattened.application.conf
             ]
-          job_cluster_key: dbw-jc-dbr-16-4lts-xs
+          job_cluster_key: dbw-jc-dbr-16-4lts-sn
           timeout_seconds: ${var.databricks_task_timeout}
       job_clusters:
-        - job_cluster_key: dbw-jc-dbr-16-4lts-xs
+        - job_cluster_key: dbw-jc-dbr-16-4lts-sn
           new_cluster:
             spark_version: 16.4.x-scala2.13
             spark_env_vars:
@@ -351,7 +351,7 @@ resources:
             kind: CLASSIC_PREVIEW
             data_security_mode: DATA_SECURITY_MODE_DEDICATED
             single_user_name: ${workspace.current_user.userName}
-            num_workers: 2
+            num_workers: 5
             autoscale:
               min_workers: 0
-              max_workers: 2
+              max_workers: 10
