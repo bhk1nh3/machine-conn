@@ -55,6 +55,7 @@ lazy val core = (project in file("."))
     ,environmentCabinet
     ,plcEnergydata
     ,xtsCycletime
+    ,viscomAoiXml
   )
 
 
@@ -132,6 +133,20 @@ lazy val xtsCycletime = (project in file("clda/xts_cycletime"))
     name := "xts-cycletime-pipeline",
     publishArtifact := false,
     assembly / mainClass := Some(s"$organization.clda.XtsCycletime"),
+    buildSettings,
+    pipelineSettings,
+    packageSettings
+  )
+  .dependsOn(
+    basePipeline
+  )
+
+
+lazy val viscomAoiXml = (project in file("viscom-aoi-xml"))
+  .settings(
+    name := "viscom-aoi-xml-pipeline",
+    publishArtifact := false,
+    assembly / mainClass := Some(s"$organization.viscomaoi.ViscomAoiXml"),
     buildSettings,
     pipelineSettings,
     packageSettings
