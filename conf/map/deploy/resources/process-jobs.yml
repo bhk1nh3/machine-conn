@@ -275,9 +275,9 @@ resources:
               DATABRICKS_BUNDLE_NAME: ${bundle.name}
               DATABRICKS_BUNDLE_SUFFIX: ${var.databricks_bundle_suffix}
               DATABRICKS_GROUP_PREFIX: ${var.databricks_group_prefix}
-              DATABRICKS_STRUCTURED_SCHEMA_NAME: x_viscom_raw_structured
-              DATABRICKS_UNSTRUCTURED_SCHEMA_NAME: x_viscom_raw_unstructured
-              DATABRICKS_HARMONIZED_SCHEMA_NAME: x_viscom_harmonization
+              DATABRICKS_STRUCTURED_SCHEMA_NAME: x_machine_raw_structured
+              DATABRICKS_UNSTRUCTURED_SCHEMA_NAME: x_machine_raw_unstructured
+              DATABRICKS_HARMONIZED_SCHEMA_NAME: x_machine_harmonization
             azure_attributes:
               availability: ON_DEMAND_AZURE
             driver_node_type_id: Standard_E4d_v4
@@ -322,7 +322,7 @@ resources:
               DATABRICKS_BUNDLE_NAME: ${bundle.name}
               DATABRICKS_BUNDLE_SUFFIX: ${var.databricks_bundle_suffix}
               DATABRICKS_GROUP_PREFIX: ${var.databricks_group_prefix}
-              DATABRICKS_STRUCTURED_SCHEMA_NAME: x_viscom_raw_structured
+              DATABRICKS_STRUCTURED_SCHEMA_NAME: x_machine_raw_structured
             azure_attributes:
               availability: ON_DEMAND_AZURE
             driver_node_type_id: Standard_E4d_v4
