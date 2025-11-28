@@ -64,36 +64,37 @@ object MachineConnUdf extends VasapiUDF with Logging {
   }
 
   /** Validates a JSON string against a specified JSON schema and returns a
-   * result as a string.
-   *
-   * This function reads the JSON schema from the specified file, validates the
-   * given JSON string against the schema, and logs the validation result.
-   *
-   * @param jsonString
-   *   The JSON string to be validated.
-   * @param jsonSchemaFile
-   *   The path to the JSON schema file in the local filesystem.
-   *   - If the validation succeeds, it returns the string "success".
-   *   - If a `ValidationException` is thrown, it logs a warning indicating
-   *     that the schema validation failed, retrieves the error details in JSON
-   *     format from the exception, and returns these details as a string.
-   *   - For any other exceptions, it logs a generic warning and returns the
-   *     exception's string representation.
-   *
-   * @param jsonString
-   *   the JSON string to validate
-   * @param jsonSchemaFile
-   *   the file path of the JSON schema to use for validation
-   * @return
-   *   "success" if validation passes; otherwise, the error message detailing
-   *   why validation failed
-   */
+    * result as a string.
+    *
+    * This function reads the JSON schema from the specified file, validates the
+    * given JSON string against the schema, and logs the validation result.
+    *
+    * @param jsonString
+    *   The JSON string to be validated.
+    * @param jsonSchemaFile
+    *   The path to the JSON schema file in the local filesystem.
+    *   - If the validation succeeds, it returns the string "success".
+    *   - If a `ValidationException` is thrown, it logs a warning indicating
+    *     that the schema validation failed, retrieves the error details in JSON
+    *     format from the exception, and returns these details as a string.
+    *   - For any other exceptions, it logs a generic warning and returns the
+    *     exception's string representation.
+    *
+    * @param jsonString
+    *   the JSON string to validate
+    * @param jsonSchemaFile
+    *   the file path of the JSON schema to use for validation
+    * @return
+    *   "success" if validation passes; otherwise, the error message detailing
+    *   why validation failed
+    */
   private[machineconn] def validateJsonToString(
-                                         jsonString: String,
-                                         jsonSchemaFile: String
-                                       ): String = {
+      jsonString: String,
+      jsonSchemaFile: String
+  ): String = {
     Try {
-      val schemaStream  = getClass.getResourceAsStream(s"/schema/$jsonSchemaFile")
+      val schemaStream =
+        getClass.getResourceAsStream(s"/schema/$jsonSchemaFile")
       val schemaString = IOUtils.toString(schemaStream, "UTF-8")
       val jsonSchema = new JSONObject(new JSONTokener(schemaString))
       val jsonObject = new JSONObject(new JSONTokener(jsonString))
