@@ -91,7 +91,7 @@ class CurveDataOppTest
 
   "querying the final flattened view" should "return expected results" in {
     val finalFlattenedViewDf: DataFrame = vasapiTestSpark.sql(
-      "SELECT * FROM fully_flattened_view"
+      "SELECT * FROM flattened_opp_view"
     )
 
     finalFlattenedViewDf.printSchema()
