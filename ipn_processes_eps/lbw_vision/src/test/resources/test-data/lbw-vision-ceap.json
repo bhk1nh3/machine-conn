@@ -1,0 +1,77 @@
+{
+  "Version": "3.4.0.28",
+  "TimeStamp": "2025-11-26T06:34:40.940+01:00",
+  "UniqueID": "59F4A0089965E24B895A4F63C43207D2",
+  "MessageName": "messageNameXY",
+  "MessageBody": {
+    "values": {
+      "values": [
+        {
+          "name": "Number_of_OK-height_profiles_MP2_P1",
+          "value": "0E+0",
+          "result": "2",
+          "lolim": "0E+0",
+          "uplim": "0E+0",
+          "setvalue": "",
+          "checktype": "2",
+          "unit": "",
+          "datatype": "5"
+        },
+        {
+          "name": "#used_profiles_sufficient__MP9_P1",
+          "value": "1",
+          "result": "11",
+          "lolim": "0",
+          "uplim": "0",
+          "setvalue": "",
+          "checktype": "3",
+          "unit": "",
+          "datatype": "3"
+        },
+        {
+          "name": "Residue_(mean)_polynomial_fit__MP9_P1",
+          "value": "1E+0",
+          "result": "11",
+          "lolim": "0E+0",
+          "uplim": "0E+0",
+          "setvalue": "",
+          "checktype": "3",
+          "unit": "",
+          "datatype": "4"
+        },
+        {
+          "name": "polynomial_coefficients_(unwelded)__MP9_P1",
+          "value": "240,511|1,98819|-0,173848|0,00852906|-0,000184995|1,52009E-6",
+          "result": "11",
+          "lolim": "",
+          "uplim": "",
+          "setvalue": "",
+          "checktype": "3",
+          "unit": "",
+          "datatype": "8"
+        }
+      ]
+    },
+    "meslocation": {
+      "meslocationid": "00000000017400900001601500001",
+      "mesplantid": "0000",
+      "mesproductid": "000",
+      "mesareaid": "0",
+      "globalmachineidentifier": "WLI_DBC",
+      "meslineno": "0174",
+      "messtationno": "0090",
+      "messtationidx": "0001",
+      "mesfunctionno": "6",
+      "mesworkpos": "0150",
+      "mestoolpos": "0001",
+      "mesprocessno": "244"
+
+    },
+    "partidentification": {
+      "uniquepartid": "117400145539350",
+      "productpartno": "productpartno",
+      "productpartvariant": "productpartvariant",
+      "referencekey": "referencekey"
+    }
+  }
+}
