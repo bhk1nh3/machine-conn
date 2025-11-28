@@ -89,12 +89,12 @@ class CurveDataOppTest
     }
   }
 
-  "querying the final view" should "return expected results" in {
-    val finalViewDf: DataFrame = vasapiTestSpark.sql(
-      "SELECT * FROM finalView"
+  "querying the final flattened view" should "return expected results" in {
+    val finalFlattenedViewDf: DataFrame = vasapiTestSpark.sql(
+      "SELECT * FROM fully_flattened_view"
     )
 
-    finalViewDf.printSchema()
+    finalFlattenedViewDf.printSchema()
   }
 
 }
