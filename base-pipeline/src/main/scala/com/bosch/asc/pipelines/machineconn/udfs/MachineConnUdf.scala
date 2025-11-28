@@ -3,10 +3,16 @@ package com.bosch.asc.pipelines.machineconn.udfs
 import com.bosch.asc.pipelines.machineconn.conf.MetadataPlants
 import com.bosch.asc.pipelines.machineconn.model.Plant
 import com.bosch.asc.vasapi.udf.VasapiUDF
+import org.apache.commons.io.IOUtils
 import org.apache.spark.internal.Logging
 import org.apache.spark.sql.SparkSession
 import org.apache.spark.sql.expressions.UserDefinedFunction
 import org.apache.spark.sql.functions.udf
+import org.everit.json.schema.loader.SchemaLoader
+import org.json.{JSONObject, JSONTokener}
+import org.everit.json.schema.{ValidationException, Schema => EveritSchema}
+
+import scala.util.{Failure, Success, Try}
 
 object MachineConnUdf extends VasapiUDF with Logging {
 
@@ -82,7 +88,7 @@ object MachineConnUdf extends VasapiUDF with Logging {
    *   "success" if validation passes; otherwise, the error message detailing
    *   why validation failed
    */
-  private[mes] def validateJsonToString(
+  private[machineconn] def validateJsonToString(
                                          jsonString: String,
                                          jsonSchemaFile: String
                                        ): String = {
