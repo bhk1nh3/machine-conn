@@ -1,1 +1,1 @@
-ThisBuild / version := "2.2.0-SNAPSHOT"
+ThisBuild / version := "2.1.1-PJASC-15472-SNAPSHOT"
