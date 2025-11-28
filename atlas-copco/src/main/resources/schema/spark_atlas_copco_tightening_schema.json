@@ -1,0 +1,86 @@
+{
+  "type": "struct",
+  "fields": [
+    {
+      "name": "MessageHeader",
+      "type": "struct",
+      "fields": [
+        { "name": "MessageName", "type": "string", "nullable": true },
+        { "name": "UniqueID", "type": "string", "nullable": true },
+        { "name": "Version", "type": "integer", "nullable": true },
+        { "name": "TimeStamp", "type": "string", "nullable": true },
+        { "name": "Source", "type": "string", "nullable": true },
+        { "name": "Target", "type": "string", "nullable": true },
+        { "name": "RequestID", "type": "string", "nullable": true }
+      ],
+      "nullable": true
+    },
+    {
+      "name": "ProcessData",
+      "type": "struct",
+      "fields": [
+        { "name": "Spindleserial", "type": "string", "nullable": true },
+        { "name": "Controllerserial", "type": "string", "nullable": true },
+        { "name": "ProgramNbr", "type": "string", "nullable": true },
+        { "name": "TighteningStatus", "type": "string", "nullable": true },
+        { "name": "TighteningError", "type": "string", "nullable": true },
+        {
+          "name": "TighteningResults",
+          "type": "array",
+          "elementType": "struct",
+          "fields": [
+            { "name": "angle", "type": "double", "nullable": true },
+            { "name": "torque", "type": "double", "nullable": true }
+          ],
+          "containsNull": true,
+          "nullable": true
+        }
+      ],
+      "nullable": true
+    },
+    {
+      "name": "MessageBody",
+      "type": "struct",
+      "fields": [
+        {
+          "name": "partIdentification",
+          "type": "struct",
+          "fields": [
+            { "name": "uniquePartId", "type": "string", "nullable": true },
+            { "name": "productTypeNo", "type": "string", "nullable": true },
+            { "name": "productTypeVariant", "type": "string", "nullable": true },
+            { "name": "referenceKey", "type": "string", "nullable": true }
+          ],
+          "nullable": true
+        },
+        {
+          "name": "plcData",
+          "type": "struct",
+          "fields": [
+            { "name": "scrTighteningIndex", "type": "string", "nullable": true }
+          ],
+          "nullable": true
+        },
+        {
+          "name": "mesLocation",
+          "type": "struct",
+          "fields": [
+            { "name": "mesLocationId", "type": "string", "nullable": true },
+            { "name": "mesPlantId", "type": "string", "nullable": true },
+            { "name": "globalMachineIdentifier", "type": "string", "nullable": true },
+            { "name": "mesProductId", "type": "string", "nullable": true },
+            { "name": "mesAreaId", "type": "string", "nullable": true },
+            { "name": "mesLineNo", "type": "string", "nullable": true },
+            { "name": "mesStationNo", "type": "string", "nullable": true },
+            { "name": "mesStationIdx", "type": "string", "nullable": true },
+            { "name": "mesFunctionNo", "type": "integer", "nullable": true },
+            { "name": "mesWorkPos", "type": "string", "nullable": true },
+            { "name": "mesProcessNo", "type": "string", "nullable": true }
+          ],
+          "nullable": true
+        }
+      ],
+      "nullable": true
+    }
+  ]
+}
