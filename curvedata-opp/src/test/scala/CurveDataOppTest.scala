@@ -95,6 +95,8 @@ class CurveDataOppTest
     )
 
     finalFlattenedViewDf.printSchema()
+    finalFlattenedViewDf.show(false)
+
   }
 
 }
