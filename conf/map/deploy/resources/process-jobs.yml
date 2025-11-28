@@ -257,9 +257,7 @@ resources:
             - jar: ../artifacts/machine-conn-pipelines*-assembly.jar
           spark_jar_task:
             main_class_name: com.bosch.asc.pipelines.tightening.AtlasCopco
-            parameters: [
-              "map-atlas-copco/process.tables.application.conf"
-            ]
+            parameters: ["map-atlas-copco/process.tables.application.conf"]
           job_cluster_key: dbw-jc-dbr-16-4lts-xs
           timeout_seconds: ${var.databricks_task_timeout}
       job_clusters:

@@ -229,7 +229,7 @@ resources:
         on_success:
           - id: ${var.teams_notification_channel_id}
       tasks:
-        - task_key: Cleanup_tightening_Pipeline_Tables_EnvironmentCabinet
+        - task_key: Cleanup_tightening_Pipeline_Tables
           description: Drop all related tightening pipeline tables and views.
           libraries:
             - jar: ../artifacts/machine-conn-pipelines_*-assembly.jar
