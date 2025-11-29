@@ -47,6 +47,10 @@ lazy val core = (project in file("."))
     ,environmentCabinet
     ,plcEnergydata
     ,xtsCycletime
+    ,twaDiscreteValues
+    ,adtDiscreteValues
+    ,smpDiscreteValues
+    ,lbwVisionDbc
   )
   .aggregate(
     basePipeline
@@ -55,6 +59,10 @@ lazy val core = (project in file("."))
     ,environmentCabinet
     ,plcEnergydata
     ,xtsCycletime
+    ,twaDiscreteValues
+    ,adtDiscreteValues
+    ,smpDiscreteValues
+    ,lbwVisionDbc
   )
 
 
@@ -132,6 +140,61 @@ lazy val xtsCycletime = (project in file("clda/xts_cycletime"))
     name := "xts-cycletime-pipeline",
     publishArtifact := false,
     assembly / mainClass := Some(s"$organization.clda.XtsCycletime"),
+    buildSettings,
+    pipelineSettings,
+    packageSettings
+  )
+  .dependsOn(
+    basePipeline
+  )
+
+
+lazy val twaDiscreteValues = (project in file("clda/twa_discrete_values"))
+  .settings(
+    name := "twa-discrete-values-pipeline",
+    publishArtifact := false,
+    assembly / mainClass := Some(s"$organization.clda.TwaDiscreteValues"),
+    buildSettings,
+    pipelineSettings,
+    packageSettings
+  )
+  .dependsOn(
+    basePipeline
+  )
+
+lazy val adtDiscreteValues = (project in file("clda/adt_discrete_values"))
+  .settings(
+    name := "adt-discrete-values-pipeline",
+    publishArtifact := false,
+    assembly / mainClass := Some(s"$organization.clda.AdtDiscreteValues"),
+    buildSettings,
+    pipelineSettings,
+    packageSettings
+  )
+  .dependsOn(
+    basePipeline
+  )
+
+lazy val smpDiscreteValues = (project in file("clda/smp_discrete_values"))
+  .settings(
+    name := "smp-discrete-values-pipeline",
+    publishArtifact := false,
+    assembly / mainClass := Some(s"$organization.clda.SmpDiscreteValues"),
+
+    buildSettings,
+    pipelineSettings,
+    packageSettings
+  )
+  .dependsOn(
+    basePipeline
+  )
+
+lazy val lbwVisionDbc = (project in file("ipn_processes_eps/lbw_vision"))
+  .settings(
+    name := "lbw-vision-dbc-pipeline",
+    publishArtifact := false,
+    assembly / mainClass := Some(s"$organization.ipn_processes_eps.LbwVisionDbc"),
+
     buildSettings,
     pipelineSettings,
     packageSettings

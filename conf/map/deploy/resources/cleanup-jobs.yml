@@ -28,16 +28,13 @@ resources:
             - jar: ../artifacts/machine-conn-pipelines_*-assembly.jar
           spark_jar_task:
             main_class_name: com.bosch.asc.pipelines.machineconn.PipelineSetup
-            parameters: [
-              map-setup-init/cleanup.functions.application.conf
-            ]
+            parameters: [map-setup-init/cleanup.functions.application.conf]
           job_cluster_key: dbw-jc-dbr-16-4lts-sn
           health:
             rules:
               - metric: RUN_DURATION_SECONDS
                 op: GREATER_THAN
-                value:
-                  600
+                value: 600
       job_clusters:
         - job_cluster_key: dbw-jc-dbr-16-4lts-sn
           new_cluster:
@@ -76,16 +73,13 @@ resources:
             - jar: ../artifacts/machine-conn-pipelines_*-assembly.jar
           spark_jar_task:
             main_class_name: com.bosch.asc.pipelines.curvedata.CurvedataGeneric
-            parameters: [
-              map-curvedata-generic/cleanup.tables.application.conf
-            ]
+            parameters: [map-curvedata-generic/cleanup.tables.application.conf]
           job_cluster_key: dbw-jc-dbr-16-4lts-sn
           health:
             rules:
               - metric: RUN_DURATION_SECONDS
                 op: GREATER_THAN
-                value:
-                  600
+                value: 600
       job_clusters:
         - job_cluster_key: dbw-jc-dbr-16-4lts-sn
           new_cluster:
@@ -124,48 +118,127 @@ resources:
             - jar: ../artifacts/machine-conn-pipelines_*-assembly.jar
           spark_jar_task:
             main_class_name: com.bosch.asc.pipelines.clda.EnvironmentCabinet
-            parameters: [
-              map-environment-cabinet/cleanup.tables.application.conf
-            ]
+            parameters:
+              [map-environment-cabinet/cleanup.tables.application.conf]
           job_cluster_key: dbw-jc-dbr-16-4lts-sn
           health:
             rules:
               - metric: RUN_DURATION_SECONDS
                 op: GREATER_THAN
-                value:
-                  600
+                value: 600
         - task_key: Cleanup_clda_Pipeline_Tables_PlcEnergydata
           description: Drop all related CLDA pipeline tables and views.
           libraries:
             - jar: ../artifacts/machine-conn-pipelines_*-assembly.jar
           spark_jar_task:
             main_class_name: com.bosch.asc.pipelines.clda.PlcEnergydata
-            parameters: [
-              map-plc-energydata/cleanup.tables.application.conf
-            ]
+            parameters: [map-plc-energydata/cleanup.tables.application.conf]
           job_cluster_key: dbw-jc-dbr-16-4lts-sn
           health:
             rules:
               - metric: RUN_DURATION_SECONDS
                 op: GREATER_THAN
-                value:
-                  600
+                value: 600
         - task_key: Cleanup_clda_Pipeline_Tables_XtsCycletime
           description: Drop all related CLDA pipeline tables and views.
           libraries:
             - jar: ../artifacts/machine-conn-pipelines_*-assembly.jar
           spark_jar_task:
             main_class_name: com.bosch.asc.pipelines.clda.XtsCycletime
-            parameters: [
-              map-xts-cycletime/cleanup.tables.application.conf
-            ]
+            parameters: [map-xts-cycletime/cleanup.tables.application.conf]
           job_cluster_key: dbw-jc-dbr-16-4lts-sn
           health:
             rules:
               - metric: RUN_DURATION_SECONDS
                 op: GREATER_THAN
-                value:
-                  600
+                value: 600
+        - task_key: Cleanup_clda_Pipeline_Tables_TwaDiscreteValues
+          description: Drop all related CLDA pipeline tables and views.
+          libraries:
+            - jar: ../artifacts/machine-conn-pipelines_*-assembly.jar
+          spark_jar_task:
+            main_class_name: com.bosch.asc.pipelines.clda.TwaDiscreteValues
+            parameters:
+              [map-twa-discrete-values/cleanup.tables.application.conf]
+          job_cluster_key: dbw-jc-dbr-16-4lts-sn
+          health:
+            rules:
+              - metric: RUN_DURATION_SECONDS
+                op: GREATER_THAN
+                value: 600
+        - task_key: Cleanup_clda_Pipeline_Tables_AdtDiscreteValues
+          description: Drop all related CLDA pipeline tables and views.
+          libraries:
+            - jar: ../artifacts/machine-conn-pipelines_*-assembly.jar
+          spark_jar_task:
+            main_class_name: com.bosch.asc.pipelines.clda.AdtDiscreteValues
+            parameters:
+              [map-adt-discrete-values/cleanup.tables.application.conf]
+          job_cluster_key: dbw-jc-dbr-16-4lts-sn
+          health:
+            rules:
+              - metric: RUN_DURATION_SECONDS
+                op: GREATER_THAN
+                value: 600
+        - task_key: Cleanup_clda_Pipeline_Tables_SmpDiscreteValues
+          description: Drop all related CLDA pipeline tables and views.
+          libraries:
+            - jar: ../artifacts/machine-conn-pipelines_*-assembly.jar
+          spark_jar_task:
+            main_class_name: com.bosch.asc.pipelines.clda.SmpDiscreteValues
+            parameters:
+              [map-smp-discrete-values/cleanup.tables.application.conf]
+          job_cluster_key: dbw-jc-dbr-16-4lts-sn
+          health:
+            rules:
+              - metric: RUN_DURATION_SECONDS
+                op: GREATER_THAN
+                value: 600
+      job_clusters:
+        - job_cluster_key: dbw-jc-dbr-16-4lts-sn
+          new_cluster:
+            spark_version: 16.4.x-scala2.13
+            spark_env_vars:
+              DATABRICKS_CATALOG_NAME: ${var.DATABRICKS_CATALOG_NAME}
+              DATABRICKS_BUNDLE_NAME: ${bundle.name}
+              DATABRICKS_BUNDLE_SUFFIX: ${var.databricks_bundle_suffix}
+              DATABRICKS_GROUP_PREFIX: ${var.databricks_group_prefix}
+            azure_attributes:
+              availability: ON_DEMAND_AZURE
+            node_type_id: Standard_D4d_v4
+            runtime_engine: STANDARD
+            enable_elastic_disk: true
+            kind: CLASSIC_PREVIEW
+            data_security_mode: DATA_SECURITY_MODE_DEDICATED
+            single_user_name: ${workspace.current_user.userName}
+            is_single_node: true
+            num_workers: 1
+
+    ipn-processes-eps-cleanup:
+      name: IPN Processes EPS Data Pipeline Cleanup
+      description: Remove tables, views and others related to the IPN Processes EPS data pipelines.
+      queue:
+        enabled: true
+      max_concurrent_runs: 1
+      webhook_notifications:
+        on_failure:
+          - id: ${var.teams_notification_channel_id}
+        on_success:
+          - id: ${var.teams_notification_channel_id}
+      tasks:
+        - task_key: Cleanup_ipn_processes_eps_Tables_LbwVision
+          description: Drop all related LbwVision pipeline tables and views.
+          libraries:
+            - jar: ../artifacts/machine-conn-pipelines_*-assembly.jar
+          spark_jar_task:
+            main_class_name: com.bosch.asc.pipelines.ipn_processes_eps.LbwVisionDbc
+            parameters: [map-lbw-vision-dbc/cleanup.tables.application.conf]
+          job_cluster_key: dbw-jc-dbr-16-4lts-sn
+          health:
+            rules:
+              - metric: RUN_DURATION_SECONDS
+                op: GREATER_THAN
+                value: 600
       job_clusters:
         - job_cluster_key: dbw-jc-dbr-16-4lts-sn
           new_cluster:
