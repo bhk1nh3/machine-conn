@@ -1,0 +1,121 @@
+{
+  "Version": "3.0.4.21",
+  "TimeStamp": "2025-11-28T08:49:47.177+01:00",
+  "UniqueID": "683EA4280B0D6B49969CE8D142B81067",
+  "MessageName": "messageNameXY",
+  "MessageBody": {
+    "values": {
+      "values": [
+        {
+          "name": "Number_of_OK-height_profiles_MP2_P1",
+          "value": "0E+0",
+          "result": "2",
+          "lolim": "0E+0",
+          "uplim": "0E+0",
+          "setvalue": "",
+          "checktype": "2",
+          "unit": "",
+          "datatype": "5"
+        },
+        {
+          "name": "Surrounding_weld_pearls_Area_max_NOK_MP2",
+          "value": "0E+0",
+          "result": "1",
+          "lolim": "0E+0",
+          "uplim": "7,0686E+4",
+          "setvalue": "",
+          "checktype": "1",
+          "unit": "",
+          "datatype": "5"
+        },
+        {
+          "name": "Surrounding_weld_pearls_Diagonal_max_NOK_MP2",
+          "value": "0E+0",
+          "result": "1",
+          "lolim": "0E+0",
+          "uplim": "1E+6",
+          "setvalue": "",
+          "checktype": "1",
+          "unit": "",
+          "datatype": "5"
+        },
+        {
+          "name": "Pin_height_difference_region_1_to_pad_(rated)_MP2_P1",
+          "value": "",
+          "result": "2",
+          "lolim": "0E+0",
+          "uplim": "0E+0",
+          "setvalue": "",
+          "checktype": "1",
+          "unit": "�m",
+          "datatype": "5"
+        },
+        {
+          "name": "Pin_height_difference_region_2_to_pad_(rated)_MP2_P1",
+          "value": "",
+          "result": "2",
+          "lolim": "0E+0",
+          "uplim": "0E+0",
+          "setvalue": "",
+          "checktype": "1",
+          "unit": "�m",
+          "datatype": "5"
+        },
+        {
+          "name": "MP_MP2",
+          "value": "MP2",
+          "result": "11",
+          "lolim": "",
+          "uplim": "",
+          "setvalue": "",
+          "checktype": "3",
+          "unit": "",
+          "datatype": "8"
+        },
+        {
+          "name": "Position_(positiontable)_MP2",
+          "value": "Graben15u16",
+          "result": "11",
+          "lolim": "",
+          "uplim": "",
+          "setvalue": "",
+          "checktype": "3",
+          "unit": "",
+          "datatype": "8"
+        },
+        {
+          "name": "Label_of_position_MP2",
+          "value": "Graben15u16",
+          "result": "11",
+          "lolim": "",
+          "uplim": "",
+          "setvalue": "",
+          "checktype": "3",
+          "unit": "",
+          "datatype": "8"
+        }
+      ]
+    },
+    "meslocation": {
+      "meslocationid": "00000000094814280001100030001",
+      "mesplantid": "0000",
+      "mesproductid": "000",
+      "mesareaid": "0",
+      "globalmachineidentifier": "WLI_DBC",
+      "meslineno": "0948",
+      "messtationno": "1428",
+      "messtationidx": "0001",
+      "mesfunctionno": "1",
+      "mesworkpos": "0003",
+      "mestoolpos": "0001",
+      "mesprocessno": "2267"
+
+    },
+    "partidentification": {
+      "uniquepartid": "019480005397083",
+      "productpartno": "productpartno",
+      "productpartvariant": "productpartvariant",
+      "referencekey": "referencekey"
+    }
+  }
+}
