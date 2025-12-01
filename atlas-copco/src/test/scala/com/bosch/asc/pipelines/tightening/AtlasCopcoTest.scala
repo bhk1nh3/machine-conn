@@ -12,9 +12,9 @@ import com.bosch.asc.vasapi.testing.{VasapiSparkSessionHelper, VasapiValidator}
 import com.bosch.asc.vasapi.{Pipeline, Vasapi}
 import com.holdenkarau.spark.testing.DataFrameSuiteBase
 import org.apache.spark.internal.Logging
-import org.apache.spark.sql.SparkSession
+import org.apache.spark.sql.{DataFrame, SparkSession}
 import org.scalatest.flatspec.AnyFlatSpec
-import org.scalatest.matchers.must.Matchers
+import org.scalatest.matchers.should.Matchers
 import org.scalatest.{BeforeAndAfter, BeforeAndAfterAll}
 
 import scala.util.{Failure, Success}
@@ -51,12 +51,15 @@ object AtlasCopcoTest
   trait MapPipelineConf {
     // load pipeline config used for tests
     val vasapiObj: Vasapi = Pipeline.readVasapiConfig(
-      Some("conf/process.tables.application.conf")
+      Some("test-conf/test.curvedata.application.conf")
     )
 
     // create a validator object used for executing tests
     val confValidator: VasapiValidator = VasapiValidator(
-      vasapiConfig = vasapiObj
+      vasapiConfig = vasapiObj,
+      replaceSources = Map(
+        "landing_source" -> "test-data/"
+      )
     )
   }
 
@@ -72,5 +75,10 @@ object AtlasCopcoTest
           fail(exception)
       }
     }
+  }
+
+  ("querying the source" should "return a df with one row") in {
+    val sourceDF: DataFrame = spark.sql("SELECT * FROM landing_source")
+    sourceDF.count() should be(1)
   }
 }
