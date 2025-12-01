@@ -152,6 +152,48 @@ resources:
               - metric: RUN_DURATION_SECONDS
                 op: GREATER_THAN
                 value: 600
+        - task_key: Cleanup_clda_Pipeline_Tables_TwaDiscreteValues
+          description: Drop all related CLDA pipeline tables and views.
+          libraries:
+            - jar: ../artifacts/machine-conn-pipelines_*-assembly.jar
+          spark_jar_task:
+            main_class_name: com.bosch.asc.pipelines.clda.TwaDiscreteValues
+            parameters:
+              [map-twa-discrete-values/cleanup.tables.application.conf]
+          job_cluster_key: dbw-jc-dbr-16-4lts-sn
+          health:
+            rules:
+              - metric: RUN_DURATION_SECONDS
+                op: GREATER_THAN
+                value: 600
+        - task_key: Cleanup_clda_Pipeline_Tables_AdtDiscreteValues
+          description: Drop all related CLDA pipeline tables and views.
+          libraries:
+            - jar: ../artifacts/machine-conn-pipelines_*-assembly.jar
+          spark_jar_task:
+            main_class_name: com.bosch.asc.pipelines.clda.AdtDiscreteValues
+            parameters:
+              [map-adt-discrete-values/cleanup.tables.application.conf]
+          job_cluster_key: dbw-jc-dbr-16-4lts-sn
+          health:
+            rules:
+              - metric: RUN_DURATION_SECONDS
+                op: GREATER_THAN
+                value: 600
+        - task_key: Cleanup_clda_Pipeline_Tables_SmpDiscreteValues
+          description: Drop all related CLDA pipeline tables and views.
+          libraries:
+            - jar: ../artifacts/machine-conn-pipelines_*-assembly.jar
+          spark_jar_task:
+            main_class_name: com.bosch.asc.pipelines.clda.SmpDiscreteValues
+            parameters:
+              [map-smp-discrete-values/cleanup.tables.application.conf]
+          job_cluster_key: dbw-jc-dbr-16-4lts-sn
+          health:
+            rules:
+              - metric: RUN_DURATION_SECONDS
+                op: GREATER_THAN
+                value: 600
       job_clusters:
         - job_cluster_key: dbw-jc-dbr-16-4lts-sn
           new_cluster:

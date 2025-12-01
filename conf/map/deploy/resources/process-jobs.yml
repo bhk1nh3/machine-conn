@@ -57,15 +57,6 @@ resources:
           run_job_task:
             job_id: ${resources.jobs.ipn-processes-pipeline-stream.id}
 
-        - task_key: Run_hob_collective_machinedata_Pipeline_Stream
-          description: Start the HOB streaming pipeline.
-          depends_on:
-            - task_key: Configure_Machine_Data_Pipeline_Functions
-          run_if: ALL_SUCCESS
-          run_job_task:
-            job_id: ${resources.jobs.hob-pipeline-stream.id}
-            wait_for_completion: false
-
       job_clusters:
         - job_cluster_key: dbw-jc-dbr-16-4lts-sn
           new_cluster:
@@ -85,7 +76,6 @@ resources:
             single_user_name: ${workspace.current_user.userName}
             is_single_node: true
             num_workers: 1
-
 
     clda-collective-machinedata-pipeline-stream:
       name: CLDA Machinedata Pipeline Stream
