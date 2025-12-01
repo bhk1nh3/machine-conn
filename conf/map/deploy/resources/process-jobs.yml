@@ -97,7 +97,7 @@ resources:
         - task_key: CLDA_environment_cabinet_Pipeline_Stream
           description: Streaming pipeline CLDA environment-cabinet from landing topics to the tables
           libraries:
-            - jar: ../artifacts/machine-conn-pipelines-assembly.jar
+            - jar: ../artifacts/machine-conn-pipelines*-assembly.jar
           spark_jar_task:
             main_class_name: com.bosch.asc.pipelines.clda.EnvironmentCabinet
             parameters:
