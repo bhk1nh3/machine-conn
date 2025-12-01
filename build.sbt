@@ -210,6 +210,7 @@ lazy val hybridOpticalBonding = (project in file("hybrid-optical-bonding"))
     name := "hybrid-optical-bonding-pipeline",
     publishArtifact := false,
     assembly / mainClass := Some(s"$organization.hob.HybridOpticalBonding"),
+
     buildSettings,
     pipelineSettings,
     packageSettings
