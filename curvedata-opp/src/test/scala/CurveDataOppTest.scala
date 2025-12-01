@@ -91,12 +91,55 @@ class CurveDataOppTest
 
   "querying the final flattened view" should "return expected results" in {
     val finalFlattenedViewDf: DataFrame = vasapiTestSpark.sql(
-      "SELECT * FROM flattened_opp_view"
+      "SELECT * FROM table_nested_opp_view"
     )
 
     finalFlattenedViewDf.printSchema()
     finalFlattenedViewDf.show(false)
 
+    val oppMeasurement: DataFrame = vasapiTestSpark.sql(
+      "SELECT * FROM table_opp_measurement_view"
+    )
+
+    oppMeasurement.printSchema()
+    oppMeasurement.show(false)
+
+    val oppProcessIntValue: DataFrame = vasapiTestSpark.sql(
+      "select * from table_opp_process_int_view"
+    )
+
+    oppProcessIntValue.printSchema()
+    oppProcessIntValue.show(false)
+
+    val oppProcessStringValue: DataFrame = vasapiTestSpark.sql(
+      "select * from table_opp_process_string_view"
+    )
+
+    oppProcessStringValue.printSchema()
+    oppProcessStringValue.show(false)
+
+    val oppProcessValue: DataFrame = vasapiTestSpark.sql(
+      "select * from table_opp_process_values"
+    )
+
+    oppProcessValue.printSchema()
+    oppProcessValue.show(false)
   }
+
+//
+//  "querying process_key wise row counts" should "return non-empty counts grouped by process_key" in {
+//    val processKeyCountDf: DataFrame = vasapiTestSpark.sql(
+//      "SELECT process_key, COUNT(*) as row_count FROM flattened_opp_view GROUP BY process_key"
+//    )
+//    processKeyCountDf.printSchema()
+//    processKeyCountDf.show(false)
+//    // Assert that the DataFrame is not empty
+//    assert(processKeyCountDf.count() > 0, "No process_key groups found in flattened_opp_view")
+//    // Optionally, print the counts for review
+//    println("Process key wise row counts:")
+//    processKeyCountDf.collect().foreach { row =>
+//      println(s"process_key: ${row.getAs[Any]("process_key")}, row_count: ${row.getAs[Any]("row_count")}")
+//    }
+//  }
 
 }
