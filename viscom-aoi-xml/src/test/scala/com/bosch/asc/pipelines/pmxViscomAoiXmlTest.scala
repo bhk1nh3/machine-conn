@@ -14,7 +14,7 @@ import scala.reflect.io.Directory
 import scala.util.{Failure, Success}
 
 class pmxViscomAoiXmlTest
-  extends AnyFlatSpec
+    extends AnyFlatSpec
     with Matchers
     with DataFrameSuiteBase
     with BeforeAndAfterAll
@@ -29,7 +29,10 @@ class pmxViscomAoiXmlTest
   override def beforeAll(): Unit = {
     val dirs = Seq("spark-warehouse", "metastore_db")
     dirs.foreach { d => new Directory(new File(d)).deleteRecursively() }
-    spark.catalog.listTables().collect().foreach(t => spark.sql(s"drop view if exists ${t.name}"))
+    spark.catalog
+      .listTables()
+      .collect()
+      .foreach(t => spark.sql(s"drop view if exists ${t.name}"))
   }
 
   trait pipelineConf {
@@ -52,7 +55,7 @@ class pmxViscomAoiXmlTest
     )
 
     confValidator.validateInits() match {
-      case Success(_) => logInfo("Validation of inits successful")
+      case Success(_)         => logInfo("Validation of inits successful")
       case Failure(exception) => fail(exception)
     }
 
@@ -75,34 +78,54 @@ class pmxViscomAoiXmlTest
   }
 
   ("the final view " should "be equal to expected  output Schema") in {
-    val finalDF: DataFrame = spark.sql("SELECT contentType,oiEventId,oiEventName,eventSwitch,application,mesFunctionNo,mesLineNo,mesProcessName,mesProcessNo,mesStationIndex,mesStationNo,mesToolPos,mesWorkPos,oiInspectionTime,oiEventVersion,oiIdentifier,oiMachineID,oiNioBit,oiProcessResult,typeVar,oiWorkingCode,oiScrapAck as oiAck,oiCheckAllFeature,oiCheckFeature,oiCheckType,oiCheckValue,oiErrorCode,oiErrorImage,oiErrorText FROM aoi_xml_transformed_data")
-    val external = new java.io.File("viscomaoixml-pipeline/src/test/resources/test-aoi-xml-output")
+    val finalDF: DataFrame = spark.sql(
+      "SELECT contentType,oiEventId,oiEventName,eventSwitch,application,mesFunctionNo,mesLineNo,mesProcessName,mesProcessNo,mesStationIndex,mesStationNo,mesToolPos,mesWorkPos,oiInspectionTime,oiEventVersion,oiIdentifier,oiMachineID,oiNioBit,oiProcessResult,typeVar,oiWorkingCode,oiScrapAck as oiAck,oiCheckAllFeature,oiCheckFeature,oiCheckType,oiCheckValue,oiErrorCode,oiErrorImage,oiErrorText FROM aoi_xml_transformed_data"
+    )
+    val external = new java.io.File(
+      "viscomaoixml-pipeline/src/test/resources/test-aoi-xml-output"
+    )
     if (external.exists()) {
       try {
         val expectedDf = spark.read.format("parquet").load(external.getPath)
         assertDataFrameDataEquals(expectedDf, finalDF)
       } catch {
-        case _: Throwable => cancel("failed to read external parquet on this OS; skipping equality assertion")
+        case _: Throwable =>
+          cancel(
+            "failed to read external parquet on this OS; skipping equality assertion"
+          )
       }
     } else {
-      cancel("expected parquet outputs not available externally; skipping equality assertion")
+      cancel(
+        "expected parquet outputs not available externally; skipping equality assertion"
+      )
     }
   }
 
   ("querying the  haran end view" should "be equal to expected  output Schema") in {
-    val finalDF: DataFrame = spark.sql("SELECT application,contentType,oiHaranEventId,oiHaranEventName,oiHaranEventSwitch,oiHaranFunctionNo,oiHaranLineNo,oiHaranProcessName,oiHaranProcessNo,oiHaranStatIdx,oiHaranStatNo,oiHaranToolPos,oiHaranWorkPos,oiHaranInspectionTime,oiHaranEventVersion,oiHaranIdentifier,oiHaranMachineID,oiHaranNioBit,oiHaranProcessResult,oiHaranTypeNo,oiHaranTypeVar,oiHaranWorkingCode,oiHaranItemsDataType,oiHaranItemsName,oiHaranItemsValue,name,oiHaranStructDefName,oiHaranStructDefDataType,oiHaranscrapAck as oiHaranAck,oiHaranComponent,oiHaranCountTermination,oiHaranErrorCode,oiHaranErrorImage,oiHaranErrorText,oiHaranErrorXPosImage,oiHaranErrorXSize,oiHaranErrorYPosImage,oiHaranErrorYSize,oiHaranStructArraysIdentifiers,oiHaranStructArraysNioBits,oiHaranPassCountComponent,oiHaranPassCountTermination,oiHaranErrorCountComponent,oiHaranErrorCountTermination,oiHaranImageNo,oiHaranPinNo,oiHaranPos,oiHaranPosNo,oiHaranPackage,oiHaranResult,oiHaranscrapAck,oiHaranSystemName,oiHaranValueTypeNo,oiHaranuXPosImage,oiHaranuYPosImage,oiHaranwindowNo,oiHaranVincamAngle FROM haran_transformed_data")
-    val external = new java.io.File("viscomaoixml-pipeline/src/test/resources/test-haran-outputs")
+    val finalDF: DataFrame = spark.sql(
+      "SELECT application,contentType,oiHaranEventId,oiHaranEventName,oiHaranEventSwitch,oiHaranFunctionNo,oiHaranLineNo,oiHaranProcessName,oiHaranProcessNo,oiHaranStatIdx,oiHaranStatNo,oiHaranToolPos,oiHaranWorkPos,oiHaranInspectionTime,oiHaranEventVersion,oiHaranIdentifier,oiHaranMachineID,oiHaranNioBit,oiHaranProcessResult,oiHaranTypeNo,oiHaranTypeVar,oiHaranWorkingCode,oiHaranItemsDataType,oiHaranItemsName,oiHaranItemsValue,name,oiHaranStructDefName,oiHaranStructDefDataType,oiHaranscrapAck as oiHaranAck,oiHaranComponent,oiHaranCountTermination,oiHaranErrorCode,oiHaranErrorImage,oiHaranErrorText,oiHaranErrorXPosImage,oiHaranErrorXSize,oiHaranErrorYPosImage,oiHaranErrorYSize,oiHaranStructArraysIdentifiers,oiHaranStructArraysNioBits,oiHaranPassCountComponent,oiHaranPassCountTermination,oiHaranErrorCountComponent,oiHaranErrorCountTermination,oiHaranImageNo,oiHaranPinNo,oiHaranPos,oiHaranPosNo,oiHaranPackage,oiHaranResult,oiHaranscrapAck,oiHaranSystemName,oiHaranValueTypeNo,oiHaranuXPosImage,oiHaranuYPosImage,oiHaranwindowNo,oiHaranVincamAngle FROM haran_transformed_data"
+    )
+    val external = new java.io.File(
+      "viscomaoixml-pipeline/src/test/resources/test-haran-outputs"
+    )
     if (external.exists()) {
       try {
         val expectedDf = spark.read.format("parquet").load(external.getPath)
         expectedDf.createOrReplaceTempView("expected")
-        val expected: DataFrame = spark.sql("SELECT application,contentType,oiHaranEventId,oiHaranEventName,oiHaranEventSwitch,oiHaranFunctionNo,oiHaranLineNo,oiHaranProcessName,oiHaranProcessNo,oiHaranStatIdx,oiHaranStatNo,oiHaranToolPos,oiHaranWorkPos,oiHaranInspectionTime,oiHaranEventVersion,oiHaranIdentifier,oiHaranMachineID,oiHaranNioBit,oiHaranProcessResult,oiHaranTypeNo,oiHaranTypeVar,oiHaranWorkingCode,oiHaranItemsDataType,oiHaranItemsName,oiHaranItemsValue,name,oiHaranStructDefName,oiHaranStructDefDataType,oiHaranAck,oiHaranComponent,oiHaranCountTermination,oiHaranErrorCode,oiHaranErrorImage,oiHaranErrorText,oiHaranErrorXPosImage,oiHaranErrorXSize,oiHaranErrorYPosImage,oiHaranErrorYSize,oiHaranStructArraysIdentifiers,oiHaranStructArraysNioBits,oiHaranPassCountComponent,oiHaranPassCountTermination,oiHaranErrorCountComponent,oiHaranErrorCountTermination,oiHaranImageNo,oiHaranPinNo,oiHaranPos,oiHaranPosNo,oiHaranPackage,oiHaranResult,oiHaranscrapAck,oiHaranSystemName,oiHaranValueTypeNo,oiHaranuXPosImage,oiHaranuYPosImage,oiHaranwindowNo,oiHaranVincamAngle FROM expected")
+        val expected: DataFrame = spark.sql(
+          "SELECT application,contentType,oiHaranEventId,oiHaranEventName,oiHaranEventSwitch,oiHaranFunctionNo,oiHaranLineNo,oiHaranProcessName,oiHaranProcessNo,oiHaranStatIdx,oiHaranStatNo,oiHaranToolPos,oiHaranWorkPos,oiHaranInspectionTime,oiHaranEventVersion,oiHaranIdentifier,oiHaranMachineID,oiHaranNioBit,oiHaranProcessResult,oiHaranTypeNo,oiHaranTypeVar,oiHaranWorkingCode,oiHaranItemsDataType,oiHaranItemsName,oiHaranItemsValue,name,oiHaranStructDefName,oiHaranStructDefDataType,oiHaranAck,oiHaranComponent,oiHaranCountTermination,oiHaranErrorCode,oiHaranErrorImage,oiHaranErrorText,oiHaranErrorXPosImage,oiHaranErrorXSize,oiHaranErrorYPosImage,oiHaranErrorYSize,oiHaranStructArraysIdentifiers,oiHaranStructArraysNioBits,oiHaranPassCountComponent,oiHaranPassCountTermination,oiHaranErrorCountComponent,oiHaranErrorCountTermination,oiHaranImageNo,oiHaranPinNo,oiHaranPos,oiHaranPosNo,oiHaranPackage,oiHaranResult,oiHaranscrapAck,oiHaranSystemName,oiHaranValueTypeNo,oiHaranuXPosImage,oiHaranuYPosImage,oiHaranwindowNo,oiHaranVincamAngle FROM expected"
+        )
         assertDataFrameDataEquals(expected, finalDF)
       } catch {
-        case _: Throwable => cancel("failed to read external parquet on this OS; skipping equality assertion")
+        case _: Throwable =>
+          cancel(
+            "failed to read external parquet on this OS; skipping equality assertion"
+          )
       }
     } else {
-      cancel("expected parquet outputs not available externally; skipping equality assertion")
+      cancel(
+        "expected parquet outputs not available externally; skipping equality assertion"
+      )
     }
   }
 }

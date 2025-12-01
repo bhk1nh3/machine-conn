@@ -8,13 +8,16 @@ import org.apache.spark.sql.functions._
 import pureconfig.{ConfigObjectSource, ConfigSource}
 import pureconfig.generic.auto._
 
-class PmxViscomXmlEventsGeneratorTest extends AnyFunSuite with DataFrameSuiteBase with Logging {
+class PmxViscomXmlEventsGeneratorTest
+    extends AnyFunSuite
+    with DataFrameSuiteBase
+    with Logging {
 
   override implicit def reuseContextIfPossible: Boolean = true
 
   trait testInitializer {
     val source: ConfigObjectSource = ConfigSource.string(
-      s"""
+      """
         {
       project-role: "test",
       project-space: "sample",
@@ -27,11 +30,13 @@ class PmxViscomXmlEventsGeneratorTest extends AnyFunSuite with DataFrameSuiteBas
       }"""
     )
 
-    val confFile: PmxViscomXmlEventsGeneratorConf = source.loadOrThrow[PmxViscomXmlEventsGeneratorConf]
-    val pmxViscomXmlEventsTest = new PmxViscomXmlEventsGenerator(spark, log, confFile)
+    val confFile: PmxViscomXmlEventsGeneratorConf =
+      source.loadOrThrow[PmxViscomXmlEventsGeneratorConf]
+    val pmxViscomXmlEventsTest =
+      new PmxViscomXmlEventsGenerator(spark, log, confFile)
   }
 
-  test ("getTableIdentifier should return correct table name with database") {
+  test("getTableIdentifier should return correct table name with database") {
     new testInitializer {
       private val tableIdentifier: String = pmxViscomXmlEventsTest
         .getTableIdentifier("sample_table_name", "reading")
@@ -39,7 +44,9 @@ class PmxViscomXmlEventsGeneratorTest extends AnyFunSuite with DataFrameSuiteBas
     }
   }
 
-  test ("getLatestRecords should return correct latest record for provided input dataframe") {
+  test(
+    "getLatestRecords should return correct latest record for provided input dataframe"
+  ) {
     new testInitializer {
       private val sampleData = List(
         ("0120", "2022-12-06 03:54:15.821819000", "1"),
@@ -52,15 +59,30 @@ class PmxViscomXmlEventsGeneratorTest extends AnyFunSuite with DataFrameSuiteBas
         .createDataFrame(sampleData)
         .toDF("oiHaranErrorImage", "oiHaranInspectionTime", "oiHaranEventId")
       private val resultDf: DataFrame = pmxViscomXmlEventsTest
-        .getLatestRecords(sampleDf, "oiHaranErrorImage", "oiHaranInspectionTime")
-      assert(resultDf.count() == 3 &&
-        resultDf.where(col("oiHaranErrorImage").equalTo("0120")).select(col("oiHaranEventId")).take(1)(0)(0) == "2" &&
-        resultDf.where(col("oiHaranErrorImage").equalTo("0122")).select(col("oiHaranEventId")).take(1)(0)(0) == "3" &&
-        resultDf.where(col("oiHaranErrorImage").equalTo("0123")).select(col("oiHaranEventId")).take(1)(0)(0) == "5")
+        .getLatestRecords(
+          sampleDf,
+          "oiHaranErrorImage",
+          "oiHaranInspectionTime"
+        )
+      assert(
+        resultDf.count() == 3 &&
+          resultDf
+            .where(col("oiHaranErrorImage").equalTo("0120"))
+            .select(col("oiHaranEventId"))
+            .take(1)(0)(0) == "2" &&
+          resultDf
+            .where(col("oiHaranErrorImage").equalTo("0122"))
+            .select(col("oiHaranEventId"))
+            .take(1)(0)(0) == "3" &&
+          resultDf
+            .where(col("oiHaranErrorImage").equalTo("0123"))
+            .select(col("oiHaranEventId"))
+            .take(1)(0)(0) == "5"
+      )
     }
   }
 
-  test ("getLatestRecords should fail if correct column name is not provided") {
+  test("getLatestRecords should fail if correct column name is not provided") {
     new testInitializer {
       private val inputData = List(
         ("0120", "2022-12-06 03:54:15.821819000", "1"),
@@ -69,17 +91,23 @@ class PmxViscomXmlEventsGeneratorTest extends AnyFunSuite with DataFrameSuiteBas
       private val inputDf: DataFrame = spark
         .createDataFrame(inputData)
         .toDF("oiErrorImage", "oiInspectionTime", "oiEventId")
-      assertThrows[org.apache.spark.sql.AnalysisException](pmxViscomXmlEventsTest
-        .getLatestRecords(inputDf, "oiHaranErrorImage", "oiHaranInspectionTime"))
+      assertThrows[org.apache.spark.sql.AnalysisException](
+        pmxViscomXmlEventsTest
+          .getLatestRecords(
+            inputDf,
+            "oiHaranErrorImage",
+            "oiHaranInspectionTime"
+          )
+      )
     }
   }
 
-  test ("getJoinedDf should return correct no of joined records") {
+  test("getJoinedDf should return correct no of joined records") {
     new testInitializer {
       private val sampleHaranData = List(
         ("0120", "2022-12-06 03:54:15.821819000", "1"),
         ("0120", "2022-12-06 04:54:15.821819000", "2"),
-        ("0122", "2022-12-06 05:54:15.821819000", "3"),
+        ("0122", "2022-12-06 05:54:15.821819000", "3")
       )
       private val sampleHaranDf = spark
         .createDataFrame(sampleHaranData)
@@ -94,19 +122,33 @@ class PmxViscomXmlEventsGeneratorTest extends AnyFunSuite with DataFrameSuiteBas
         .toDF("oiErrorImage", "oiInspectionTime", "oiEventId")
       private val joinedDf: DataFrame = pmxViscomXmlEventsTest
         .getJoinedDf(sampleAoiDf, sampleHaranDf)
-      assert(joinedDf.count() == 4 &&
-        joinedDf.columns.length == 8 &&
-        joinedDf.columns.toList.diff(List("oiErrorImage", "oiInspectionTime", "oiEventId",
-        "oiHaranErrorImage", "oiHaranInspectionTime", "oiHaranEventId", "insert_timestamp","insert_year")).isEmpty)
+      assert(
+        joinedDf.count() == 4 &&
+          joinedDf.columns.length == 8 &&
+          joinedDf.columns.toList
+            .diff(
+              List(
+                "oiErrorImage",
+                "oiInspectionTime",
+                "oiEventId",
+                "oiHaranErrorImage",
+                "oiHaranInspectionTime",
+                "oiHaranEventId",
+                "insert_timestamp",
+                "insert_year"
+              )
+            )
+            .isEmpty
+      )
     }
   }
 
-  test ("getJoinedDf should fail if joining column is missing") {
+  test("getJoinedDf should fail if joining column is missing") {
     new testInitializer {
       private val inputHaranData = List(
         ("2022-12-06 03:54:15.821819000", "1"),
         ("2022-12-06 04:54:15.821819000", "2"),
-        ("2022-12-06 05:54:15.821819000", "3"),
+        ("2022-12-06 05:54:15.821819000", "3")
       )
       private val inputHaranDf = spark
         .createDataFrame(inputHaranData)
@@ -119,22 +161,56 @@ class PmxViscomXmlEventsGeneratorTest extends AnyFunSuite with DataFrameSuiteBas
       private val inputAoiDf = spark
         .createDataFrame(inputAoiData)
         .toDF("oiErrorImage", "oiInspectionTime", "oiEventId")
-      assertThrows[org.apache.spark.sql.AnalysisException](pmxViscomXmlEventsTest
-        .getJoinedDf(inputAoiDf, inputHaranDf))
+      assertThrows[org.apache.spark.sql.AnalysisException](
+        pmxViscomXmlEventsTest
+          .getJoinedDf(inputAoiDf, inputHaranDf)
+      )
     }
   }
 
-  test("generateMesLocationId should add meslocationId and oiUniquepartId columns") {
+  test(
+    "generateMesLocationId should add meslocationId and oiUniquepartId columns"
+  ) {
     new testInitializer {
       val testData1 = Seq(
-        (152, 205, 1, 1, 1, 1,  "C:\\Viscom\\Project\\Si\\Data\\Pictures\\20240430\\PM5_900\\NG51031252198004\\LS4-4_WDGE_1101.jpg".replace("\\\\","\\")),
-        (154, 115, 1, 1, 1, 1,  "C:\\Viscom\\Project\\Si\\Data\\Pictures\\20240419\\PM5_600\\NG51040386580002\\LS4-2_BOND_2101.jpg".replace("\\\\","\\"))
+        (
+          152,
+          205,
+          1,
+          1,
+          1,
+          1,
+          "C:\\Viscom\\Project\\Si\\Data\\Pictures\\20240430\\PM5_900\\NG51031252198004\\LS4-4_WDGE_1101.jpg"
+            .replace("\\\\", "\\")
+        ),
+        (
+          154,
+          115,
+          1,
+          1,
+          1,
+          1,
+          "C:\\Viscom\\Project\\Si\\Data\\Pictures\\20240419\\PM5_600\\NG51040386580002\\LS4-2_BOND_2101.jpg"
+            .replace("\\\\", "\\")
+        )
       )
-      val testDataDF: DataFrame = spark.createDataFrame(testData1).toDF(
-        "meslineno", "messtationno", "messtationindex", "mesFunctionNo", "mesworkpos", "mestoolpos", "oierrorimage"
-      )
+      val testDataDF: DataFrame = spark
+        .createDataFrame(testData1)
+        .toDF(
+          "meslineno",
+          "messtationno",
+          "messtationindex",
+          "mesFunctionNo",
+          "mesworkpos",
+          "mestoolpos",
+          "oierrorimage"
+        )
       val result = pmxViscomXmlEventsTest.generateMesLocationId(testDataDF)
-      val resultPairs = result.select("meslocationId","oiUniquepartId").collect().map(r => (r.getString(0), r.getString(1))).toSet
+      val resultPairs = result
+        .select("meslocationId", "oiUniquepartId")
+        .collect()
+        .map(r => (r.getString(0), r.getString(1)))
+        .toSet
       val expectedPairs = Set(
         ("00000000015202050001100010001", "NG51031252198004"),
         ("00000000015401150001100010001", "NG51040386580002")

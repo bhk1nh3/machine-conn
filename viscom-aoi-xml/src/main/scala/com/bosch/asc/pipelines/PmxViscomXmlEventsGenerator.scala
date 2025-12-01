@@ -138,8 +138,7 @@ class PmxViscomXmlEventsGenerator(
         )
       )
       .withColumn(
-        "oiUniquepartId",
-        {
+        "oiUniquepartId", {
           val normalized = regexp_replace(col("oierrorimage"), "\\\\+", "/")
           element_at(split(normalized, "/"), -2)
         }
