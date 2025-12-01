@@ -41,6 +41,14 @@ resources:
           run_job_task:
             job_id: ${resources.jobs.curvedata-generic-pipeline-stream.id}
 
+        - task_key: Run_hob_Pipeline_Stream
+          description: Start the Hybrid Optical Bonding streaming pipeline.
+          depends_on:
+            - task_key: Configure_Machine_Data_Pipeline_Functions
+          run_if: ALL_SUCCESS
+          run_job_task:
+            job_id: ${resources.jobs.hob-pipeline-stream.id}
+
         - task_key: Run_clda_collective_machinedata_Pipeline_Stream
           description: Start the CLDA streaming pipeline.
           depends_on:
