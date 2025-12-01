@@ -137,6 +137,13 @@ class PmxViscomXmlEventsGenerator(
           1
         )
       )
+      .withColumn(
+        "oiUniquepartId",
+        {
+          val normalized = regexp_replace(col("oierrorimage"), "\\\\+", "/")
+          element_at(split(normalized, "/"), -2)
+        }
+      )
   }
 
   private def writeIntoTable(finalDf: DataFrame): Unit = {
