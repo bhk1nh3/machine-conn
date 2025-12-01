@@ -22,7 +22,7 @@ resources:
         - task_key: Configure_Machine_Data_Pipeline_Functions
           description: Configure Machine Data Pipeline Functions
           libraries:
-            - jar: ../artifacts/machine-conn-pipelines*-assembly.jar
+            - jar: ../artifacts/machine-conn-pipelines_*-assembly.jar
           spark_jar_task:
             main_class_name: com.bosch.asc.pipelines.machineconn.PipelineSetup
             parameters: [map-setup-init/init.functions.application.conf]
@@ -199,7 +199,7 @@ resources:
         - task_key: Curve_Data_Pipeline_Stream_Landing_2_Raw
           description: Streaming pipeline processing Curve Data from landing topics to the tables in the raw layers.
           libraries:
-            - jar: ../artifacts/machine-conn-pipelines*-assembly.jar
+            - jar: ../artifacts/machine-conn-pipelines_*-assembly.jar
           spark_jar_task:
             main_class_name: com.bosch.asc.pipelines.curvedata.CurvedataGeneric
             parameters: [map-curvedata-generic/process.tables.application.conf]
@@ -245,7 +245,7 @@ resources:
         - task_key: EPS_lbw_vision
           description: Streaming pipeline processing EPS lbw_vison_dbc data from landing topics to the tables in the raw layers.
           libraries:
-            - jar: ../artifacts/machine-conn-pipelines*-assembly.jar
+            - jar: ../artifacts/machine-conn-pipelines_*-assembly.jar
           spark_jar_task:
             main_class_name: com.bosch.asc.pipelines.ipn_processes_eps.LbwVisionDbc
             parameters: [map-lbw-vision-dbc/process.tables.application.conf]
@@ -290,7 +290,7 @@ resources:
         - task_key: Hybrid_Optical_Bonding_Pipeline_Stream
           description: Streaming pipeline hob from landing topics to the tables.
           libraries:
-            - jar: ../artifacts/machine-conn-pipelines*-assembly.jar
+            - jar: ../artifacts/machine-conn-pipelines_*-assembly.jar
           spark_jar_task:
             main_class_name: com.bosch.asc.pipelines.hob.HybridOpticalBonding
             parameters: [ map-hob/process.tables.application.conf ]
