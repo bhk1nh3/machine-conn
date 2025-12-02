@@ -91,35 +91,35 @@ class CurveDataOppTest
 
   "querying the final flattened view" should "return expected results" in {
     val finalFlattenedViewDf: DataFrame = vasapiTestSpark.sql(
-      "SELECT * FROM table_nested_opp_view"
+      "SELECT * FROM opp_base_view"
     )
 
     finalFlattenedViewDf.printSchema()
     finalFlattenedViewDf.show(false)
 
     val oppMeasurement: DataFrame = vasapiTestSpark.sql(
-      "SELECT * FROM table_opp_measurement_view"
+      "SELECT * FROM opp_measurement_series_view"
     )
 
     oppMeasurement.printSchema()
     oppMeasurement.show(false)
 
     val oppProcessIntValue: DataFrame = vasapiTestSpark.sql(
-      "select * from table_opp_process_int_view"
+      "select * from opp_process_values_numerical_view"
     )
 
     oppProcessIntValue.printSchema()
     oppProcessIntValue.show(false)
 
     val oppProcessStringValue: DataFrame = vasapiTestSpark.sql(
-      "select * from table_opp_process_string_view"
+      "select * from opp_process_values_string_view"
     )
 
     oppProcessStringValue.printSchema()
     oppProcessStringValue.show(false)
 
     val oppProcessValue: DataFrame = vasapiTestSpark.sql(
-      "select * from table_opp_process_values"
+      "select * from opp_process_values_view"
     )
 
     oppProcessValue.printSchema()
