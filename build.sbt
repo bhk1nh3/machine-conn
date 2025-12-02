@@ -51,6 +51,7 @@ lazy val core = (project in file("."))
     ,adtDiscreteValues
     ,smpDiscreteValues
     ,lbwVisionDbc
+    ,hybridOpticalBonding
     ,atlasCopco
   )
   .aggregate(
@@ -64,6 +65,7 @@ lazy val core = (project in file("."))
     ,adtDiscreteValues
     ,smpDiscreteValues
     ,lbwVisionDbc
+    ,hybridOpticalBonding
     ,atlasCopco
   )
 
@@ -196,6 +198,20 @@ lazy val lbwVisionDbc = (project in file("ipn_processes_eps/lbw_vision"))
     name := "lbw-vision-dbc-pipeline",
     publishArtifact := false,
     assembly / mainClass := Some(s"$organization.ipn_processes_eps.LbwVisionDbc"),
+
+    buildSettings,
+    pipelineSettings,
+    packageSettings
+  )
+  .dependsOn(
+    basePipeline
+  )
+
+lazy val hybridOpticalBonding = (project in file("hybrid-optical-bonding"))
+  .settings(
+    name := "hybrid-optical-bonding-pipeline",
+    publishArtifact := false,
+    assembly / mainClass := Some(s"$organization.hob.HybridOpticalBonding"),
 
     buildSettings,
     pipelineSettings,

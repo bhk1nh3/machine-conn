@@ -19,6 +19,14 @@ on:
     branches:
       - main
     paths:
+      - "project/**"
+      - "conf/**"
+      - "base-pipeline/src/main/**"
+      - "setup-init/**"
+      - "curvedata-generic/**"
+      - "clda/**"
+      - "ipn_processes_eps/**"
+      - "hybrid-optical-bonding/**"
       - 'project/**'
       - 'conf/**'
       - 'base-pipeline/src/main/**'
@@ -37,6 +45,14 @@ on:
       - develop
       - main
     paths:
+      - "project/**"
+      - "conf/**"
+      - "base-pipeline/src/main/**"
+      - "setup-init/**"
+      - "curvedata-generic/**"
+      - "clda/**"
+      - "ipn_processes_eps/**"
+      - "hybrid-optical-bonding/**"
       - 'project/**'
       - 'conf/**'
       - 'base-pipeline/src/main/**'
