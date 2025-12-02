@@ -309,13 +309,6 @@ resources:
           run_if: ALL_SUCCESS
           run_job_task:
             job_id: ${resources.jobs.curvedata-opp-pipeline-stream.id}
-#        - task_key: Run_curve_data_OPP_Flatten_Pipeline_Stream
-#          description: Start the Curve Data OPP Flattening pipeline.
-#          depends_on:
-#            - task_key: Curve_Data_OPP_Pipeline_Setup
-#          run_if: ALL_SUCCESS
-#          run_job_task:
-#            job_id: ${resources.jobs.curvedata-opp-flattened-pipeline-stream.id}
       job_clusters:
         - job_cluster_key: dbw-jc-dbr-16-4lts-sn
           new_cluster:
