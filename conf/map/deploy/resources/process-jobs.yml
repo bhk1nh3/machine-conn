@@ -66,15 +66,6 @@ resources:
           run_job_task:
             job_id: ${resources.jobs.ipn-processes-pipeline-stream.id}
 
-        - task_key: Run_atlas_copco_collective_machinedata_Pipeline_Stream
-          description: Start the atlas copco streaming pipeline.
-          depends_on:
-            - task_key: Configure_Machine_Data_Pipeline_Functions
-          run_if: ALL_SUCCESS
-          run_job_task:
-            job_id: ${resources.jobs.atlas-copco-tightening-pipeline-stream.id}
-            wait_for_completion: false
-
       job_clusters:
         - job_cluster_key: dbw-jc-dbr-16-4lts-sn
           new_cluster:
