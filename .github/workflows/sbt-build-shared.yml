@@ -27,14 +27,7 @@ on:
       - "clda/**"
       - "ipn_processes_eps/**"
       - "hybrid-optical-bonding/**"
-      - 'project/**'
-      - 'conf/**'
-      - 'base-pipeline/src/main/**'
-      - 'setup-init/**'
-      - 'curvedata-generic/**'
       - 'atlas-copco/**'
-      - 'clda/**'
-      - 'src/**'
   pull_request:
     types:
       - opened
@@ -53,14 +46,7 @@ on:
       - "clda/**"
       - "ipn_processes_eps/**"
       - "hybrid-optical-bonding/**"
-      - 'project/**'
-      - 'conf/**'
-      - 'base-pipeline/src/main/**'
-      - 'setup-init/**'
-      - 'curvedata-generic/**'
       - 'atlas-copco/**'
-      - 'clda/**'
-      - 'src/**'
 
 # Multiple jobs are executed in parallel per default
 jobs:
