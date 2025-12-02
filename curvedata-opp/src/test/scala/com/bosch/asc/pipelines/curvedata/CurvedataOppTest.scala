@@ -1,6 +1,16 @@
+/*
+ * Copyright (c) 2025. Robert Bosch GmbH and its subsidiaries.
+ * This program and the accompanying materials are made available under
+ * the terms of the Bosch Internal Open Source License v4
+ * which accompanies this distribution, and is available at
+ * http://bios.intranet.bosch.com/bioslv4.txt
+ */
+
+package com.bosch.asc.pipelines.curvedata
+
 import com.bosch.asc.pipelines.machineconn.udfs.MachineConnUdf
-import com.bosch.asc.vasapi.{Pipeline, Vasapi}
 import com.bosch.asc.vasapi.testing.{VasapiSparkSessionHelper, VasapiValidator}
+import com.bosch.asc.vasapi.{Pipeline, Vasapi}
 import com.holdenkarau.spark.testing.DataFrameSuiteBase
 import org.apache.spark.internal.Logging
 import org.apache.spark.sql.{DataFrame, SparkSession}
@@ -10,15 +20,7 @@ import org.scalatest.{BeforeAndAfter, BeforeAndAfterAll}
 
 import scala.util.{Failure, Success}
 
-/*
- * Copyright (c) 2025. Robert Bosch GmbH and its subsidiaries.
- * This program and the accompanying materials are made available under
- * the terms of the Bosch Internal Open Source License v4
- * which accompanies this distribution, and is available at
- * http://bios.intranet.bosch.com/bioslv4.txt
- */
-
-class CurveDataOppTest
+class CurvedataOppTest
     extends AnyFlatSpec
     with Matchers
     with BeforeAndAfter
@@ -55,7 +57,7 @@ class CurveDataOppTest
     // create a validator object used for executing tests
     val confValidator: VasapiValidator = VasapiValidator(
       vasapiConfig = vasapiObj,
-      replaceSources = Map("curvedata_opp_kafka_source" -> "test-data/"),
+      replaceSources = Map("opp_kafka_source" -> "test-data/"),
       headers = Option(Map("plant_sap_id" -> "0850"))
     )
   }
@@ -77,6 +79,7 @@ class CurveDataOppTest
 
   it should "validate the transformation sequence" in {
     new MapPipelineConf {
+
       confValidator.validateTransformations() match {
         case Success(_) =>
           logInfo("Validation of transformations successful - issues found")
