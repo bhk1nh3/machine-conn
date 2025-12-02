@@ -1,0 +1,176 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "type": "object",
+  "properties": {
+    "MessageHeader": {
+      "type": "object",
+      "properties": {
+        "MessageName": {
+          "type": "string"
+        },
+        "UniqueID": {
+          "type": "string"
+        },
+        "Version": {
+          "type": "integer"
+        },
+        "TimeStamp": {
+          "type": "string"
+        },
+        "Source": {
+          "type": "string"
+        },
+        "Target": {
+          "type": "string"
+        },
+        "RequestID": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "MessageName",
+        "UniqueID",
+        "Version",
+        "TimeStamp",
+        "Source",
+        "Target",
+        "RequestID"
+      ]
+    },
+    "ProcessData": {
+      "type": "object",
+      "properties": {
+        "Spindleserial": {
+          "type": "string"
+        },
+        "Controllerserial": {
+          "type": "string"
+        },
+        "ProgramNbr": {
+          "type": "string"
+        },
+        "TighteningStatus": {
+          "type": "string"
+        },
+        "TighteningError": {
+          "type": "string"
+        },
+        "TighteningResults": {
+          "type": "array",
+          "items": [
+            {
+              "type": "object",
+              "properties": {
+                "angle": {
+                  "type": "number"
+                },
+                "torque": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "angle",
+                "torque"
+              ]
+            }
+          ]
+        }
+      },
+      "required": [
+        "Spindleserial",
+        "Controllerserial",
+        "ProgramNbr",
+        "TighteningStatus",
+        "TighteningError",
+        "TighteningResults"
+      ]
+    },
+    "MessageBody": {
+      "type": "object",
+      "properties": {
+        "partIdentification": {
+          "type": "object",
+          "properties": {
+            "uniquePartId": {
+              "type": "string"
+            },
+            "productTypeNo": {
+              "type": "string"
+            },
+            "productTypeVariant": {
+              "type": "string"
+            },
+            "referenceKey": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "uniquePartId",
+            "productTypeNo",
+            "productTypeVariant",
+            "referenceKey"
+          ]
+        },
+        "plcData": {
+          "type": "object",
+          "properties": {
+            "scrTighteningIndex": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "scrTighteningIndex"
+          ]
+        },
+        "mesLocation": {
+          "type": "object",
+          "properties": {
+            "mesLocationId": {
+              "type": "string"
+            },
+            "mesPlantId": {
+              "type": "string"
+            },
+            "globalMachineIdentifier": {
+              "type": "string"
+            },
+            "mesProductId": {
+              "type": "string"
+            },
+            "mesAreaId": {
+              "type": "string"
+            },
+            "mesLineNo": {
+              "type": "string"
+            },
+            "mesStationNo": {
+              "type": "string"
+            },
+            "mesStationIdx": {
+              "type": "string"
+            },
+            "mesFunctionNo": {
+              "type": "integer"
+            },
+            "mesWorkPos": {
+              "type": "string"
+            },
+            "mesProcessNo": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "required": [
+        "partIdentification",
+        "plcData",
+        "mesLocation"
+      ]
+    }
+  },
+  "required": [
+    "MessageHeader",
+    "ProcessData",
+    "MessageBody"
+  ]
+}

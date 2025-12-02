@@ -1,0 +1,130 @@
+{
+  "format": "channel",
+  "node id": "0.1",
+  "nr": 1,
+  "result": "OK",
+  "hardware": "CS351 ",
+  "mac0": "00-C0-3A-f0-d6-36",
+  "ip0": "10.76.5.160",
+  "sw version": "2.700",
+  "sw build": "SP2",
+  "MCE factor": 1,
+  "MCE factor redundancy": 1,
+  "MCE": [
+    {
+      "Transducer function": "primary",
+      "measuring": "direct",
+      "factor": 1,
+      "part number": "0608820111",
+      "sw version": "1.02D4",
+      "hw version": "A032"
+    },
+    {
+      "Transducer function": "redundant",
+      "measuring": "direct",
+      "factor": 1,
+      "part number": "0608820111",
+      "sw version": "1.02D4",
+      "hw version": "A032"
+    }
+  ],
+  "max. speed": 783,
+  "location name": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7"
+  ],
+  "channel": "",
+  "prg nr": 4,
+  "prg name": "M3,5x12_1,4Nm",
+  "prg date": "2025-04-28 10:20:37",
+  "cycle": 3359359,
+  "redundancy sensor": 2,
+  "nominal torque": 10.8702,
+  "date": "2025-05-02 22:18:05",
+  "dateIso": "2025-05-02T22:18:05+02:00",
+  "id code": "0000036848000251120289002204250437S000SY#007",
+  "torque unit": "Nm",
+  "last cmd": "TF Relative Torque, upper",
+  "last step row": "7",
+  "last step column": "A",
+  "quality code": "    1",
+  "total time": "2.48",
+  "tool serial": 238000042,
+  "redundancy transducer serial": 238000026,
+  "spindle id": "",
+  "rework code": 0,
+  "rework text": "",
+  "batch nr": -1,
+  "batch canceled": -1,
+  "batch direction OK": -1,
+  "batch direction NOK": -1,
+  "batch max OK": -1,
+  "batch OK": -1,
+  "batch max NOK": -1,
+  "batch NOK": -1,
+  "angle global threshold": {
+    "nom": 0,
+    "act": 0
+  },
+  "Torque CT": 1,
+  "Torque Cred": 1,
+  "tightening steps": [
+    {
+      "step type": "standard",
+      "row": "2",
+      "column": "A",
+      "name": "Pre-Start",
+      "last cmd": "TF Angle",
+      "quality code": "    1",
+      "result": "OK",
+      "speed": -60,
+      "category": 0,
+      "docu buffer": 0,
+      "angle threshold": {
+        "nom": 0,
+        "act": 0
+      },
+      "tightening functions": [
+        {
+          "name": "TF Angle",
+          "nom": 120,
+          "act": 120,
+          "add": [
+            {
+              "angle threshold": {
+                "nom": 0,
+                "act": 0
+              }
+            }
+          ]
+        },
+        {
+          "name": "MFs TimeMax",
+          "nom": 10,
+          "act": 0.34
+        }
+      ],
+      "graph_b64": {
+        "points": 10,
+        "angle values": "AAAAAP//qBz//1n8//8L3P/+vbz//mXY//4N9P/9thD//V4s",
+        "angle scale": 10000,
+        "torque values": "AAAAAAAAAAAAAAAAAAAAAP///Bj///wY///4MP//8GD//+x4///seA==",
+        "torque scale": 100000,
+        "gradient values": "AAAAAAAAdTAAAAAAAADqYP//2PAAAHU=",
+        "gradient scale": 10000000,
+        "torqueRed values": "AAAAAAAAAAAAAAAA///8GAAAAAD///wY///4MA==",
+        "torqueRed scale": 100000,
+        "angleRed values": "AAAAAAAAAAAAAAAA///itP//itD//zyw//7bCP/+gyQ=",
+        "angleRed scale": 10000,
+        "time values": "AAAAAAAAB4AAAAlgAAALQAAADSAAAA8AAAARWAAAE7AAABYI",
+        "time scale": 100000
+      }
+    }
+  ],
+  "mesLocationId": "0000000002540300"
+}
