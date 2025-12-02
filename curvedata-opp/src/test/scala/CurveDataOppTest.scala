@@ -49,7 +49,7 @@ class CurveDataOppTest
   trait MapPipelineConf {
     // load pipeline config used for tests
     val vasapiObj: Vasapi = Pipeline.readVasapiConfig(
-      Some("conf/test.opp.raw.application.conf")
+      Some("conf/test.opp.application.conf")
     )
 
     // create a validator object used for executing tests
