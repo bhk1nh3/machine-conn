@@ -20,14 +20,14 @@ on:
     branches:
       - main
     paths:
-      - 'project/**'
-      - 'conf/**'
-      - 'base-pipeline/src/main/**'
-      - 'setup-init/**'
-      - 'curvedata-generic/**'
-      - 'clda/**'
-      - 'ipn_processes_eps/**'
-      - 'curvedata-opp/**'
+      - "project/**"
+      - "conf/**"
+      - "base-pipeline/src/main/**"
+      - "setup-init/**"
+      - "curvedata-generic/**"
+      - "clda/**"
+      - "ipn_processes_eps/**"
+      - "curvedata-opp/**"
   pull_request:
     types:
       - opened
@@ -38,14 +38,14 @@ on:
       - develop
       - main
     paths:
-      - 'project/**'
-      - 'conf/**'
-      - 'base-pipeline/src/main/**'
-      - 'setup-init/**'
-      - 'curvedata-generic/**'
-      - 'clda/**'
-      - 'ipn_processes_eps/**'
-      - 'curvedata-opp/**'
+      - "project/**"
+      - "conf/**"
+      - "base-pipeline/src/main/**"
+      - "setup-init/**"
+      - "curvedata-generic/**"
+      - "clda/**"
+      - "ipn_processes_eps/**"
+      - "curvedata-opp/**"
 
 # Multiple jobs are executed in parallel per default
 jobs:

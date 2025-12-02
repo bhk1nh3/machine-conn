@@ -63,6 +63,7 @@ coverage.xml
 # spark specifics
 derby.log
 metastore_db/
+**/spark-warehouse/**
 
 # sbt
 .sbtops

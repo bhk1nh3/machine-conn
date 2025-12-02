@@ -8,6 +8,7 @@
 
 package com.bosch.asc.pipelines.ipn_processes_eps
 
+import com.bosch.asc.pipelines.machineconn.udfs.MachineConnUdf
 import com.bosch.asc.vasapi.{Pipeline, Vasapi}
 import com.bosch.asc.vasapi.testing.{VasapiSparkSessionHelper, VasapiValidator}
 import com.holdenkarau.spark.testing.DataFrameSuiteBase
@@ -37,6 +38,8 @@ class LbwVisionDbcTest
   override def beforeAll(): Unit = {
     setupTestSparkSession()
     dropAllTablesAndViews()
+
+    MachineConnUdf.register()
   }
 
   /** clean up after all tests
@@ -51,13 +54,13 @@ class LbwVisionDbcTest
   trait MapPipelineConf {
     // load pipeline config used for tests
     val vasapiObj: Vasapi = Pipeline.readVasapiConfig(
-      Some("conf/process.tables.application.conf")
+      Some("conf/test.transformation.application.conf")
     )
 
     // create a validator object used for executing tests
     val confValidator: VasapiValidator = VasapiValidator(
-      vasapiConfig = vasapiObj
-      // replaceSources = Map("vasapiKafkaSource" -> "test-data/")
+      vasapiConfig = vasapiObj,
+      replaceSources = Map("landing_source" -> "test-data/")
     )
   }
 
@@ -73,5 +76,10 @@ class LbwVisionDbcTest
           fail(exception)
       }
     }
+  }
+
+  it should "contain data in the final view" in {
+    // TODO: feature/PJASC-15519
+    // spark.sql("SELECT * FROM finalView").show(50)
   }
 }

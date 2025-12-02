@@ -4,6 +4,7 @@
 # which accompanies this distribution, and is available at
 # http://bios.intranet.bosch.com/bioslv4.txt
 
+
 resources:
   jobs:
     machine-pipelines-setup-init:
@@ -48,7 +49,7 @@ resources:
           run_job_task:
             job_id: ${resources.jobs.curvedata-opp-pipeline-setup.id}
             wait_for_completion: false
-
+            
         - task_key: Run_clda_collective_machinedata_Pipeline_Stream
           description: Start the CLDA streaming pipeline.
           depends_on:
@@ -122,6 +123,40 @@ resources:
           spark_jar_task:
             main_class_name: com.bosch.asc.pipelines.clda.XtsCycletime
             parameters: ["map-xts-cycletime/process.tables.application.conf"]
+
+          job_cluster_key: dbw-jc-dbr-16-4lts-xs
+          timeout_seconds: ${var.databricks_task_timeout}
+
+        - task_key: CLDA_twa_discrete_values_Pipeline_Stream
+          description: Streaming pipeline CLDA twa process data from landing topics to the tables
+          libraries:
+            - jar: ../artifacts/machine-conn-pipelines*-assembly.jar
+          spark_jar_task:
+            main_class_name: com.bosch.asc.pipelines.clda.TwaDiscreteValues
+            parameters:
+              ["map-twa-discrete-values/process.tables.application.conf"]
+          job_cluster_key: dbw-jc-dbr-16-4lts-xs
+          timeout_seconds: ${var.databricks_task_timeout}
+
+        - task_key: CLDA_adt_discrete_values_Pipeline_Stream
+          description: Streaming pipeline CLDA adt process data from landing topics to the tables
+          libraries:
+            - jar: ../artifacts/machine-conn-pipelines*-assembly.jar
+          spark_jar_task:
+            main_class_name: com.bosch.asc.pipelines.clda.AdtDiscreteValues
+            parameters:
+              ["map-adt-discrete-values/process.tables.application.conf"]
+          job_cluster_key: dbw-jc-dbr-16-4lts-xs
+          timeout_seconds: ${var.databricks_task_timeout}
+
+        - task_key: CLDA_smp_discrete_values_Pipeline_Stream
+          description: Streaming pipeline CLDA smp process data from landing topics to the tables
+          libraries:
+            - jar: ../artifacts/machine-conn-pipelines*-assembly.jar
+          spark_jar_task:
+            main_class_name: com.bosch.asc.pipelines.clda.SmpDiscreteValues
+            parameters:
+              ["map-smp-discrete-values/process.tables.application.conf"]
           job_cluster_key: dbw-jc-dbr-16-4lts-xs
           timeout_seconds: ${var.databricks_task_timeout}
 
