@@ -39,7 +39,7 @@ trait BasePipeline extends Logging {
     *   arguments
     */
   def run(confLocator: Option[String]): Unit = {
-    logInfo("starting anp vasapi application")
+    logInfo("starting vasapi application")
 
     // determine vasapi config source and read it accordingly
     val machineConfig = Pipeline.readVasapiConfig(confLocator)

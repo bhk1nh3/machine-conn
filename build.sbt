@@ -219,7 +219,6 @@ lazy val hybridOpticalBonding = (project in file("hybrid-optical-bonding"))
     basePipeline
   )
 
-
 lazy val curvedataOpp = (project in file("curvedata-opp"))
   .settings(
     name := "curvedata-opp-pipeline",
@@ -232,3 +231,4 @@ lazy val curvedataOpp = (project in file("curvedata-opp"))
   .dependsOn(
     basePipeline
   )
+
