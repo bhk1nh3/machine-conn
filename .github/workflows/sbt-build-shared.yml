@@ -26,6 +26,7 @@ on:
       - "curvedata-generic/**"
       - "clda/**"
       - "ipn_processes_eps/**"
+      - "hybrid-optical-bonding/**"
   pull_request:
     types:
       - opened
@@ -43,6 +44,7 @@ on:
       - "curvedata-generic/**"
       - "clda/**"
       - "ipn_processes_eps/**"
+      - "hybrid-optical-bonding/**"
 
 # Multiple jobs are executed in parallel per default
 jobs:

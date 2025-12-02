@@ -4,6 +4,7 @@
 # which accompanies this distribution, and is available at
 # http://bios.intranet.bosch.com/bioslv4.txt
 
+
 resources:
   jobs:
     machine-pipelines-setup-init:
@@ -39,6 +40,14 @@ resources:
           run_if: ALL_SUCCESS
           run_job_task:
             job_id: ${resources.jobs.curvedata-generic-pipeline-stream.id}
+
+        - task_key: Run_hob_Pipeline_Stream
+          description: Start the Hybrid Optical Bonding streaming pipeline.
+          depends_on:
+            - task_key: Configure_Machine_Data_Pipeline_Functions
+          run_if: ALL_SUCCESS
+          run_job_task:
+            job_id: ${resources.jobs.hob-pipeline-stream.id}
 
         - task_key: Run_clda_collective_machinedata_Pipeline_Stream
           description: Start the CLDA streaming pipeline.
@@ -240,6 +249,51 @@ resources:
           spark_jar_task:
             main_class_name: com.bosch.asc.pipelines.ipn_processes_eps.LbwVisionDbc
             parameters: [map-lbw-vision-dbc/process.tables.application.conf]
+          job_cluster_key: dbw-jc-dbr-16-4lts-xs
+          timeout_seconds: ${var.databricks_task_timeout}
+      job_clusters:
+        - job_cluster_key: dbw-jc-dbr-16-4lts-xs
+          new_cluster:
+            spark_version: 16.4.x-scala2.13
+            spark_env_vars:
+              DATABRICKS_CATALOG_NAME: ${var.DATABRICKS_CATALOG_NAME}
+              DATABRICKS_BUNDLE_NAME: ${bundle.name}
+              DATABRICKS_BUNDLE_SUFFIX: ${var.databricks_bundle_suffix}
+              DATABRICKS_GROUP_PREFIX: ${var.databricks_group_prefix}
+            azure_attributes:
+              availability: ON_DEMAND_AZURE
+            driver_node_type_id: Standard_E4d_v4
+            node_type_id: Standard_E4d_v4
+            runtime_engine: STANDARD
+            enable_elastic_disk: true
+            kind: CLASSIC_PREVIEW
+            data_security_mode: DATA_SECURITY_MODE_DEDICATED
+            single_user_name: ${workspace.current_user.userName}
+            num_workers: 2
+            autoscale:
+              min_workers: 0
+              max_workers: 2
+    hob-pipeline-stream:
+      name: Hybrid Optical Bonding Pipeline Stream
+      description: Streaming pipeline processing HOB machine data.
+      queue:
+        enabled: true
+      max_concurrent_runs: 1
+      webhook_notifications:
+        on_failure:
+          - id: ${var.teams_notification_channel_id}
+        on_success:
+          - id: ${var.teams_notification_channel_id}
+      continuous:
+        pause_status: PAUSED
+      tasks:
+        - task_key: Hybrid_Optical_Bonding_Pipeline_Stream
+          description: Streaming pipeline hob from landing topics to the tables.
+          libraries:
+            - jar: ../artifacts/machine-conn-pipelines_*-assembly.jar
+          spark_jar_task:
+            main_class_name: com.bosch.asc.pipelines.hob.HybridOpticalBonding
+            parameters: [ map-hob/process.tables.application.conf ]
           job_cluster_key: dbw-jc-dbr-16-4lts-xs
           timeout_seconds: ${var.databricks_task_timeout}
       job_clusters:
