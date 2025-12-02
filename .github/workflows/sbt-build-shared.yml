@@ -27,6 +27,7 @@ on:
       - "clda/**"
       - "ipn_processes_eps/**"
       - "hybrid-optical-bonding/**"
+      - 'atlas-copco/**'
   pull_request:
     types:
       - opened
@@ -45,6 +46,7 @@ on:
       - "clda/**"
       - "ipn_processes_eps/**"
       - "hybrid-optical-bonding/**"
+      - 'atlas-copco/**'
 
 # Multiple jobs are executed in parallel per default
 jobs:

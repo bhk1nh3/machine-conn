@@ -65,6 +65,15 @@ resources:
           run_job_task:
             job_id: ${resources.jobs.ipn-processes-pipeline-stream.id}
 
+        - task_key: Run_atlas_copco_collective_machinedata_Pipeline_Stream
+          description: Start the atlas copco streaming pipeline.
+          depends_on:
+            - task_key: Configure_Machine_Data_Pipeline_Functions
+          run_if: ALL_SUCCESS
+          run_job_task:
+            job_id: ${resources.jobs.atlas-copco-tightening-pipeline-stream.id}
+            wait_for_completion: false
+
       job_clusters:
         - job_cluster_key: dbw-jc-dbr-16-4lts-sn
           new_cluster:
@@ -84,6 +93,7 @@ resources:
             single_user_name: ${workspace.current_user.userName}
             is_single_node: true
             num_workers: 1
+
 
     clda-collective-machinedata-pipeline-stream:
       name: CLDA Machinedata Pipeline Stream
@@ -319,3 +329,43 @@ resources:
               min_workers: 0
               max_workers: 2
 
+    atlas-copco-tightening-pipeline-stream:
+      name: Atlas copco tightening Pipeline Stream
+      description: Streaming pipeline processing tightening machine data.
+      queue:
+        enabled: true
+      max_concurrent_runs: 1
+      continuous:
+        pause_status: PAUSED
+      tasks:
+        - task_key: Atlas_Copco_Tightening_Pipeline_Stream
+          description: Streaming pipeline tightening from landing topics to the tables
+          libraries:
+            - jar: ../artifacts/machine-conn-pipelines*-assembly.jar
+          spark_jar_task:
+            main_class_name: com.bosch.asc.pipelines.tightening.AtlasCopco
+            parameters: ["map-atlas-copco/process.tables.application.conf"]
+          job_cluster_key: dbw-jc-dbr-16-4lts-xs
+          timeout_seconds: ${var.databricks_task_timeout}
+      job_clusters:
+        - job_cluster_key: dbw-jc-dbr-16-4lts-xs
+          new_cluster:
+            spark_version: 16.4.x-scala2.13
+            spark_env_vars:
+              DATABRICKS_CATALOG_NAME: ${var.DATABRICKS_CATALOG_NAME}
+              DATABRICKS_BUNDLE_NAME: ${bundle.name}
+              DATABRICKS_BUNDLE_SUFFIX: ${var.databricks_bundle_suffix}
+              DATABRICKS_GROUP_PREFIX: ${var.databricks_group_prefix}
+            azure_attributes:
+              availability: ON_DEMAND_AZURE
+            driver_node_type_id: Standard_E4d_v4
+            node_type_id: Standard_E4d_v4
+            runtime_engine: STANDARD
+            enable_elastic_disk: true
+            kind: CLASSIC_PREVIEW
+            data_security_mode: DATA_SECURITY_MODE_DEDICATED
+            single_user_name: ${workspace.current_user.userName}
+            num_workers: 2
+            autoscale:
+              min_workers: 0
+              max_workers: 2
