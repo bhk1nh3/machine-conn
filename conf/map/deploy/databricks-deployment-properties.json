@@ -54,9 +54,16 @@
             "--refresh-all",
             "--restart"
           ]
+        },
+        "curvedata-opp-pipeline-cleanup" : {
+          "run_flags": [
+            "--refresh-all",
+            "--restart"
+          ]
         }
       },
       "cleanup_volume_paths": [
+        "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/curvedata_opp/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR",
         "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/curvedata_generic/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR",
         "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/clda/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR",
         "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/atlas-copco/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR",
@@ -93,9 +100,16 @@
             "--refresh-all",
             "--restart"
           ]
+        },
+        "curvedata-opp-pipeline-cleanup" : {
+          "run_flags": [
+            "--refresh-all",
+            "--restart"
+          ]
         }
       },
       "cleanup_volume_paths": [
+        "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/curvedata_opp/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR",
         "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/curvedata_generic/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR",
         "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/clda/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR"
       ]
