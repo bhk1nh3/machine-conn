@@ -30,6 +30,12 @@
             "--refresh-all",
             "--restart"
           ]
+        },
+        "curvedata-opp-pipeline-cleanup" : {
+          "run_flags": [
+            "--refresh-all",
+            "--restart"
+          ]
         }
       },
       "cleanup_volume_paths": [
@@ -62,6 +68,12 @@
           ]
         },
         "curvedata-generic-pipeline-cleanup": {
+          "run_flags": [
+            "--refresh-all",
+            "--restart"
+          ]
+        },
+        "curvedata-opp-pipeline-cleanup" : {
           "run_flags": [
             "--refresh-all",
             "--restart"
