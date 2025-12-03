@@ -14,6 +14,7 @@ import com.bosch.asc.vasapi.{Pipeline, Vasapi}
 import com.holdenkarau.spark.testing.DataFrameSuiteBase
 import org.apache.spark.internal.Logging
 import org.apache.spark.sql.{DataFrame, SparkSession}
+import org.apache.spark.sql.functions.col
 import org.scalatest.flatspec.AnyFlatSpec
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.{BeforeAndAfter, BeforeAndAfterAll}
@@ -62,6 +63,12 @@ class CurvedataOppTest
     )
   }
 
+  trait SimpleFixture {
+    val kafkaSourceDF: DataFrame = OppTestFixture.createKafkaSourceDF(
+      "test-data/"
+    )
+  }
+
   ("MAP template validation" should "validate the pipeline's init statements") in {
     new MapPipelineConf {
 
@@ -77,72 +84,110 @@ class CurvedataOppTest
     }
   }
 
-  it should "validate the transformation sequence" in {
-    new MapPipelineConf {
+  "loading test data with the fixture" should "create a DataFrame with expected schema and data" in {
+    new SimpleFixture {
+      kafkaSourceDF.printSchema()
+      kafkaSourceDF.show(false)
 
-      confValidator.validateTransformations() match {
-        case Success(_) =>
-          logInfo("Validation of transformations successful - issues found")
-        case Failure(exception) =>
-          println(
-            s"Validation of transformations failed - issues found: ${exception.getMessage}"
-          )
-          fail(exception)
-      }
+      // Validate schema
+      val expectedSchema =
+        List("value", "offset", "partition", "topic", "timestamp")
+      val actualSchema: Seq[String] = kafkaSourceDF.columns.toList
+
+      actualSchema should contain theSameElementsAs expectedSchema
+
+      // Validate data count
+      val expectedRowCount = 1 // assuming there are 3 JSON files in test-data
+      val actualRowCount: Long = kafkaSourceDF.count()
+
+      actualRowCount shouldEqual expectedRowCount
     }
   }
 
-  "querying the final flattened view" should "return expected results" in {
-    val finalFlattenedViewDf: DataFrame = vasapiTestSpark.sql(
-      "SELECT * FROM opp_base_view"
-    )
+  "parsing the source" should "work" in {
+    new SimpleFixture {
+      kafkaSourceDF.createOrReplaceTempView("opp_kafka_source")
 
-    finalFlattenedViewDf.printSchema()
-    finalFlattenedViewDf.show(false)
+      val parsedDF: DataFrame =
+        OppTransformation.rawSource2ParsedView("opp_kafka_source")
+      parsedDF.printSchema()
 
-    val oppMeasurement: DataFrame = vasapiTestSpark.sql(
-      "SELECT * FROM opp_measurement_series_view"
-    )
-
-    oppMeasurement.printSchema()
-    oppMeasurement.show(false)
-
-    val oppProcessIntValue: DataFrame = vasapiTestSpark.sql(
-      "select * from opp_process_values_numerical_view"
-    )
-
-    oppProcessIntValue.printSchema()
-    oppProcessIntValue.show(false)
-
-    val oppProcessStringValue: DataFrame = vasapiTestSpark.sql(
-      "select * from opp_process_values_string_view"
-    )
-
-    oppProcessStringValue.printSchema()
-    oppProcessStringValue.show(false)
-
-    val oppProcessValue: DataFrame = vasapiTestSpark.sql(
-      "select * from opp_process_values_view"
-    )
-
-    oppProcessValue.printSchema()
-    oppProcessValue.show(false)
+      parsedDF.schema.names should contain allOf ("header", "body")
+    }
   }
 
-//
-//  "querying process_key wise row counts" should "return non-empty counts grouped by process_key" in {
-//    val processKeyCountDf: DataFrame = vasapiTestSpark.sql(
-//      "SELECT process_key, COUNT(*) as row_count FROM flattened_opp_view GROUP BY process_key"
-//    )
-//    processKeyCountDf.printSchema()
-//    processKeyCountDf.show(false)
-//    // Assert that the DataFrame is not empty
-//    assert(processKeyCountDf.count() > 0, "No process_key groups found in flattened_opp_view")
-//    // Optionally, print the counts for review
-//    println("Process key wise row counts:")
-//    processKeyCountDf.collect().foreach { row =>
-//      println(s"process_key: ${row.getAs[Any]("process_key")}, row_count: ${row.getAs[Any]("row_count")}")
-//    }
-//  }
+  "transforming parsed to nested" should "work" in {
+    new SimpleFixture {
 
+      val parsedDF: DataFrame = OppTransformation.parseSource(kafkaSourceDF)
+      val nestedDF: DataFrame =
+        parsedDF.transform(OppTransformation.parsedSource2Nested)
+      nestedDF.printSchema()
+
+      nestedDF.schema.names should contain allOf ("measurements_array", "process_values_array")
+    }
+  }
+
+  "transforming nested to measurement series" should "work" in {
+    new SimpleFixture {
+
+      import spark.implicits._
+
+      val parsedDF: DataFrame = OppTransformation.parseSource(kafkaSourceDF)
+      val nestedDF: DataFrame =
+        parsedDF.transform(OppTransformation.parsedSource2Nested)
+      val measurementSeriesDF: DataFrame =
+        nestedDF.transform(OppTransformation.nested2MeasurementSeries)
+      measurementSeriesDF.printSchema()
+
+      measurementSeriesDF.select(col("series_name")).show(false)
+
+      val expectedDF: DataFrame =
+        Seq("VA_6060_MMIC1_RXBAL_PHASEDIFF", "VA_6069_KIDX_SPEC").toDF(
+          "series_name"
+        )
+
+      assertDataFrameEquals(
+        expectedDF,
+        measurementSeriesDF.select(col("series_name"))
+      )
+
+      measurementSeriesDF.schema.names should contain("series_name")
+    }
+  }
+
+  "transforming nested to process values" should "work" in {
+    new SimpleFixture {
+
+      import spark.implicits._
+
+      val parsedDF: DataFrame = OppTransformation.parseSource(kafkaSourceDF)
+      val nestedDF: DataFrame =
+        parsedDF.transform(OppTransformation.parsedSource2Nested)
+      // TODO this is failing in the function OppTransformation.nested2ProcessValues
+      val processValuesDF: DataFrame =
+        nestedDF.transform(OppTransformation.nested2ProcessValues)
+
+      processValuesDF.printSchema()
+
+      val processValues: DataFrame = processValuesDF.select(
+        col("process_value_name"),
+        col("process_value_double")
+      )
+      processValues.show()
+
+      val expectedDF: DataFrame = Seq(
+        ("VA_0000_BLINDNESS_NREF_A", 0.0),
+        ("VA_6069_KIDX_SPEC", 13.0),
+        ("VA_6070_NUM_DET", 2.0)
+      ).toDF("process_value_name", "process_value_double")
+
+      assertDataFrameEquals(
+        expectedDF,
+        processValues
+      )
+
+      processValues.schema.names should contain("process_value_name")
+    }
+  }
 }

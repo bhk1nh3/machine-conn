@@ -8,9 +8,43 @@
 
 package com.bosch.asc.pipelines.curvedata
 
+import com.bosch.asc.pipelines.curvedata.OppTransformation._
 import com.bosch.asc.pipelines.machineconn.BasePipeline
+import com.bosch.asc.pipelines.machineconn.udfs.MachineConnUdf
+import com.bosch.asc.vasapi.{Pipeline, Vasapi}
+import org.apache.spark.sql.{DataFrame, SparkSession}
 
+/** Pipeline for processing OPP (Open Production Protocol) messages into various
+  * target data structures for analytical usage.
+  */
 object CurvedataOPP extends BasePipeline {
+
+  /** Register all UDFs required for the Pipeline
+    * @param conf
+    *   [[Vasapi]] config object
+    */
+  private def registerAllUdfs(conf: Vasapi): Unit = {
+    Pipeline.registerUDFs(conf)
+    MachineConnUdf.register()
+  }
+
+  private def registerSources(
+      conf: Vasapi
+  )(implicit spark: SparkSession): Unit = {
+    conf.sources.foreach { source =>
+      logInfo(s"registering source ${source.name}")
+      source.register
+    }
+  }
+
+  private def registerSinks(
+      conf: Vasapi
+  )(implicit spark: SparkSession): Unit = {
+    conf.sinks.foreach { sink =>
+      logInfo(s"registering sink ${sink.name}")
+      sink.register
+    }
+  }
 
   /** Main method for the Pipeline.
     *
@@ -18,6 +52,54 @@ object CurvedataOPP extends BasePipeline {
     *   command line arguments
     */
   def main(args: Array[String]): Unit = {
-    run(args.headOption)
+    // run(args.headOption)
+
+    implicit val spark: SparkSession = SparkSession
+      .builder()
+      .enableHiveSupport()
+      .getOrCreate()
+
+    // load conf
+    val pipelineConfig = Pipeline.readVasapiConfig(args.headOption)
+    logInfo("vasapi configuration loaded successfully")
+
+    // register common and pipeline specific spark udfs
+    registerAllUdfs(pipelineConfig)
+
+    // register inits such as views & tables
+    Pipeline.runVasapiInits(pipelineConfig)
+
+    // register sources
+    registerSources(pipelineConfig)
+
+    // transform data - using transformations defined in OppTransformation object
+    val parsedDF: DataFrame = rawSource2ParsedView("opp_kafka_source")
+    val baseTableData: DataFrame = parsedDF.transform(parsedSource2Nested)
+    val measurementSeriesData: DataFrame =
+      baseTableData.transform(nested2MeasurementSeries)
+    val processValuesData: DataFrame =
+      baseTableData.transform(nested2MeasurementSeries)
+
+    // register temp views so that sinks can refer to them
+    // TODO: check if spark can detect DF names directly without temp views
+    Map(
+      "baseTableData" -> baseTableData,
+      "measurementSeriesData" -> measurementSeriesData,
+      "processValuesData" -> processValuesData
+    ).foreach { case (viewName, df) =>
+      df.createOrReplaceTempView(viewName)
+      logInfo(s"created temp view: $viewName")
+    }
+
+    // register sinks
+    registerSinks(pipelineConfig)
+
+    logInfo("vasapi configuration processed. streams started.")
+
+    // shutting down vasapi on sigterm
+    if (!spark.streams.active.isEmpty) {
+      spark.streams.awaitAnyTermination()
+    }
+    logInfo("Pipeline shutting down because at least one stream stopped.")
   }
 }
