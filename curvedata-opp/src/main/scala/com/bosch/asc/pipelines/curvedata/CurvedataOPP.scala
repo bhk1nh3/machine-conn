@@ -78,7 +78,7 @@ object CurvedataOPP extends BasePipeline {
     val measurementSeriesData: DataFrame =
       baseTableData.transform(nested2MeasurementSeries)
     val processValuesData: DataFrame =
-      baseTableData.transform(nested2MeasurementSeries)
+      baseTableData.transform(nested2ProcessValues)
 
     // register temp views so that sinks can refer to them
     // TODO: check if spark can detect DF names directly without temp views
