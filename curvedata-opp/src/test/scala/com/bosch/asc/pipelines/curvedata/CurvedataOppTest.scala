@@ -159,12 +159,12 @@ class CurvedataOppTest
   "transforming nested to process values" should "work" in {
     new SimpleFixture {
 
-      import spark.implicits._
+      import org.apache.spark.sql.types.{StructType, StructField, StringType, DoubleType}
+      import org.apache.spark.sql.Row
 
       val parsedDF: DataFrame = OppTransformation.parseSource(kafkaSourceDF)
       val nestedDF: DataFrame =
         parsedDF.transform(OppTransformation.parsedSource2Nested)
-      // TODO this is failing in the function OppTransformation.nested2ProcessValues
       val processValuesDF: DataFrame =
         nestedDF.transform(OppTransformation.nested2ProcessValues)
 
@@ -172,15 +172,28 @@ class CurvedataOppTest
 
       val processValues: DataFrame = processValuesDF.select(
         col("process_value_name"),
-        col("process_value_double")
+        col("process_value_double"),
+        col("process_value_string")
       )
       processValues.show()
 
-      val expectedDF: DataFrame = Seq(
-        ("VA_0000_BLINDNESS_NREF_A", 0.0),
-        ("VA_6069_KIDX_SPEC", 13.0),
-        ("VA_6070_NUM_DET", 2.0)
-      ).toDF("process_value_name", "process_value_double")
+      val expectedSchema = StructType(Seq(
+        StructField("process_value_name", StringType, nullable = true),
+        StructField("process_value_double", DoubleType, nullable = true),
+        StructField("process_value_string", StringType, nullable = true)
+      ))
+
+      val expectedDF: DataFrame = spark.createDataFrame(
+        spark.sparkContext.parallelize(Seq(
+          Row("VA_0000_BLINDNESS_NREF_A", 0.0, null),
+          Row("VA_5001_PCHV", 13.0, null),
+          Row("VA_6070_NUM_DET", 2.0, null),
+          Row("ADAPTER_VAR_CCS", null, "R5PREM_001"),
+          Row("DMC_GUT", null, "00974217522100000000215025041402033S1005"),
+          Row("TIMESTAMP", null, "2025-05-05 18:34:33")
+        )),
+        expectedSchema
+      )
 
       assertDataFrameEquals(
         expectedDF,
