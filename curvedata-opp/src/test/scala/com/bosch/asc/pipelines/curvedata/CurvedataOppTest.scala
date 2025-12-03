@@ -15,6 +15,7 @@ import com.holdenkarau.spark.testing.DataFrameSuiteBase
 import org.apache.spark.internal.Logging
 import org.apache.spark.sql.{DataFrame, SparkSession}
 import org.apache.spark.sql.functions.col
+import org.apache.spark.sql.types.StructType
 import org.scalatest.flatspec.AnyFlatSpec
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.{BeforeAndAfter, BeforeAndAfterAll}
@@ -22,7 +23,7 @@ import org.scalatest.{BeforeAndAfter, BeforeAndAfterAll}
 import scala.util.{Failure, Success}
 
 class CurvedataOppTest
-    extends AnyFlatSpec
+  extends AnyFlatSpec
     with Matchers
     with BeforeAndAfter
     with BeforeAndAfterAll
@@ -35,8 +36,8 @@ class CurvedataOppTest
   override implicit lazy val spark: SparkSession = vasapiTestSpark
 
   /** clean up to guarantee idempotent test runs register db and udfs, so that
-    * pipeline validation succeeds
-    */
+   * pipeline validation succeeds
+   */
   override def beforeAll(): Unit = {
     setupTestSparkSession()
     dropAllTablesAndViews()
@@ -48,7 +49,7 @@ class CurvedataOppTest
   }
 
   /** fixture re-used across multiple tests
-    */
+   */
   trait MapPipelineConf {
     // load pipeline config used for tests
     val vasapiObj: Vasapi = Pipeline.readVasapiConfig(
@@ -78,6 +79,20 @@ class CurvedataOppTest
         case Failure(exception) =>
           logError(
             s"Validation of inits failed - issues found: ${exception.getMessage}"
+          )
+          fail(exception)
+      }
+    }
+  }
+
+  it should "validate the transformation sequence" in {
+    new MapPipelineConf {
+      confValidator.validateTransformations() match {
+        case Success(_) =>
+          logInfo("Validation of transformations successful - no issues found")
+        case Failure(exception) =>
+          logError(
+            s"Validation of transformations failed - issues found: ${exception.getMessage}"
           )
           fail(exception)
       }
@@ -211,5 +226,111 @@ class CurvedataOppTest
 
       processValues.schema.names should contain("process_value_name")
     }
+  }
+
+  ("the final view for opp_base" should "match with its create table statement") in {
+    val viewSchema: StructType = spark.sql("SELECT * FROM opp_base_view").schema
+    val tableSchema: StructType = spark.sql("SELECT * FROM db.opp_base").schema
+
+    // Debug: Print schemas to see differences
+    logInfo("=== OPP_BASE VIEW SCHEMA ===")
+    viewSchema.fields.foreach(f => logInfo(s"  ${f.name}: ${f.dataType}"))
+
+    logInfo("=== OPP_BASE TABLE SCHEMA ===")
+    tableSchema.fields.foreach(f => logInfo(s"  ${f.name}: ${f.dataType}"))
+
+    // Check if field counts match
+    if (viewSchema.fields.length != tableSchema.fields.length) {
+      logError(s"Schema field count mismatch: view has ${viewSchema.fields.length} fields, table has ${tableSchema.fields.length} fields")
+    }
+
+    // Find mismatched fields
+    viewSchema.fields.zip(tableSchema.fields).zipWithIndex.foreach {
+      case ((viewField, tableField), idx) =>
+        if (viewField.name != tableField.name) {
+          logError(s"Field name mismatch at index $idx: view='${viewField.name}', table='${tableField.name}'")
+        }
+        if (viewField.dataType != tableField.dataType) {
+          logError(s"Field type mismatch for '${viewField.name}': view=${viewField.dataType}, table=${tableField.dataType}")
+        }
+    }
+
+    // make sure the data to be written into the table exactly matches the table schema
+    // to avoid exceptions or silent schema mismatches
+    assert(
+      viewSchema.fields.zip(tableSchema.fields).forall {
+        case (viewField, tableField) =>
+          viewField.name == tableField.name &&
+            viewField.dataType == tableField.dataType
+      }
+    )
+  }
+
+  ("the final view for opp_measurement_series" should "match with its create table statement") in {
+    val viewSchema: StructType = spark.sql("SELECT * FROM opp_measurement_series_view").schema
+    val tableSchema: StructType = spark.sql("SELECT * FROM db.opp_measurement_series").schema
+
+    // Debug output
+    logInfo("=== OPP_MEASUREMENT_SERIES VIEW SCHEMA ===")
+    viewSchema.fields.foreach(f => logInfo(s"  ${f.name}: ${f.dataType}"))
+
+    logInfo("=== OPP_MEASUREMENT_SERIES TABLE SCHEMA ===")
+    tableSchema.fields.foreach(f => logInfo(s"  ${f.name}: ${f.dataType}"))
+
+    if (viewSchema.fields.length != tableSchema.fields.length) {
+      logError(s"Schema field count mismatch: view has ${viewSchema.fields.length} fields, table has ${tableSchema.fields.length} fields")
+    }
+
+    viewSchema.fields.zip(tableSchema.fields).zipWithIndex.foreach {
+      case ((viewField, tableField), idx) =>
+        if (viewField.name != tableField.name) {
+          logError(s"Field name mismatch at index $idx: view='${viewField.name}', table='${tableField.name}'")
+        }
+        if (viewField.dataType != tableField.dataType) {
+          logError(s"Field type mismatch for '${viewField.name}': view=${viewField.dataType}, table=${tableField.dataType}")
+        }
+    }
+
+    assert(
+      viewSchema.fields.zip(tableSchema.fields).forall {
+        case (viewField, tableField) =>
+          viewField.name == tableField.name &&
+            viewField.dataType == tableField.dataType
+      }
+    )
+  }
+
+  ("the final view for opp_process_values" should "match with its create table statement") in {
+    val viewSchema: StructType = spark.sql("SELECT * FROM opp_process_values_view").schema
+    val tableSchema: StructType = spark.sql("SELECT * FROM db.opp_process_values").schema
+
+    // Debug output
+    logInfo("=== OPP_PROCESS_VALUES VIEW SCHEMA ===")
+    viewSchema.fields.foreach(f => logInfo(s"  ${f.name}: ${f.dataType}"))
+
+    logInfo("=== OPP_PROCESS_VALUES TABLE SCHEMA ===")
+    tableSchema.fields.foreach(f => logInfo(s"  ${f.name}: ${f.dataType}"))
+
+    if (viewSchema.fields.length != tableSchema.fields.length) {
+      logError(s"Schema field count mismatch: view has ${viewSchema.fields.length} fields, table has ${tableSchema.fields.length} fields")
+    }
+
+    viewSchema.fields.zip(tableSchema.fields).zipWithIndex.foreach {
+      case ((viewField, tableField), idx) =>
+        if (viewField.name != tableField.name) {
+          logError(s"Field name mismatch at index $idx: view='${viewField.name}', table='${tableField.name}'")
+        }
+        if (viewField.dataType != tableField.dataType) {
+          logError(s"Field type mismatch for '${viewField.name}': view=${viewField.dataType}, table=${tableField.dataType}")
+        }
+    }
+
+    assert(
+      viewSchema.fields.zip(tableSchema.fields).forall {
+        case (viewField, tableField) =>
+          viewField.name == tableField.name &&
+            viewField.dataType == tableField.dataType
+      }
+    )
   }
 }
