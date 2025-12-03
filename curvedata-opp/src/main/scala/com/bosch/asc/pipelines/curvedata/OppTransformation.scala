@@ -23,16 +23,16 @@ import org.apache.spark.sql.types.{MapType, StringType}
 import org.apache.spark.sql.{DataFrame, SparkSession, functions}
 
 /** Object containing transformation functions for OPP data processing.
- *
- * Currently not used, can be utilized for modularizing transformations instead
- * of vasapi SQL templates.
- */
+  *
+  * Currently not used, can be utilized for modularizing transformations instead
+  * of vasapi SQL templates.
+  */
 object OppTransformation {
 
   /** a collection of base fields added to all views that serve as basis for
-   * tables. This ensures a consistent set of fields across all user-facing
-   * tables, to used for selection, joins and aggregation criteria.
-   */
+    * tables. This ensures a consistent set of fields across all user-facing
+    * tables, to used for selection, joins and aggregation criteria.
+    */
   private[curvedata] val baseFields = Seq(
     "reference_id",
     "uniquepart_id",
@@ -66,13 +66,13 @@ object OppTransformation {
   )
 
   /** Parses the source DataFrame containing raw OPP messages in JSON format.
-   * Extracts the 'header' and 'body' fields into separate columns.
-   *
-   * @param df
-   *   Input DataFrame with raw OPP messages
-   * @return
-   *   transformed [[DataFrame]]
-   */
+    * Extracts the 'header' and 'body' fields into separate columns.
+    *
+    * @param df
+    *   Input DataFrame with raw OPP messages
+    * @return
+    *   transformed [[DataFrame]]
+    */
   def parseSource(df: DataFrame): DataFrame = {
     df
       .select(
@@ -97,16 +97,16 @@ object OppTransformation {
   }
 
   /** Selects everything from a source that is available in the current
-   * SparkContext by name (i.e. a temp view, table or DataFrame). Then passes
-   * it through the parseSource transformation.
-   * @param sourceName
-   *   temp view / table / DataFrame name of the raw source
-   * @param spark
-   *   implicit [[SparkSession]]
-   */
+    * SparkContext by name (i.e. a temp view, table or DataFrame). Then passes
+    * it through the parseSource transformation.
+    * @param sourceName
+    *   temp view / table / DataFrame name of the raw source
+    * @param spark
+    *   implicit [[SparkSession]]
+    */
   def rawSource2ParsedView(
-                            sourceName: String
-                          )(implicit spark: SparkSession): DataFrame = {
+      sourceName: String
+  )(implicit spark: SparkSession): DataFrame = {
 
     spark
       .sql(s"SELECT * FROM $sourceName")
@@ -211,9 +211,9 @@ object OppTransformation {
   }
 
   /** Takes a nested DataFrame (corresponding to the opp_base table) and
-   * transforms it into a flattened DataFrame representing the
-   * opp_measurement_series table.
-   */
+    * transforms it into a flattened DataFrame representing the
+    * opp_measurement_series table.
+    */
   def nested2MeasurementSeries(nestedDF: DataFrame): DataFrame = {
 
     nestedDF
@@ -243,11 +243,12 @@ object OppTransformation {
   }
 
   /** Takes a nested DataFrame (corresponding to the opp_base table) and
-   * transforms it into a flattened DataFrame representing the
-   * opp_process_values table.
-   *
-   * FIXED VERSION: Ensures process_value_double is nullable to match expected schema
-   */
+    * transforms it into a flattened DataFrame representing the
+    * opp_process_values table.
+    *
+    * FIXED VERSION: Ensures process_value_double is nullable to match expected
+    * schema
+    */
   def nested2ProcessValues(nestedDF: DataFrame): DataFrame = {
 
     val numericalDF = nestedDF
