@@ -294,7 +294,7 @@ object OppTransformation {
             functions.lit(null).cast("double").alias("process_value_double"),
             col("process_value_string"),
             col("process_value_string").alias("process_value"),
-            functions.lit("STRING").alias("process_value_unit"),
+            functions.lit("String").alias("process_value_unit"),
             functions.lit(null).cast("string").alias("process_value_phase_id")
           ): _*
       )
