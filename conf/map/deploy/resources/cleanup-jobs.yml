@@ -369,7 +369,7 @@ resources:
           libraries:
             - jar: ../artifacts/machine-conn-pipelines_*-assembly.jar
           spark_jar_task:
-            main_class_name: com.bosch.asc.pipelines.curvedata.CurvedataOPP
+            main_class_name: com.bosch.asc.vasapi.Pipeline
             parameters: [
               map-curvedata-opp/cleanup.tables.application.conf
             ]
