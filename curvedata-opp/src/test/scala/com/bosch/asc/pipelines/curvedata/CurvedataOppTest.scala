@@ -15,7 +15,7 @@ import com.holdenkarau.spark.testing.DataFrameSuiteBase
 import org.apache.spark.internal.Logging
 import org.apache.spark.sql.{DataFrame, SparkSession}
 import org.apache.spark.sql.functions.col
-import org.apache.spark.sql.types.StructType
+import org.apache.spark.sql.types.{StructField, StructType}
 import org.scalatest.flatspec.AnyFlatSpec
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.{BeforeAndAfter, BeforeAndAfterAll}
@@ -23,7 +23,7 @@ import org.scalatest.{BeforeAndAfter, BeforeAndAfterAll}
 import scala.util.{Failure, Success}
 
 class CurvedataOppTest
-  extends AnyFlatSpec
+    extends AnyFlatSpec
     with Matchers
     with BeforeAndAfter
     with BeforeAndAfterAll
@@ -36,8 +36,8 @@ class CurvedataOppTest
   override implicit lazy val spark: SparkSession = vasapiTestSpark
 
   /** clean up to guarantee idempotent test runs register db and udfs, so that
-   * pipeline validation succeeds
-   */
+    * pipeline validation succeeds
+    */
   override def beforeAll(): Unit = {
     setupTestSparkSession()
     dropAllTablesAndViews()
@@ -49,7 +49,7 @@ class CurvedataOppTest
   }
 
   /** fixture re-used across multiple tests
-   */
+    */
   trait MapPipelineConf {
     // load pipeline config used for tests
     val vasapiObj: Vasapi = Pipeline.readVasapiConfig(
@@ -229,108 +229,87 @@ class CurvedataOppTest
   }
 
   ("the final view for opp_base" should "match with its create table statement") in {
-    val viewSchema: StructType = spark.sql("SELECT * FROM opp_base_view").schema
-    val tableSchema: StructType = spark.sql("SELECT * FROM db.opp_base").schema
+    new SimpleFixture {
+      val tableDF: DataFrame = spark.sql("SELECT * FROM db.opp_base")
+      val tableSchema: StructType = tableDF.schema
 
-    // Debug: Print schemas to see differences
-    logInfo("=== OPP_BASE VIEW SCHEMA ===")
-    viewSchema.fields.foreach(f => logInfo(s"  ${f.name}: ${f.dataType}"))
+      val parsedDF: DataFrame = OppTransformation.parseSource(kafkaSourceDF)
+      val nestedDF: DataFrame =
+        parsedDF.transform(OppTransformation.parsedSource2Nested)
 
-    logInfo("=== OPP_BASE TABLE SCHEMA ===")
-    tableSchema.fields.foreach(f => logInfo(s"  ${f.name}: ${f.dataType}"))
+      val transformationSchema: StructType = nestedDF.schema
 
-    // Check if field counts match
-    if (viewSchema.fields.length != tableSchema.fields.length) {
-      logError(s"Schema field count mismatch: view has ${viewSchema.fields.length} fields, table has ${tableSchema.fields.length} fields")
-    }
+      transformationSchema.fields.length shouldEqual tableSchema.fields.length
 
-    // Find mismatched fields
-    viewSchema.fields.zip(tableSchema.fields).zipWithIndex.foreach {
-      case ((viewField, tableField), idx) =>
-        if (viewField.name != tableField.name) {
-          logError(s"Field name mismatch at index $idx: view='${viewField.name}', table='${tableField.name}'")
-        }
-        if (viewField.dataType != tableField.dataType) {
-          logError(s"Field type mismatch for '${viewField.name}': view=${viewField.dataType}, table=${tableField.dataType}")
-        }
-    }
-
-    // make sure the data to be written into the table exactly matches the table schema
-    // to avoid exceptions or silent schema mismatches
-    assert(
-      viewSchema.fields.zip(tableSchema.fields).forall {
-        case (viewField, tableField) =>
-          viewField.name == tableField.name &&
-            viewField.dataType == tableField.dataType
+      // Compare fields by name and dataType only, ignore nullable
+      transformationSchema.fields.zip(tableSchema.fields).foreach {
+        case (dfField, tableField) =>
+          logInfo(
+            s"""
+              | col names: view - ${dfField.name}, table - ${tableField.name}
+              | col types: view - ${dfField.dataType}, table - ${tableField.dataType}
+              |""".stripMargin
+          )
+          assert(fieldsEqualIgnoreNullable(dfField, tableField))
       }
-    )
+    }
   }
 
-  ("the final view for opp_measurement_series" should "match with its create table statement") in {
-    val viewSchema: StructType = spark.sql("SELECT * FROM opp_measurement_series_view").schema
-    val tableSchema: StructType = spark.sql("SELECT * FROM db.opp_measurement_series").schema
+  it should "ensure the opp_measurement_series table schema matches the transformation output schema" in {
+    new SimpleFixture {
+      val tableDF: DataFrame =
+        spark.sql("SELECT * FROM db.opp_measurement_series")
+      val tableSchema: StructType = tableDF.schema
+      tableDF.printSchema()
 
-    // Debug output
-    logInfo("=== OPP_MEASUREMENT_SERIES VIEW SCHEMA ===")
-    viewSchema.fields.foreach(f => logInfo(s"  ${f.name}: ${f.dataType}"))
+      val targetDF: DataFrame =
+        OppTransformation
+          .parseSource(kafkaSourceDF)
+          .transform(OppTransformation.parsedSource2Nested)
+          .transform(OppTransformation.nested2MeasurementSeries)
 
-    logInfo("=== OPP_MEASUREMENT_SERIES TABLE SCHEMA ===")
-    tableSchema.fields.foreach(f => logInfo(s"  ${f.name}: ${f.dataType}"))
+      targetDF.printSchema()
 
-    if (viewSchema.fields.length != tableSchema.fields.length) {
-      logError(s"Schema field count mismatch: view has ${viewSchema.fields.length} fields, table has ${tableSchema.fields.length} fields")
-    }
+      val transformationSchema: StructType = targetDF.schema
 
-    viewSchema.fields.zip(tableSchema.fields).zipWithIndex.foreach {
-      case ((viewField, tableField), idx) =>
-        if (viewField.name != tableField.name) {
-          logError(s"Field name mismatch at index $idx: view='${viewField.name}', table='${tableField.name}'")
-        }
-        if (viewField.dataType != tableField.dataType) {
-          logError(s"Field type mismatch for '${viewField.name}': view=${viewField.dataType}, table=${tableField.dataType}")
-        }
-    }
-
-    assert(
-      viewSchema.fields.zip(tableSchema.fields).forall {
-        case (viewField, tableField) =>
-          viewField.name == tableField.name &&
-            viewField.dataType == tableField.dataType
+      transformationSchema.fields.length shouldEqual tableSchema.fields.length
+      // Compare fields by name and dataType only, ignore nullable
+      transformationSchema.fields.zip(tableSchema.fields).foreach {
+        case (dfField, tableField) =>
+          assert(fieldsEqualIgnoreNullable(dfField, tableField))
       }
-    )
+    }
   }
 
-  ("the final view for opp_process_values" should "match with its create table statement") in {
-    val viewSchema: StructType = spark.sql("SELECT * FROM opp_process_values_view").schema
-    val tableSchema: StructType = spark.sql("SELECT * FROM db.opp_process_values").schema
+  it should "ensure the opp_process_values table schema matches the transformation output schema" in {
+    new SimpleFixture {
+      val tableDF: DataFrame = spark.sql("SELECT * FROM db.opp_process_values")
+      val tableSchema: StructType = tableDF.schema
+      tableDF.printSchema()
 
-    // Debug output
-    logInfo("=== OPP_PROCESS_VALUES VIEW SCHEMA ===")
-    viewSchema.fields.foreach(f => logInfo(s"  ${f.name}: ${f.dataType}"))
+      val targetDF: DataFrame =
+        OppTransformation
+          .parseSource(kafkaSourceDF)
+          .transform(OppTransformation.parsedSource2Nested)
+          .transform(OppTransformation.nested2ProcessValues)
 
-    logInfo("=== OPP_PROCESS_VALUES TABLE SCHEMA ===")
-    tableSchema.fields.foreach(f => logInfo(s"  ${f.name}: ${f.dataType}"))
+      targetDF.printSchema()
 
-    if (viewSchema.fields.length != tableSchema.fields.length) {
-      logError(s"Schema field count mismatch: view has ${viewSchema.fields.length} fields, table has ${tableSchema.fields.length} fields")
-    }
+      val transformationSchema: StructType = targetDF.schema
 
-    viewSchema.fields.zip(tableSchema.fields).zipWithIndex.foreach {
-      case ((viewField, tableField), idx) =>
-        if (viewField.name != tableField.name) {
-          logError(s"Field name mismatch at index $idx: view='${viewField.name}', table='${tableField.name}'")
-        }
-        if (viewField.dataType != tableField.dataType) {
-          logError(s"Field type mismatch for '${viewField.name}': view=${viewField.dataType}, table=${tableField.dataType}")
-        }
-    }
-
-    assert(
-      viewSchema.fields.zip(tableSchema.fields).forall {
-        case (viewField, tableField) =>
-          viewField.name == tableField.name &&
-            viewField.dataType == tableField.dataType
+      transformationSchema.fields.length shouldEqual tableSchema.fields.length
+      // Compare fields by name and dataType only, ignore nullable
+      transformationSchema.fields.zip(tableSchema.fields).foreach {
+        case (dfField, tableField) =>
+          assert(fieldsEqualIgnoreNullable(dfField, tableField))
       }
-    )
+    }
   }
+
+  // Helper to compare StructFields ignoring nullable
+  private def fieldsEqualIgnoreNullable(
+      f1: StructField,
+      f2: StructField
+  ): Boolean =
+    f1.name == f2.name && f1.dataType == f2.dataType
 }

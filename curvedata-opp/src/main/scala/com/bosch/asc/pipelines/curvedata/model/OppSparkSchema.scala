@@ -196,6 +196,7 @@ object OppSparkSchema {
     StructType(
       Seq(
         StructField("name", StringType, nullable = true),
+        StructField("description", StringType, nullable = true),
         StructField("scaleMax", DoubleType, nullable = true),
         StructField("scaleMin", DoubleType, nullable = true),
         StructField("unit", StringType, nullable = true),
@@ -324,7 +325,7 @@ object OppSparkSchema {
   val groupContentStruct: StructType =
     StructType(
       Seq(
-        StructField("position", LongType, nullable = true)
+        StructField("position", IntegerType, nullable = true)
       )
     )
 
@@ -348,8 +349,8 @@ object OppSparkSchema {
     StructType(
       Seq(
         StructField("id", StringType, nullable = true),
-        StructField("position", LongType, nullable = true),
-        StructField("resultCode", LongType, nullable = true)
+        StructField("position", IntegerType, nullable = true),
+        StructField("resultCode", IntegerType, nullable = true)
       )
     )
 
@@ -375,7 +376,7 @@ object OppSparkSchema {
         StructField("type", StringType, nullable = true),
         StructField("code", StringType, nullable = true),
         StructField("message", StringType, nullable = true),
-        StructField("position", LongType, nullable = true)
+        StructField("position", IntegerType, nullable = true)
       )
     )
 
@@ -397,8 +398,8 @@ object OppSparkSchema {
             nullable = true
           ),
           StructField("identifier", identifierStruct, nullable = true),
-          StructField("processingCode", LongType, nullable = true),
-          StructField("resultCode", LongType, nullable = true),
+          StructField("processingCode", IntegerType, nullable = true),
+          StructField("resultCode", IntegerType, nullable = true),
           StructField("signals", ArrayType(signalsStruct), nullable = true),
           StructField("typeNumber", StringType, nullable = true),
           StructField("typeVariant", StringType, nullable = true),

@@ -42,7 +42,7 @@ object OppTransformation {
     "location_fu_no",
     "location_line_no",
     "process_number",
-    "location_product",
+    "product",
     "location_stat_idx",
     "location_stat_no",
     "location_tool_pos",
@@ -59,7 +59,14 @@ object OppTransformation {
     "type_version",
     "batch",
     "result_code",
-    "processing_code",
+    "processing_code"
+  )
+
+  /** a collection of tail fields added to all views that serve as basis for
+    * tables. This ensures a consistent set of fields across all user-facing
+    * tables, to used for selection, joins and aggregation criteria.
+    */
+  private[curvedata] val tailFields = Seq(
     "source_custom_extension",
     "sap_plant_id",
     "pipeline_processed_date"
@@ -139,7 +146,7 @@ object OppTransformation {
         col("header.source.context.fuNo").alias("location_fu_no"),
         col("header.source.context.lineNo").alias("location_line_no"),
         col("header.source.context.processNumber").alias("process_number"),
-        col("header.source.context.product").alias("location_product"),
+        col("header.source.context.product").alias("product"),
         col("header.source.context.statIdx").alias("location_stat_idx"),
         col("header.source.context.statNo").alias("location_stat_no"),
         col("header.source.context.toolPos").alias("location_tool_pos"),
@@ -237,8 +244,8 @@ object OppTransformation {
             col("s.scaleMax").alias("series_scale_max"),
             col("s.xAxis").alias("series_is_x_axis"),
             col("s.values").alias("series_values"),
-            size(col("s.values")).alias("series_value_count")
-          ): _*
+            coalesce(size(col("s.values")), lit(0)).alias("series_value_count")
+          ) ++ tailFields.map(col): _*
       )
   }
 
@@ -246,11 +253,10 @@ object OppTransformation {
     * transforms it into a flattened DataFrame representing the
     * opp_process_values table.
     *
-    * FIXED VERSION: Ensures process_value_double is nullable to match expected
-    * schema
+    * Ensures process_value_double is nullable to match expected schema and
+    * properly includes tailFields in both numerical and string DataFrames
     */
   def nested2ProcessValues(nestedDF: DataFrame): DataFrame = {
-
     val numericalDF = nestedDF
       .withColumn("pv", explode(col("process_values_array")))
       .select(
@@ -266,12 +272,14 @@ object OppTransformation {
             col("pv.value").cast("string").alias("process_value"),
             col("pv.unit").alias("process_value_unit"),
             col("pv.phaseId").alias("process_value_phase_id")
-          ): _*
+          ) ++ tailFields.map(col): _*
       )
 
     val stringDF = nestedDF
       .select(
-        baseFields.map(col) :+ col("content_custom_extension"): _*
+        (baseFields.map(col) ++ tailFields.map(col)) :+ col(
+          "content_custom_extension"
+        ): _*
       )
       .withColumn(
         "params",
@@ -281,7 +289,7 @@ object OppTransformation {
         )
       )
       .selectExpr(
-        baseFields :+ "params" :+ "explode(params) as (process_value_name, process_value_string)": _*
+        (baseFields ++ tailFields) :+ "params" :+ "explode(params) as (process_value_name, process_value_string)": _*
       )
       .select(
         baseFields.map(col) ++
@@ -296,7 +304,7 @@ object OppTransformation {
             col("process_value_string").alias("process_value"),
             functions.lit("String").alias("process_value_unit"),
             functions.lit(null).cast("string").alias("process_value_phase_id")
-          ): _*
+          ) ++ tailFields.map(col): _*
       )
 
     numericalDF.union(stringDF)
