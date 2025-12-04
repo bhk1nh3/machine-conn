@@ -53,6 +53,7 @@ lazy val core = (project in file("."))
     ,lbwVisionDbc
     ,hybridOpticalBonding
     ,atlasCopco
+    ,curvedataOpp
   )
   .aggregate(
     basePipeline
@@ -67,6 +68,7 @@ lazy val core = (project in file("."))
     ,lbwVisionDbc
     ,hybridOpticalBonding
     ,atlasCopco
+    ,curvedataOpp
   )
 
 
@@ -226,6 +228,19 @@ lazy val atlasCopco = (project in file("atlas-copco"))
     name := "atlas-copco-pipeline",
     publishArtifact := false,
     assembly / mainClass := Some(s"$organization.tightening.AtlasCopco"),
+    buildSettings,
+    pipelineSettings,
+    packageSettings
+  )
+  .dependsOn(
+    basePipeline
+  )
+
+lazy val curvedataOpp = (project in file("curvedata-opp"))
+  .settings(
+    name := "curvedata-opp-pipeline",
+    publishArtifact := false,
+    assembly / mainClass := Some(s"$organization.curvedata.CurvedataOPP"),
     buildSettings,
     pipelineSettings,
     packageSettings

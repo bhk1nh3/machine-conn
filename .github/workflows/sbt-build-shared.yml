@@ -28,6 +28,7 @@ on:
       - "ipn_processes_eps/**"
       - "hybrid-optical-bonding/**"
       - 'atlas-copco/**'
+      - "curvedata-opp/**"
   pull_request:
     types:
       - opened
@@ -47,6 +48,7 @@ on:
       - "ipn_processes_eps/**"
       - "hybrid-optical-bonding/**"
       - 'atlas-copco/**'
+      - "curvedata-opp/**"
 
 # Multiple jobs are executed in parallel per default
 jobs:
