@@ -385,16 +385,17 @@ resources:
       queue:
         enabled: true
       max_concurrent_runs: 1
-      webhook_notifications:
-        on_failure:
-          - id: ${var.teams_notification_channel_id}
-        on_success:
-          - id: ${var.teams_notification_channel_id}
-      continuous:
-        pause_status: PAUSED
       tasks:
         - task_key: Curve_Data_OPP_Pipeline_Stream_Landing_2_Raw
           description: Streaming pipeline processing Curve Data OPP from landing topics to the tables in the raw layers.
+          webhook_notifications:
+            on_failure:
+              - id: ${var.teams_notification_channel_id}
+            on_success:
+              - id: ${var.teams_notification_channel_id}
+          max_retries: -1
+          min_retry_interval_millis: 60000
+          retry_on_timeout: false
           libraries:
             - jar: ../artifacts/machine-conn-pipelines*-assembly.jar
           spark_jar_task:
