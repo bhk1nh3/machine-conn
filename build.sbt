@@ -53,6 +53,7 @@ lazy val core = (project in file("."))
     ,lbwVisionDbc
     ,hybridOpticalBonding
     ,atlasCopco
+    ,tfmAutomold
   )
   .aggregate(
     basePipeline
@@ -67,6 +68,7 @@ lazy val core = (project in file("."))
     ,lbwVisionDbc
     ,hybridOpticalBonding
     ,atlasCopco
+    ,tfmAutomold
   )
 
 
@@ -226,6 +228,19 @@ lazy val atlasCopco = (project in file("atlas-copco"))
     name := "atlas-copco-pipeline",
     publishArtifact := false,
     assembly / mainClass := Some(s"$organization.tightening.AtlasCopco"),
+    buildSettings,
+    pipelineSettings,
+    packageSettings
+  )
+  .dependsOn(
+    basePipeline
+  )
+
+lazy val tfmAutomold = (project in file("tfm-automold"))
+  .settings(
+    name := "tfm-automold-pipeline",
+    publishArtifact := false,
+    assembly / mainClass := Some(s"$organization.tfm.Automold"),
     buildSettings,
     pipelineSettings,
     packageSettings
