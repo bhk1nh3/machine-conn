@@ -23,7 +23,7 @@ import org.scalatest.{BeforeAndAfter, BeforeAndAfterAll}
 import scala.util.{Failure, Success}
 
 class CurvedataOppTest
-    extends AnyFlatSpec
+  extends AnyFlatSpec
     with Matchers
     with BeforeAndAfter
     with BeforeAndAfterAll
@@ -36,8 +36,8 @@ class CurvedataOppTest
   override implicit lazy val spark: SparkSession = vasapiTestSpark
 
   /** clean up to guarantee idempotent test runs register db and udfs, so that
-    * pipeline validation succeeds
-    */
+   * pipeline validation succeeds
+   */
   override def beforeAll(): Unit = {
     setupTestSparkSession()
     dropAllTablesAndViews()
@@ -49,7 +49,7 @@ class CurvedataOppTest
   }
 
   /** fixture re-used across multiple tests
-    */
+   */
   trait MapPipelineConf {
     // load pipeline config used for tests
     val vasapiObj: Vasapi = Pipeline.readVasapiConfig(
@@ -80,7 +80,7 @@ class CurvedataOppTest
           logError(
             s"Validation of inits failed - issues found: ${exception.getMessage}"
           )
-          fail(exception)
+          throw exception
       }
     }
   }
@@ -94,7 +94,7 @@ class CurvedataOppTest
           logError(
             s"Validation of transformations failed - issues found: ${exception.getMessage}"
           )
-          fail(exception)
+          throw exception
       }
     }
   }
@@ -313,8 +313,7 @@ class CurvedataOppTest
 
       // Parse and transform the data to create opp_base view
       val parsedDF: DataFrame = OppTransformation.parseSource(kafkaSourceDF)
-      val nestedDF: DataFrame =
-        parsedDF.transform(OppTransformation.parsedSource2Nested)
+      val nestedDF: DataFrame = parsedDF.transform(OppTransformation.parsedSource2Nested)
 
       // Create temp view as opp_base for querying
       nestedDF.createOrReplaceTempView("opp_base")
@@ -345,22 +344,18 @@ class CurvedataOppTest
       logInfo(s"Result row count: $rowCount")
 
       // Assert that we have at least one row
-      assert(
-        rowCount > 0,
-        "No rows found with ccsFileName in source_custom_extension"
-      )
+      assert(rowCount > 0, "No rows found with ccsFileName in source_custom_extension")
 
       val row: Row = resultDF.collect().head
-      logInfo(s"filename: ${row.getString(0)}, dmc: ${row.getString(1)}, pam: ${row.getString(2)}, testType: ${row.getString(3)}, extension: ${row.getString(4)}")
+      logInfo(s"filename: ${row.getString(0)}")
+      logInfo(s"dmc: ${row.getString(1)}")
+      logInfo(s"pam: ${row.getString(2)}")
+      logInfo(s"testType: ${row.getString(3)}")
+      logInfo(s"extension: ${row.getString(4)}")
 
       // Assert expected values
-      val expected: (String, String, String, String, String) = (
-        "00974217522100000000215025041402033s1005_20250505183433_7500_ts_xesRZi.xml.gz",
-        "00974217522100000000215025041402033s1005",
-        "7500",
-        "ts",
-        "xesRZi"
-      )
+      val expected: (String, String, String, String, String) = ("00974217522100000000215025041402033s1005_20250505183433_7500_ts_xesRZi.xml.gz",
+        "00974217522100000000215025041402033s1005", "7500", "ts", "xesRZi")
       row.getString(0) shouldEqual expected._1
       row.getString(1) shouldEqual expected._2
       row.getString(2) shouldEqual expected._3
@@ -371,8 +366,8 @@ class CurvedataOppTest
 
   // Helper to compare StructFields ignoring nullable
   private def fieldsEqualIgnoreNullable(
-      f1: StructField,
-      f2: StructField
-  ): Boolean =
+                                         f1: StructField,
+                                         f2: StructField
+                                       ): Boolean =
     f1.name == f2.name && f1.dataType == f2.dataType
 }
