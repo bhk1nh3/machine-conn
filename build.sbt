@@ -51,6 +51,9 @@ lazy val core = (project in file("."))
     ,adtDiscreteValues
     ,smpDiscreteValues
     ,lbwVisionDbc
+    ,hybridOpticalBonding
+    ,atlasCopco
+    ,curvedataOpp
   )
   .aggregate(
     basePipeline
@@ -63,6 +66,9 @@ lazy val core = (project in file("."))
     ,adtDiscreteValues
     ,smpDiscreteValues
     ,lbwVisionDbc
+    ,hybridOpticalBonding
+    ,atlasCopco
+    ,curvedataOpp
   )
 
 
@@ -195,6 +201,46 @@ lazy val lbwVisionDbc = (project in file("ipn_processes_eps/lbw_vision"))
     publishArtifact := false,
     assembly / mainClass := Some(s"$organization.ipn_processes_eps.LbwVisionDbc"),
 
+    buildSettings,
+    pipelineSettings,
+    packageSettings
+  )
+  .dependsOn(
+    basePipeline
+  )
+
+lazy val hybridOpticalBonding = (project in file("hybrid-optical-bonding"))
+  .settings(
+    name := "hybrid-optical-bonding-pipeline",
+    publishArtifact := false,
+    assembly / mainClass := Some(s"$organization.hob.HybridOpticalBonding"),
+
+    buildSettings,
+    pipelineSettings,
+    packageSettings
+  )
+  .dependsOn(
+    basePipeline
+  )
+
+lazy val atlasCopco = (project in file("atlas-copco"))
+  .settings(
+    name := "atlas-copco-pipeline",
+    publishArtifact := false,
+    assembly / mainClass := Some(s"$organization.tightening.AtlasCopco"),
+    buildSettings,
+    pipelineSettings,
+    packageSettings
+  )
+  .dependsOn(
+    basePipeline
+  )
+
+lazy val curvedataOpp = (project in file("curvedata-opp"))
+  .settings(
+    name := "curvedata-opp-pipeline",
+    publishArtifact := false,
+    assembly / mainClass := Some(s"$organization.curvedata.CurvedataOPP"),
     buildSettings,
     pipelineSettings,
     packageSettings

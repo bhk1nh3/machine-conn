@@ -55,7 +55,7 @@ resources:
             is_single_node: true
             num_workers: 1
 
-    curvedata-generic-pipeline-cleanup:
+    curvedata-pipelines-cleanup:
       name: Curve Data Pipeline Cleanup
       description: Remove tables, views and others related to the curve data pipeline.
       queue:
@@ -67,13 +67,26 @@ resources:
         on_success:
           - id: ${var.teams_notification_channel_id}
       tasks:
-        - task_key: Cleanup_curve_data_Pipeline_Tables
+        - task_key: Cleanup_curve_data_Generic_Pipeline_Tables
           description: Drop all related curve data pipeline tables and views.
           libraries:
             - jar: ../artifacts/machine-conn-pipelines_*-assembly.jar
           spark_jar_task:
             main_class_name: com.bosch.asc.pipelines.curvedata.CurvedataGeneric
             parameters: [map-curvedata-generic/cleanup.tables.application.conf]
+          job_cluster_key: dbw-jc-dbr-16-4lts-sn
+          health:
+            rules:
+              - metric: RUN_DURATION_SECONDS
+                op: GREATER_THAN
+                value: 600
+        - task_key: Cleanup_curve_data_OPP_Pipeline_Tables
+          description: Drop all related curve data pipeline tables and views.
+          libraries:
+            - jar: ../artifacts/machine-conn-pipelines_*-assembly.jar
+          spark_jar_task:
+            main_class_name: com.bosch.asc.vasapi.Pipeline
+            parameters: [map-curvedata-opp/cleanup.tables.application.conf]
           job_cluster_key: dbw-jc-dbr-16-4lts-sn
           health:
             rules:
@@ -214,9 +227,9 @@ resources:
             is_single_node: true
             num_workers: 1
 
-    ipn-processes-eps-cleanup:
-      name: IPN Processes EPS Data Pipeline Cleanup
-      description: Remove tables, views and others related to the IPN Processes EPS data pipelines.
+    singles-processes-cleanup:
+      name: Signle IPN Processes Data Pipeline Cleanup
+      description: Remove tables, views and others related to the single Process data pipelines.
       queue:
         enabled: true
       max_concurrent_runs: 1
@@ -233,6 +246,32 @@ resources:
           spark_jar_task:
             main_class_name: com.bosch.asc.pipelines.ipn_processes_eps.LbwVisionDbc
             parameters: [map-lbw-vision-dbc/cleanup.tables.application.conf]
+          job_cluster_key: dbw-jc-dbr-16-4lts-sn
+          health:
+            rules:
+              - metric: RUN_DURATION_SECONDS
+                op: GREATER_THAN
+                value: 600
+        - task_key: Cleanup_tightening_Pipeline_Tables
+          description: Drop all related tightening pipeline tables and views.
+          libraries:
+            - jar: ../artifacts/machine-conn-pipelines_*-assembly.jar
+          spark_jar_task:
+            main_class_name: com.bosch.asc.pipelines.tightening.AtlasCopco
+            parameters: [map-atlas-copco/cleanup.tables.application.conf]
+          job_cluster_key: dbw-jc-dbr-16-4lts-sn
+          health:
+            rules:
+              - metric: RUN_DURATION_SECONDS
+                op: GREATER_THAN
+                value: 600
+        - task_key: Cleanup_hob_Pipeline_Tables
+          description: Drop all related HOB pipeline tables and views.
+          libraries:
+            - jar: ../artifacts/machine-conn-pipelines_*-assembly.jar
+          spark_jar_task:
+            main_class_name: com.bosch.asc.pipelines.hob.HybridOpticalBonding
+            parameters: [map-hob/cleanup.tables.application.conf]
           job_cluster_key: dbw-jc-dbr-16-4lts-sn
           health:
             rules:
