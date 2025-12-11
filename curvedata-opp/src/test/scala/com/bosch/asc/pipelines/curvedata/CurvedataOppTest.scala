@@ -80,7 +80,7 @@ class CurvedataOppTest
           logError(
             s"Validation of inits failed - issues found: ${exception.getMessage}"
           )
-          throw exception
+          fail(exception)
       }
     }
   }
@@ -94,7 +94,7 @@ class CurvedataOppTest
           logError(
             s"Validation of transformations failed - issues found: ${exception.getMessage}"
           )
-          throw exception
+          fail(exception)
       }
     }
   }
@@ -351,11 +351,10 @@ class CurvedataOppTest
       )
 
       val row: Row = resultDF.collect().head
-      logInfo(s"filename: ${row.getString(0)}")
-      logInfo(s"dmc: ${row.getString(1)}")
-      logInfo(s"pam: ${row.getString(2)}")
-      logInfo(s"testType: ${row.getString(3)}")
-      logInfo(s"extension: ${row.getString(4)}")
+      logInfo(
+        s"filename: ${row.getString(0)}, dmc: ${row.getString(1)}, pam: ${row
+            .getString(2)}, testType: ${row.getString(3)}, extension: ${row.getString(4)}"
+      )
 
       // Assert expected values
       val expected: (String, String, String, String, String) = (
