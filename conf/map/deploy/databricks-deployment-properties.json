@@ -25,7 +25,7 @@
             "--restart"
           ]
         },
-        "curvedata-generic-pipeline-cleanup": {
+        "curvedata-pipelines-cleanup": {
           "run_flags": [
             "--refresh-all",
             "--restart"
@@ -43,25 +43,7 @@
             "--restart"
           ]
         },
-        "ipn-processes-eps-cleanup": {
-          "run_flags": [
-            "--refresh-all",
-            "--restart"
-          ]
-        },
-        "hob-pipeline-cleanup": {
-          "run_flags": [
-            "--refresh-all",
-            "--restart"
-          ]
-        },
-        "atlas-copco-tightening-pipeline-cleanup": {
-          "run_flags": [
-            "--refresh-all",
-            "--restart"
-          ]
-        },
-        "curvedata-opp-pipeline-cleanup" : {
+        "singles-processes-cleanup": {
           "run_flags": [
             "--refresh-all",
             "--restart"
@@ -102,7 +84,7 @@
             "--restart"
           ]
         },
-        "curvedata-generic-pipeline-cleanup": {
+        "curvedata-pipelines-cleanup": {
           "run_flags": [
             "--refresh-all",
             "--restart"
@@ -120,25 +102,7 @@
             "--restart"
           ]
         },
-        "ipn-processes-eps-cleanup": {
-          "run_flags": [
-            "--refresh-all",
-            "--restart"
-          ]
-        },
-        "hob-pipeline-cleanup": {
-          "run_flags": [
-            "--refresh-all",
-            "--restart"
-          ]
-        },
-        "atlas-copco-tightening-pipeline-cleanup": {
-          "run_flags": [
-            "--refresh-all",
-            "--restart"
-          ]
-        },
-        "curvedata-opp-pipeline-cleanup" : {
+        "singles-processes-cleanup": {
           "run_flags": [
             "--refresh-all",
             "--restart"
