@@ -317,7 +317,7 @@ resources:
           spark_jar_task:
             main_class_name: com.bosch.asc.pipelines.tightening.AtlasCopco
             parameters: [
-              map-atlas-copco/cleanup.tables.application.conf
+              map-tfm-automold/cleanup.tables.application.conf
             ]
           job_cluster_key: dbw-jc-dbr-16-4lts-sn
           health:

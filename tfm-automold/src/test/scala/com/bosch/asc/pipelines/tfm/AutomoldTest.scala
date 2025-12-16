@@ -51,7 +51,7 @@ object AutomoldTest
   trait MapPipelineConf {
     // load pipeline config used for tests
     val vasapiObj: Vasapi = Pipeline.readVasapiConfig(
-      Some("test-conf/test.curvedata.application.conf")
+      Some("test-conf/MAP.test.automold.application.conf")
     )
 
     // create a validator object used for executing tests
