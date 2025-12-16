@@ -13,7 +13,7 @@ import com.bosch.asc.vasapi.testing.{VasapiSparkSessionHelper, VasapiValidator}
 import com.bosch.asc.vasapi.{Pipeline, Vasapi}
 import com.holdenkarau.spark.testing.DataFrameSuiteBase
 import org.apache.spark.internal.Logging
-import org.apache.spark.sql.{DataFrame, SparkSession}
+import org.apache.spark.sql.{DataFrame, Row, SparkSession}
 import org.apache.spark.sql.functions.col
 import org.apache.spark.sql.types.{StructField, StructType}
 import org.scalatest.flatspec.AnyFlatSpec
@@ -75,7 +75,7 @@ class CurvedataOppTest
 
       confValidator.validateInits() match {
         case Success(_) =>
-          logInfo("Validation of inits successful - issues found")
+          logInfo("Validation of inits successful - no issues found")
         case Failure(exception) =>
           logError(
             s"Validation of inits failed - issues found: ${exception.getMessage}"
@@ -112,7 +112,7 @@ class CurvedataOppTest
       actualSchema should contain theSameElementsAs expectedSchema
 
       // Validate data count
-      val expectedRowCount = 1 // assuming there are 3 JSON files in test-data
+      val expectedRowCount = 1 // assuming there is 1 JSON file in test-data
       val actualRowCount: Long = kafkaSourceDF.count()
 
       actualRowCount shouldEqual expectedRowCount
@@ -231,6 +231,7 @@ class CurvedataOppTest
   ("the final view for opp_base" should "match with its create table statement") in {
     new SimpleFixture {
       val tableDF: DataFrame = spark.sql("SELECT * FROM db.opp_base")
+      tableDF.show(false)
       val tableSchema: StructType = tableDF.schema
 
       val parsedDF: DataFrame = OppTransformation.parseSource(kafkaSourceDF)
@@ -246,9 +247,9 @@ class CurvedataOppTest
         case (dfField, tableField) =>
           logInfo(
             s"""
-              | col names: view - ${dfField.name}, table - ${tableField.name}
-              | col types: view - ${dfField.dataType}, table - ${tableField.dataType}
-              |""".stripMargin
+               | col names: view - ${dfField.name}, table - ${tableField.name}
+               | col types: view - ${dfField.dataType}, table - ${tableField.dataType}
+               |""".stripMargin
           )
           assert(fieldsEqualIgnoreNullable(dfField, tableField))
       }
@@ -303,6 +304,71 @@ class CurvedataOppTest
         case (dfField, tableField) =>
           assert(fieldsEqualIgnoreNullable(dfField, tableField))
       }
+    }
+  }
+
+  "extract and log SPLIT values from opp_base source_custom_extension['ccsFileName']" should "show correct dmc, pam, testType, extension" in {
+    new SimpleFixture {
+//      import org.apache.spark.sql.functions._
+
+      // Parse and transform the data to create opp_base view
+      val parsedDF: DataFrame = OppTransformation.parseSource(kafkaSourceDF)
+      val nestedDF: DataFrame =
+        parsedDF.transform(OppTransformation.parsedSource2Nested)
+
+      // Create temp view as opp_base for querying
+      nestedDF.createOrReplaceTempView("opp_base")
+
+      // Read from the temp view
+      val tableDF: DataFrame = spark.sql("SELECT * FROM opp_base")
+
+      logInfo(s"opp_base row count: ${tableDF.count()}")
+      tableDF.show(false)
+      tableDF.printSchema()
+
+      // Use SQL with bracket notation to extract ccsFileName from source_custom_extension
+      val resultDF: DataFrame = spark.sql("""
+        SELECT
+          source_custom_extension['ccsFileName'] as ccsFileName,
+          SPLIT(source_custom_extension['ccsFileName'], '_')[0] as dmc,
+          SPLIT(source_custom_extension['ccsFileName'], '_')[2] as pam,
+          SPLIT(source_custom_extension['ccsFileName'], '_')[3] as testType,
+          REGEXP_EXTRACT(SPLIT(source_custom_extension['ccsFileName'], '_')[4], '^([^.]+)', 1) as extension
+        FROM opp_base
+        WHERE source_custom_extension['ccsFileName'] IS NOT NULL
+      """)
+
+      resultDF.show(false)
+
+      // Get the row count to verify data exists
+      val rowCount: Long = resultDF.count()
+      logInfo(s"Result row count: $rowCount")
+
+      // Assert that we have at least one row
+      assert(
+        rowCount > 0,
+        "No rows found with ccsFileName in source_custom_extension"
+      )
+
+      val row: Row = resultDF.collect().head
+      logInfo(
+        s"filename: ${row.getString(0)}, dmc: ${row.getString(1)}, pam: ${row
+            .getString(2)}, testType: ${row.getString(3)}, extension: ${row.getString(4)}"
+      )
+
+      // Assert expected values
+      val expected: (String, String, String, String, String) = (
+        "00974217522100000000215025041402033s1005_20250505183433_7500_ts_xesRZi.xml.gz",
+        "00974217522100000000215025041402033s1005",
+        "7500",
+        "ts",
+        "xesRZi"
+      )
+      row.getString(0) shouldEqual expected._1
+      row.getString(1) shouldEqual expected._2
+      row.getString(2) shouldEqual expected._3
+      row.getString(3) shouldEqual expected._4
+      row.getString(4) shouldEqual expected._5
     }
   }
 
