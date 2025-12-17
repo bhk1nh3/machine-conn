@@ -9,6 +9,17 @@
         "sapPlantId" : "0780",
         "product" : "CommonCoreSystem",
         "processPrefix" : "ccs"
+      },
+      "customExtension" : {
+        "ccsFileName" : "00974217522100000000215025041402033s1005_20250505183433_7500_ts_xesRZi.xml.gz",
+        "ccsFileCreationDate" : "2025-05-05 18:34:43.000",
+        "ccsProductChangeState" : "sf00231149",
+        "ccsNrOfProducts" : "1",
+        "ccsNrOfParameters" : "760",
+        "ccsNrOfParameterSets" : "1",
+        "ccsComment" : "Initial version: written by PARASET_DATA in testlist",
+        "ccsDate" : "2025-05-05",
+        "ccsAuthor" : "CCS/ vectorinterpreter"
       }
     }
   },
@@ -73,13 +84,6 @@
             }
           ],
           "customExtension" : {
-            "ccsFileName" : "00974217522100000000215025041402033s1005_20250505183433_7500_ts_xesRZi.xml.gz",
-            "ccsFileCreationDate" : "2025-05-05 18:34:43.000",
-            "ccsNrOfProducts" : 1,
-            "ccsNrOfParameters" : 760,
-            "ccsComment" : "Initial version: written by PARASET_DATA in testlist",
-            "ccsDate" : "2025-05-05",
-            "ccsAuthor" : "CCS/ vectorinterpreter",
             "parameters" : {
               "ADAPTER_VAR_CCS" : "R5PREM_001",
               "DMC_GUT" : "00974217522100000000215025041402033S1005",

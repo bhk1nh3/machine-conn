@@ -25,7 +25,7 @@
             "--restart"
           ]
         },
-        "curvedata-generic-pipeline-cleanup": {
+        "curvedata-pipelines-cleanup": {
           "run_flags": [
             "--refresh-all",
             "--restart"
@@ -37,25 +37,7 @@
             "--restart"
           ]
         },
-        "ipn-processes-eps-cleanup": {
-          "run_flags": [
-            "--refresh-all",
-            "--restart"
-          ]
-        },
-        "hob-pipeline-cleanup": {
-          "run_flags": [
-            "--refresh-all",
-            "--restart"
-          ]
-        },
-        "atlas-copco-tightening-pipeline-cleanup": {
-          "run_flags": [
-            "--refresh-all",
-            "--restart"
-          ]
-        },
-        "curvedata-opp-pipeline-cleanup" : {
+        "singles-processes-cleanup": {
           "run_flags": [
             "--refresh-all",
             "--restart"
@@ -68,7 +50,8 @@
         "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/clda/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR",
         "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/atlas-copco/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR",
         "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/hob/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR",
-        "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/ipn-processes-eps/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR"
+        "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/ipn-processes-eps/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR",
+        "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/tfm-automold/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR"
       ]
     },
     "quality-assurance": {
@@ -95,7 +78,7 @@
             "--restart"
           ]
         },
-        "curvedata-generic-pipeline-cleanup": {
+        "curvedata-pipelines-cleanup": {
           "run_flags": [
             "--refresh-all",
             "--restart"
@@ -107,25 +90,7 @@
             "--restart"
           ]
         },
-        "ipn-processes-eps-cleanup": {
-          "run_flags": [
-            "--refresh-all",
-            "--restart"
-          ]
-        },
-        "hob-pipeline-cleanup": {
-          "run_flags": [
-            "--refresh-all",
-            "--restart"
-          ]
-        },
-        "atlas-copco-tightening-pipeline-cleanup": {
-          "run_flags": [
-            "--refresh-all",
-            "--restart"
-          ]
-        },
-        "curvedata-opp-pipeline-cleanup" : {
+        "singles-processes-cleanup": {
           "run_flags": [
             "--refresh-all",
             "--restart"
@@ -138,7 +103,8 @@
         "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/clda/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR",
         "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/atlas-copco/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR",
         "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/hob/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR",
-        "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/ipn-processes-eps/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR"
+        "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/ipn-processes-eps/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR",
+        "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/tfm-automold/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR"
       ]
     },
     "production": {
