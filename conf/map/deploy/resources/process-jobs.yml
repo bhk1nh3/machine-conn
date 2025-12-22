@@ -56,13 +56,13 @@ resources:
           run_job_task:
             job_id: ${resources.jobs.single-processes-pipeline-stream.id}
 
-        - task_key: Run_viscom_aoi_xml_Pipeline_Stream
-          description: Start the Viscom AOI XML streaming pipeline.
+        - task_key: Run_viscom_aoi_haran_xml_Pipeline_Stream
+          description: Start the Viscom AOI HARAN XML streaming pipeline.
           depends_on:
             - task_key: Configure_Machine_Data_Pipeline_Functions
           run_if: ALL_SUCCESS
           run_job_task:
-            job_id: ${resources.jobs.viscom-aoi-xml-pipeline-stream.id}
+            job_id: ${resources.jobs.viscom-aoi-haran-xml-pipeline-stream.id}
             wait_for_completion: false
 
       job_clusters:
@@ -359,9 +359,9 @@ resources:
               min_workers: 0
               max_workers: 2
 
-    viscom-aoi-xml-pipeline-stream:
-      name: Viscom AOI XML Pipeline Stream
-      description: Streaming Viscom AOI XML pipeline processing data from landing to raw and structured layers.
+    viscom-aoi-haran-xml-pipeline-stream:
+      name: Viscom AOI HARAN XML Pipeline Stream
+      description: Streaming Viscom AOI HARAN XML pipeline processing data from landing to raw and structured layers.
       queue:
         enabled: true
       max_concurrent_runs: 1
@@ -373,14 +373,14 @@ resources:
       continuous:
         pause_status: PAUSED
       tasks:
-        - task_key: Viscom_Aoi_Xml_Pipeline_Stream
-          description: Streaming pipeline processing Viscom AOI XML from landing topics to the tables.
+        - task_key: Viscom_Aoi_Haran_Xml_Pipeline_Stream
+          description: Streaming pipeline processing Viscom AOI HARAN XML from landing topics to the tables.
           libraries:
             - jar: ../artifacts/machine-conn-pipelines*-assembly.jar
           spark_jar_task:
-            main_class_name: com.bosch.asc.pipelines.viscomaoi.ViscomAoiXml
+            main_class_name: com.bosch.asc.pipelines.viscomaoiharan.ViscomAoiHaranXml
             parameters: [
-              map-viscom-aoi-xml/process.tables.application.conf
+              map-viscom-aoi-haran-xml/process.tables.application.conf
             ]
           job_cluster_key: dbw-jc-dbr-16-4lts-xs
           timeout_seconds: ${var.databricks_task_timeout}
@@ -410,9 +410,9 @@ resources:
               min_workers: 0
               max_workers: 2
 
-    viscom-aoi-xml-events-batch:
-      name: Viscom AOI XML Events Batch
-      description: Periodic batch job generating joined Viscom AOI/HARAN events.
+    viscom-aoi-haran-xml-events-batch:
+      name: Viscom AOI HARAN XML Events Batch
+      description: Periodic batch job generating joined Viscom AOI HARAN events.
       queue:
         enabled: true
       max_concurrent_runs: 1
@@ -420,14 +420,14 @@ resources:
         quartz_cron_expression: "0 0/30 * * * ?"
         timezone_id: "UTC"
       tasks:
-        - task_key: Viscom_Aoi_Xml_Events_Batch
+        - task_key: Viscom_Aoi_Haran_Xml_Events_Batch
           description: Run batch job to generate final events.
           libraries:
             - jar: ../artifacts/machine-conn-pipelines*-assembly.jar
           spark_jar_task:
             main_class_name: com.bosch.asc.pipelines.PmxViscomXmlEventsGenerator
             parameters: [
-              map-viscom-aoi-xml/viscom_xml_events_generator.conf
+              map-viscom-aoi-haran-xml/viscom_xml_events_generator.conf
             ]
           job_cluster_key: dbw-jc-dbr-16-4lts-xs
           timeout_seconds: ${var.databricks_task_timeout}
