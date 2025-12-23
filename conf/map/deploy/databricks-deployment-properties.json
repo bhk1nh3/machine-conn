@@ -31,12 +31,7 @@
             "--restart"
           ]
         },
-        "viscom-aoi-haran-xml-pipeline-cleanup": {
-          "run_flags": [
-            "--refresh-all",
-            "--restart"
-          ]
-        },
+        
         "clda-pipeline-cleanup": {
           "run_flags": [
             "--refresh-all",
@@ -91,12 +86,7 @@
             "--restart"
           ]
         },
-        "viscom-aoi-haran-xml-pipeline-cleanup": {
-          "run_flags": [
-            "--refresh-all",
-            "--restart"
-          ]
-        },
+        
         "clda-pipeline-cleanup": {
           "run_flags": [
             "--refresh-all",
