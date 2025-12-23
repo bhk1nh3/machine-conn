@@ -2,11 +2,11 @@
 <html class="no-js" lang="en">
 
 <head>
-<title>Overview · Machine Connectivity Pipelines</title>
+<title></title>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <meta name="description" content='machine-conn-pipelines'/>
-<link rel="canonical" href="https://github.boschdevcloud.com/bios-asc/machine-conn-pipelines/overview.html"/>
+<link rel="canonical" href="https://github.boschdevcloud.com/bios-asc/machine-conn-pipelines/code-coverage-results.html"/>
 <link href="https://fonts.googleapis.com/css?family=Roboto:100normal,100italic,300normal,300italic,400normal,400italic,500normal,500italic,700normal,700italic,900normal,900italicc" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="lib/jquery/jquery.min.js"></script>
 <script type="text/javascript" src="js/page.js"></script>
@@ -28,20 +28,15 @@
 <div class="off-canvas position-left" id="off-canvas-menu" data-off-canvas>
 <nav class="off-canvas-nav">
 <div class="nav-home">
-<a href="index.html" >
-<span class="home-icon">⌂</span>Machine Connectivity Pipelines
+<a href="code-coverage-results.html" class="active">
+<span class="home-icon">⌂</span>
 </a>
 <div class="version-number">
-2.3.1*
+2.3.2*
 </div>
 </div>
 <div class="nav-toc">
 <ul>
-  <li><a href="overview.html" class="active page">Overview</a></li>
-  <li><a href="curvedata-generic.html" class="page">Curvedata Generic</a></li>
-  <li><a href="opp.html" class="page">Open Production Protocol (OPP)</a></li>
-  <li><a href="clda.html" class="page">CLDA Data Pipelines</a></li>
-  <li><a href="furtherresources.html" class="page">Further Resources</a></li>
 </ul>
 </div>
 
@@ -56,7 +51,7 @@
 H3.6C3.048,13,3,13.447,3,14c0,0.553,0.048,1,0.6,1H16.4c0.552,0,0.6-0.447,0.6-1C17,13.447,16.952,13,16.4,13z M3.6,7H16.4
 C16.952,7,17,6.553,17,6c0-0.553-0.048-1-0.6-1H3.6C3.048,5,3,5.447,3,6C3,6.553,3.048,7,3.6,7z"/></svg>
 </a>
-<div class="title"><a href="index.html">Machine Connectivity Pipelines</a></div>
+<div class="title"><a href="code-coverage-results.html" class="active">code-coverage-results.html</a></div>
 
 <!--
 <a href="https://www.example.com" class="logo show-for-medium">logo</a>
@@ -69,20 +64,15 @@ C16.952,7,17,6.553,17,6c0-0.553-0.048-1-0.6-1H3.6C3.048,5,3,5.447,3,6C3,6.553,3.
 <div class="medium-3 large-2 show-for-medium column">
 <nav class="site-nav">
 <div class="nav-home">
-<a href="index.html" >
-<span class="home-icon">⌂</span>Machine Connectivity Pipelines
+<a href="code-coverage-results.html" class="active">
+<span class="home-icon">⌂</span>
 </a>
 <div class="version-number">
-2.3.1*
+2.3.2*
 </div>
 </div>
 <div class="nav-toc">
 <ul>
-  <li><a href="overview.html" class="active page">Overview</a></li>
-  <li><a href="curvedata-generic.html" class="page">Curvedata Generic</a></li>
-  <li><a href="opp.html" class="page">Open Production Protocol (OPP)</a></li>
-  <li><a href="clda.html" class="page">CLDA Data Pipelines</a></li>
-  <li><a href="furtherresources.html" class="page">Further Resources</a></li>
 </ul>
 </div>
 
@@ -96,49 +86,104 @@ C16.952,7,17,6.553,17,6c0-0.553-0.048-1-0.6-1H3.6C3.048,5,3,5.447,3,6C3,6.553,3.
 
 <div class="page-header row">
 <div class="medium-12 show-for-medium column">
-<div class="nav-breadcrumbs">
-<ul>
-  <li><a href="index.html">Machine Connectivity Pipelines</a></li>
-  <li>Overview</li>
-</ul>
-</div>
 </div>
 </div>
 
 <div class="page-content row">
 <div class="small-12 large-9 column" id="docs">
-<h1><a href="#overview" name="overview" class="anchor"><span class="anchor-link"></span></a>Overview</h1>
-<p>This page contains an overview on the components of this project. See <a href="https://inside-docupedia.bosch.com/confluence/x/7prRjg">this</a> page for more detailed information.</p>
-<h2><a href="#curvedata-generic" name="curvedata-generic" class="anchor"><span class="anchor-link"></span></a>CurveData Generic</h2>
-<p>CurveData generic is a data structure that attempts to standardize machine connectivity data into a common format, enabling simpler usage for users and applications. It was initially developed as part of the <a href="https://inside-docupedia.bosch.com/confluence/x/tpL86w">CLDA project</a> and its data pipelines. See <a href="curvedata-generic.html">this sub-page</a> for more details.</p>
-<h2><a href="#opp-openproductionprotocol" name="opp-openproductionprotocol" class="anchor"><span class="anchor-link"></span></a>OPP - OpenProductionProtocol</h2>
-<p>To quote from the <a href="https://github.boschdevcloud.com/NexeedFoundation/OpenProductionProtocol/tree/master">OPP repository</a>:</p>
-<blockquote>
-  <p>Open Production Protocol (OPP) is an application-level protocol, that uses standardized domain events (in form of JSON messages) for the information exchange between machines and solutions in manufacturing.</p>
-</blockquote>
-<p>This data structure is recently emerging as a new standard for machine connectivity data across BBM. See <a href="opp.html">this sub-page</a> for more details.</p>
-<h2><a href="#clda-pipelines" name="clda-pipelines" class="anchor"><span class="anchor-link"></span></a>CLDA Pipelines</h2>
-<p>A set of machine connectivity pipelines developed as part of the cluster line 2 data project (CLDA). See <a href="clda.html">this sub-page</a> for more details.</p>
-<div class="nav-next">
-<p><strong>Next:</strong> <a href="curvedata-generic.html">Curvedata Generic</a></p>
-</div>
+<p><img src="https://img.shields.io/badge/Code%20Coverage-90%25-success?style=flat" alt="Code Coverage" /></p>
+<table>
+  <thead>
+    <tr>
+      <th>Package </th>
+      <th>Line Rate </th>
+      <th>Branch Rate </th>
+      <th>Complexity </th>
+      <th>Health</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>com.bosch.asc.pipelines.clda </td>
+      <td>0% </td>
+      <td>0% </td>
+      <td>0 </td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>com.bosch.asc.pipelines.curvedata </td>
+      <td>78% </td>
+      <td>0% </td>
+      <td>0 </td>
+      <td>✔</td>
+    </tr>
+    <tr>
+      <td>com.bosch.asc.pipelines.curvedata.model </td>
+      <td>100% </td>
+      <td>100% </td>
+      <td>0 </td>
+      <td>✔</td>
+    </tr>
+    <tr>
+      <td>com.bosch.asc.pipelines.hob </td>
+      <td>0% </td>
+      <td>0% </td>
+      <td>0 </td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>com.bosch.asc.pipelines.ipn_processes_eps </td>
+      <td>0% </td>
+      <td>0% </td>
+      <td>0 </td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>com.bosch.asc.pipelines.machineconn </td>
+      <td>0% </td>
+      <td>0% </td>
+      <td>0 </td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>com.bosch.asc.pipelines.machineconn.conf </td>
+      <td>60% </td>
+      <td>50% </td>
+      <td>0 </td>
+      <td>➖</td>
+    </tr>
+    <tr>
+      <td>com.bosch.asc.pipelines.machineconn.udfs </td>
+      <td>59% </td>
+      <td>100% </td>
+      <td>0 </td>
+      <td>➖</td>
+    </tr>
+    <tr>
+      <td>com.bosch.asc.pipelines.tfm </td>
+      <td>0% </td>
+      <td>0% </td>
+      <td>0 </td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>com.bosch.asc.pipelines.tightening </td>
+      <td>0% </td>
+      <td>0% </td>
+      <td>0 </td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td><strong>Summary</strong> </td>
+      <td><strong>90%</strong> (850 / 945) </td>
+      <td><strong>25%</strong> (2 / 8) </td>
+      <td><strong>0</strong> </td>
+      <td>✔</td>
+    </tr>
+  </tbody>
+</table>
 </div>
 <div class="large-3 show-for-large column" data-sticky-container>
-<nav class="sidebar sticky" data-sticky data-anchor="docs" data-sticky-on="large">
-<div class="page-nav">
-<div class="nav-title">On this page:</div>
-<div class="nav-toc">
-<ul>
-  <li><a href="overview.html#overview" class="header">Overview</a>
-  <ul>
-    <li><a href="overview.html#curvedata-generic" class="header">CurveData Generic</a></li>
-    <li><a href="overview.html#opp-openproductionprotocol" class="header">OPP - OpenProductionProtocol</a></li>
-    <li><a href="overview.html#clda-pipelines" class="header">CLDA Pipelines</a></li>
-  </ul></li>
-</ul>
-</div>
-</div>
-</nav>
 </div>
 </div>
 
@@ -201,7 +246,7 @@ C16.952,7,17,6.553,17,6c0-0.553-0.048-1-0.6-1H3.6C3.048,5,3,5.447,3,6C3,6.553,3.
 <script type="text/javascript" src="lib/prettify/prettify.js"></script>
 <script type="text/javascript" src="lib/prettify/lang-scala.js"></script>
 <script type="text/javascript">jQuery(function(){window.prettyPrint && prettyPrint()});</script>
-<script type="text/javascript">jQuery(function(jq){initOldVersionWarnings(jq, '2.3.1-SNAPSHOT', 'https://github.boschdevcloud.com/bios-asc/machine-conn-pipelines/')});</script>
+<script type="text/javascript">jQuery(function(jq){initOldVersionWarnings(jq, '2.3.2-SNAPSHOT', 'https://github.boschdevcloud.com/bios-asc/machine-conn-pipelines/')});</script>
 
 
 </html>
