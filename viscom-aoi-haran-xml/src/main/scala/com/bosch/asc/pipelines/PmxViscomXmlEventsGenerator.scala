@@ -8,7 +8,6 @@
 
 package com.bosch.asc.pipelines
 
-import com.bosch.asc.vasapi.listeners.SparkStreamingListenerMDC
 import org.apache.spark.internal.Logging
 import org.apache.spark.sql.functions._
 import org.apache.spark.sql.{DataFrame, SparkSession}
@@ -55,7 +54,7 @@ class PmxViscomXmlEventsGenerator(
     spark.read
       .table(getTableIdentifier(tableName, "reading"))
       .where(
-        col("insert_month") >=
+        col("pipelineProcessedMonth") >=
           date_format(
             date_sub(
               date_format(current_date(), "yyyy-MM"),
@@ -90,8 +89,8 @@ class PmxViscomXmlEventsGenerator(
         latestAoiDf("oiErrorImage") === latestHaranDf("oiHaranErrorImage"),
         "left"
       )
-      .withColumn("insert_timestamp", lit(current_timestamp()))
-      .withColumn("insert_year", lit(year(current_timestamp())))
+      .withColumn("insertTimestamp", lit(current_timestamp()))
+      .withColumn("pipelineProcessedYear", lit(year(current_timestamp())))
     joinedDf
   }
 
@@ -146,74 +145,58 @@ class PmxViscomXmlEventsGenerator(
   }
 
   private def writeIntoTable(finalDf: DataFrame): Unit = {
-    val formatLower = conf.format.toLowerCase
-    if (formatLower == "delta") {
-      val catalog = sys.env.getOrElse("DATABRICKS_CATALOG_NAME", "")
-      val schema = sys.env.getOrElse(
-        "DATABRICKS_STRUCTURED_SCHEMA_NAME",
-        "x_machine_raw_structured"
-      )
-      if (catalog.nonEmpty) spark.sql(s"USE CATALOG ${catalog}")
-      if (schema.nonEmpty) spark.sql(s"USE ${schema}")
+    val catalog = sys.env.getOrElse("DATABRICKS_CATALOG_NAME", "")
+    val schema = sys.env.getOrElse(
+      "DATABRICKS_STRUCTURED_SCHEMA_NAME",
+      "x_machine_raw_structured"
+    )
+    if (catalog.nonEmpty) spark.sql(s"USE CATALOG ${catalog}")
+    if (schema.nonEmpty) spark.sql(s"USE ${schema}")
 
-      val targetWithMes = generateMesLocationId(finalDf)
-      val targetWithPlant = targetWithMes.withColumn(
-        "sap_plant_id",
-        coalesce(col("sap_plant_id"), lit(null).cast(StringType))
-      )
-      val deltaTarget = targetWithPlant
-        .withColumnRenamed("oiHaranErrorCode", "oiErrorCode")
-        .dropDuplicates()
+    val targetWithMes = generateMesLocationId(finalDf)
+    val targetWithPlant = targetWithMes.withColumn(
+      "sapPlantId",
+      coalesce(col("sapPlantId"), lit(null).cast(StringType))
+    )
+    val deltaTarget = targetWithPlant
+      .withColumnRenamed("oiHaranErrorCode", "oiErrorCode")
+      .dropDuplicates()
 
-      // Align columns to destination table schema
-      val destSchema = spark.table(conf.finalTableName).schema
-      val destTypes = destSchema.fields.map(f => f.name -> f.dataType).toMap
-      val orderedCols: Seq[org.apache.spark.sql.Column] =
-        destSchema.fieldNames.toSeq.map { name =>
-          if (deltaTarget.columns.contains(name)) col(name)
-          else lit(null).cast(destTypes(name)).as(name)
-        }
-      val finalOut = deltaTarget.select(orderedCols: _*)
+    val destSchema = spark.table(conf.finalTableName).schema
+    val destTypes = destSchema.fields.map(f => f.name -> f.dataType).toMap
+    val orderedCols: Seq[org.apache.spark.sql.Column] =
+      destSchema.fieldNames.toSeq.map { name =>
+        if (deltaTarget.columns.contains(name)) col(name)
+        else lit(null).cast(destTypes(name)).as(name)
+      }
+    val finalOut = deltaTarget.select(orderedCols: _*)
 
-      finalOut.write
-        .format("delta")
-        .mode("append")
-        .saveAsTable(conf.finalTableName)
-
-      log.info(
-        s"Delta data appended into ${catalog}.${schema}.${conf.finalTableName} table"
-      )
-    } else {
-      val tableIdentifier: String =
-        getTableIdentifier(conf.finalTableName, "writing")
-      val withMes = generateMesLocationId(finalDf).withColumnRenamed(
-        "oiHaranErrorCode",
-        "oiErrorCode"
-      )
-      val icebergSchema = spark.table(tableIdentifier).schema
-      val icebergTypes =
-        icebergSchema.fields.map(f => f.name -> f.dataType).toMap
-      val icebergCols: Seq[org.apache.spark.sql.Column] =
-        icebergSchema.fieldNames.toSeq.map { name =>
-          if (withMes.columns.contains(name)) col(name)
-          else lit(null).cast(icebergTypes(name)).as(name)
-        }
-      val target = withMes.select(icebergCols: _*).dropDuplicates()
-      target.writeTo(tableIdentifier).overwritePartitions()
-      log.info(s"Iceberg data written into $tableIdentifier table")
+    val writeMode = conf.saveMode.toLowerCase match {
+      case "overwrite" => "overwrite"
+      case "append"    => "append"
+      case other       => other
     }
+
+    finalOut.write
+      .format("delta")
+      .mode(writeMode)
+      .saveAsTable(conf.finalTableName)
+
+    log.info(
+      s"Delta data written into ${catalog}.${schema}.${conf.finalTableName} with mode=${writeMode}"
+    )
   }
 
   def startProcessingBatch(): Unit = {
     log.info("pmx Viscom Xml Events Generator job started")
 
     val haranDf: DataFrame = getTableData(conf.haranTableName)
-      .drop(col("insert_timestamp"))
-      .drop(col("insert_month"))
+      .drop(col("insertTimestamp"))
+      .drop(col("pipelineProcessedMonth"))
     val aoiDf: DataFrame = getTableData(conf.aoiTableName)
 
     val aoiDfWithoutTimestamp =
-      aoiDf.dropDuplicates().drop(col("insert_timestamp"))
+      aoiDf.dropDuplicates().drop(col("insertTimestamp"))
     aoiDfWithoutTimestamp.createOrReplaceTempView("aoi_xml_events")
 
     val cteDf = spark.sql("""
@@ -235,30 +218,30 @@ class PmxViscomXmlEventsGenerator(
     val latestAoiDfRaw: DataFrame =
       getLatestRecords(resultDf, "oiErrorImage", "oiInspectionTime")
 
-    val aoiHasPlant = latestAoiDfRaw.columns.contains("sap_plant_id")
-    val haranHasPlant = latestHaranDfRaw.columns.contains("sap_plant_id")
+    val aoiHasPlant = latestAoiDfRaw.columns.contains("sapPlantId")
+    val haranHasPlant = latestHaranDfRaw.columns.contains("sapPlantId")
     val latestAoiDf =
       if (aoiHasPlant)
-        latestAoiDfRaw.withColumnRenamed("sap_plant_id", "sap_plant_id_aoi")
+        latestAoiDfRaw.withColumnRenamed("sapPlantId", "sapPlantId_aoi")
       else latestAoiDfRaw
     val latestHaranDf =
       if (haranHasPlant)
-        latestHaranDfRaw.withColumnRenamed("sap_plant_id", "sap_plant_id_haran")
+        latestHaranDfRaw.withColumnRenamed("sapPlantId", "sapPlantId_haran")
       else latestHaranDfRaw
 
     val joinedDfBase: DataFrame = getJoinedDf(latestAoiDf, latestHaranDf)
 
     val joinedDf = joinedDfBase
       .withColumn(
-        "sap_plant_id",
+        "sapPlantId",
         coalesce(
-          if (aoiHasPlant) col("sap_plant_id_aoi")
+          if (aoiHasPlant) col("sapPlantId_aoi")
           else lit(null).cast(StringType),
-          if (haranHasPlant) col("sap_plant_id_haran")
+          if (haranHasPlant) col("sapPlantId_haran")
           else lit(null).cast(StringType)
         )
       )
-      .drop("sap_plant_id_aoi", "sap_plant_id_haran")
+      .drop("sapPlantId_aoi", "sapPlantId_haran")
 
     writeIntoTable(joinedDf)
 
@@ -278,8 +261,6 @@ object PmxViscomXmlEventsGenerator extends Logging {
       MDC.put("applicationid", appId)
       val appName = spark.sparkContext.appName
       MDC.put("applicationname", appName)
-      val MDCListener = new SparkStreamingListenerMDC(spark)
-      spark.streams.addListener(MDCListener)
 
       val pmxViscomXmlEvents =
         new PmxViscomXmlEventsGenerator(spark, log, confFile)

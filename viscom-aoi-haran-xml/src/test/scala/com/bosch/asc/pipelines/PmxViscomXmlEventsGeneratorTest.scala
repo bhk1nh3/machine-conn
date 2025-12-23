@@ -25,7 +25,7 @@ class PmxViscomXmlEventsGeneratorTest
       aoi-table-name: "viscom_aoi_xml_events",
       final-table-name: "oi_viscom_xml_events",
       input-month-to-consider: "1",
-      format: "iceberg",
+      format: "delta",
       save-mode: "overwrite"
       }"""
     )
@@ -134,8 +134,8 @@ class PmxViscomXmlEventsGeneratorTest
                 "oiHaranErrorImage",
                 "oiHaranInspectionTime",
                 "oiHaranEventId",
-                "insert_timestamp",
-                "insert_year"
+                "insertTimestamp",
+                "pipelineProcessedYear"
               )
             )
             .isEmpty
