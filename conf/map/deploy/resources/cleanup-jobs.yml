@@ -113,6 +113,8 @@ resources:
             is_single_node: true
             num_workers: 1
 
+    
+
     clda-pipeline-cleanup:
       name: CLDA Data Pipeline Cleanup
       description: Remove tables, views and others related to the clda data pipelines.
@@ -285,6 +287,19 @@ resources:
           spark_jar_task:
             main_class_name: com.bosch.asc.pipelines.tfm.Automold
             parameters: [ map-tfm-automold/cleanup.tables.application.conf ]
+          job_cluster_key: dbw-jc-dbr-16-4lts-sn
+          health:
+            rules:
+              - metric: RUN_DURATION_SECONDS
+                op: GREATER_THAN
+                value: 600
+        - task_key: Cleanup_viscom_aoi_haran_xml_Pipeline_Tables
+          description: Drop all related Viscom AOI HARAN XML pipeline tables and views.
+          libraries:
+            - jar: ../artifacts/machine-conn-pipelines_*-assembly.jar
+          spark_jar_task:
+            main_class_name: com.bosch.asc.pipelines.viscomaoiharan.ViscomAoiHaranXml
+            parameters: [ map-viscom-aoi-haran-xml/cleanup.tables.application.conf ]
           job_cluster_key: dbw-jc-dbr-16-4lts-sn
           health:
             rules:
