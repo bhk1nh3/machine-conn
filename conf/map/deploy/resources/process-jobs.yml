@@ -109,8 +109,6 @@ resources:
       queue:
         enabled: true
       max_concurrent_runs: 1
-      continuous:
-        pause_status: PAUSED
       tasks:
         - task_key: CLDA_environment_cabinet_Pipeline_Stream
           description: Streaming pipeline CLDA environment-cabinet from landing topics to the tables
