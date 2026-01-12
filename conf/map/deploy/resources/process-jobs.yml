@@ -278,6 +278,17 @@ resources:
             parameters: [ "map-tfm-automold/process.tables.application.conf" ]
           job_cluster_key: dbw-jc-dbr-16-4lts-xs
           timeout_seconds: ${var.databricks_task_timeout}
+        - task_key: Viscom_Aoi_Haran_Xml_Pipeline_Stream
+          description: Streaming pipeline processing Viscom AOI HARAN XML from landing topics to the tables.
+          libraries:
+            - jar: ../artifacts/machine-conn-pipelines*-assembly.jar
+          spark_jar_task:
+            main_class_name: com.bosch.asc.pipelines.viscomaoiharan.ViscomAoiHaranXml
+            parameters: [
+              map-viscom-aoi-haran-xml/process.tables.application.conf
+            ]
+          job_cluster_key: dbw-jc-dbr-16-4lts-xs
+          timeout_seconds: ${var.databricks_task_timeout}
       job_clusters:
         - job_cluster_key: dbw-jc-dbr-16-4lts-xs
           new_cluster:
@@ -301,34 +312,29 @@ resources:
               min_workers: 0
               max_workers: 2
 
-    curvedata-opp-pipeline-stream:
-      name: Curve Data OPP Pipeline Stream
-      description: Streaming Curve Data pipeline processing data from landing to raw layers.
+    viscom-aoi-haran-xml-events-batch:
+      name: Viscom AOI HARAN XML Events Batch
+      description: Periodic batch job generating joined Viscom AOI HARAN events.
       queue:
         enabled: true
       max_concurrent_runs: 1
+      schedule:
+        quartz_cron_expression: "0 0/30 * * * ?"
+        timezone_id: "UTC"
       tasks:
-        - task_key: Curve_Data_OPP_Pipeline_Stream_Landing_2_Raw
-          description: Streaming pipeline processing Curve Data OPP from landing topics to the tables in the raw layers.
-          webhook_notifications:
-            on_failure:
-              - id: ${var.teams_notification_channel_id}
-            on_success:
-              - id: ${var.teams_notification_channel_id}
-          max_retries: -1
-          min_retry_interval_millis: 60000
-          retry_on_timeout: false
+        - task_key: Viscom_Aoi_Haran_Xml_Events_Batch
+          description: Run batch job to generate final events.
           libraries:
             - jar: ../artifacts/machine-conn-pipelines*-assembly.jar
           spark_jar_task:
-            main_class_name: com.bosch.asc.pipelines.curvedata.CurvedataOPP
+            main_class_name: com.bosch.asc.pipelines.PmxViscomXmlEventsGenerator
             parameters: [
-              map-curvedata-opp/process.tables.application.conf
+              map-viscom-aoi-haran-xml/viscom_xml_events_generator.conf
             ]
-          job_cluster_key: dbw-jc-dbr-16-4lts-sn
+          job_cluster_key: dbw-jc-dbr-16-4lts-xs
           timeout_seconds: ${var.databricks_task_timeout}
       job_clusters:
-        - job_cluster_key: dbw-jc-dbr-16-4lts-sn
+        - job_cluster_key: dbw-jc-dbr-16-4lts-xs
           new_cluster:
             spark_version: 16.4.x-scala2.13
             spark_env_vars:
@@ -336,6 +342,7 @@ resources:
               DATABRICKS_BUNDLE_NAME: ${bundle.name}
               DATABRICKS_BUNDLE_SUFFIX: ${var.databricks_bundle_suffix}
               DATABRICKS_GROUP_PREFIX: ${var.databricks_group_prefix}
+              DATABRICKS_STRUCTURED_SCHEMA_NAME: x_machine_raw_structured
             azure_attributes:
               availability: ON_DEMAND_AZURE
             driver_node_type_id: Standard_E4d_v4

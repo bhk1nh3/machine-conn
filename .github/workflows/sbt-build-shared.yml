@@ -60,6 +60,7 @@ jobs:
     uses: bios-asc/de-shared-workflows/.github/workflows/sbt-common-build.yml@v0.4.1
     with:
       publish_snapshot: "true"
+      skip_release: ${{ github.event.action == 'closed' }}
     # Sets permissions for the workflow
     permissions:
       contents: write
