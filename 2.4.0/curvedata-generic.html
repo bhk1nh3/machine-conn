@@ -2,11 +2,11 @@
 <html class="no-js" lang="en">
 
 <head>
-<title>Machine Connectivity Pipelines</title>
+<title>Curvedata Generic · Machine Connectivity Pipelines</title>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <meta name="description" content='machine-conn-pipelines'/>
-<link rel="canonical" href="https://github.boschdevcloud.com/bios-asc/machine-conn-pipelines/index.html"/>
+<link rel="canonical" href="https://github.boschdevcloud.com/bios-asc/machine-conn-pipelines/curvedata-generic.html"/>
 <link href="https://fonts.googleapis.com/css?family=Roboto:100normal,100italic,300normal,300italic,400normal,400italic,500normal,500italic,700normal,700italic,900normal,900italicc" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="lib/jquery/jquery.min.js"></script>
 <script type="text/javascript" src="js/page.js"></script>
@@ -28,17 +28,17 @@
 <div class="off-canvas position-left" id="off-canvas-menu" data-off-canvas>
 <nav class="off-canvas-nav">
 <div class="nav-home">
-<a href="index.html" class="active">
+<a href="index.html" >
 <span class="home-icon">⌂</span>Machine Connectivity Pipelines
 </a>
 <div class="version-number">
-2.4.0*
+2.4.1*
 </div>
 </div>
 <div class="nav-toc">
 <ul>
   <li><a href="overview.html" class="page">Overview</a></li>
-  <li><a href="curvedata-generic.html" class="page">Curvedata Generic</a></li>
+  <li><a href="curvedata-generic.html" class="active page">Curvedata Generic</a></li>
   <li><a href="opp.html" class="page">Open Production Protocol (OPP)</a></li>
   <li><a href="clda.html" class="page">CLDA Data Pipelines</a></li>
   <li><a href="furtherresources.html" class="page">Further Resources</a></li>
@@ -56,7 +56,7 @@
 H3.6C3.048,13,3,13.447,3,14c0,0.553,0.048,1,0.6,1H16.4c0.552,0,0.6-0.447,0.6-1C17,13.447,16.952,13,16.4,13z M3.6,7H16.4
 C16.952,7,17,6.553,17,6c0-0.553-0.048-1-0.6-1H3.6C3.048,5,3,5.447,3,6C3,6.553,3.048,7,3.6,7z"/></svg>
 </a>
-<div class="title"><a href="index.html" class="active">Machine Connectivity Pipelines</a></div>
+<div class="title"><a href="index.html">Machine Connectivity Pipelines</a></div>
 
 <!--
 <a href="https://www.example.com" class="logo show-for-medium">logo</a>
@@ -69,17 +69,17 @@ C16.952,7,17,6.553,17,6c0-0.553-0.048-1-0.6-1H3.6C3.048,5,3,5.447,3,6C3,6.553,3.
 <div class="medium-3 large-2 show-for-medium column">
 <nav class="site-nav">
 <div class="nav-home">
-<a href="index.html" class="active">
+<a href="index.html" >
 <span class="home-icon">⌂</span>Machine Connectivity Pipelines
 </a>
 <div class="version-number">
-2.4.0*
+2.4.1*
 </div>
 </div>
 <div class="nav-toc">
 <ul>
   <li><a href="overview.html" class="page">Overview</a></li>
-  <li><a href="curvedata-generic.html" class="page">Curvedata Generic</a></li>
+  <li><a href="curvedata-generic.html" class="active page">Curvedata Generic</a></li>
   <li><a href="opp.html" class="page">Open Production Protocol (OPP)</a></li>
   <li><a href="clda.html" class="page">CLDA Data Pipelines</a></li>
   <li><a href="furtherresources.html" class="page">Further Resources</a></li>
@@ -96,15 +96,99 @@ C16.952,7,17,6.553,17,6c0-0.553-0.048-1-0.6-1H3.6C3.048,5,3,5.447,3,6C3,6.553,3.
 
 <div class="page-header row">
 <div class="medium-12 show-for-medium column">
+<div class="nav-breadcrumbs">
+<ul>
+  <li><a href="index.html">Machine Connectivity Pipelines</a></li>
+  <li>Curvedata Generic</li>
+</ul>
+</div>
 </div>
 </div>
 
 <div class="page-content row">
 <div class="small-12 large-9 column" id="docs">
-<h1><a href="#machine-connectivity-pipelines" name="machine-connectivity-pipelines" class="anchor"><span class="anchor-link"></span></a>Machine Connectivity Pipelines</h1>
-<p>Welcome to the Machine Connectivity Pipeline documentation. Use the menu on the left to explore the various sections and resources.</p>
+<h1><a href="#curvedata-generic" name="curvedata-generic" class="anchor"><span class="anchor-link"></span></a>Curvedata Generic</h1>
+<p>CurveData generic is a data structure that attempts to standardize machine connectivity data into a common format, enabling simpler usage for users and applications. It was initially developed as part of the <a href="https://inside-docupedia.bosch.com/confluence/x/tpL86w">CLDA project</a> and its data pipelines.</p>
+<p>A sample for such a message looks as follows:</p>
+<pre class="prettyprint"><code class="language-json">{
+  &quot;message_name&quot;: &quot;&quot;,
+  &quot;version&quot;: &quot;&quot;,
+  &quot;unique_id&quot;: &quot;&quot;,
+  &quot;global_machine_identifier&quot;: &quot;&quot;,
+  &quot;not_parseable&quot;: &quot;false&quot;,
+  &quot;event_category&quot;: &quot;PartProcess&quot;,
+  &quot;uniquepart_id&quot;: &quot;01221009003991072506043330A20179&quot;,
+  &quot;location_id&quot;: &quot;00000000020602450001100310001&quot;,
+  &quot;line_number&quot;: &quot;0206&quot;,
+  &quot;station_number&quot;: &quot;&quot;,
+  &quot;process_number&quot;: &quot;624&quot;,
+  &quot;process_prefix&quot;: &quot;uva&quot;,
+  &quot;result_timestamp&quot;: &quot;2025-06-07T12:14:00.000Z&quot;,
+  &quot;reference_key&quot;: &quot;206.245.1.1.31.1_20250607141319&quot;,
+  &quot;event_metadata&quot;: [
+    {
+      &quot;key&quot;: &quot;&quot;,
+      &quot;value&quot;: &quot;&quot;
+    }
+  ],
+  &quot;event_result_value&quot;: [
+    {
+      &quot;name&quot;: &quot;&quot;,
+      &quot;value&quot;: &quot;&quot;,
+      &quot;result&quot;: &quot;9&quot;,
+      &quot;lolim&quot;: &quot;0&quot;,
+      &quot;uplim&quot;: &quot;0&quot;,
+      &quot;setvalue&quot;: &quot;0&quot;,
+      &quot;checktype&quot;: &quot;3&quot;,
+      &quot;unit&quot;: &quot;&quot;,
+      &quot;datatype&quot;: &quot;4&quot;
+    }
+  ],
+  &quot;curvedata&quot;: [
+    {
+      &quot;subset_name&quot;: &quot;mover_position&quot;,
+      &quot;type&quot;: &quot;uv_tunnel&quot;,
+      &quot;x_unit&quot;: &quot;msec&quot;,
+      &quot;y1_unit&quot;: &quot;mm&quot;,
+      &quot;y2_unit&quot;: &quot;mm&quot;,
+      &quot;y3_unit&quot;: &quot;mm&quot;,
+      &quot;x_name&quot;: &quot;uvameastime&quot;,
+      &quot;y1_name&quot;: &quot;uvaxaxispos&quot;,
+      &quot;y2_name&quot;: &quot;uvayaxispos&quot;,
+      &quot;y3_name&quot;: &quot;uvazaxispos&quot;,
+      &quot;curve&quot;: [
+        {
+          &quot;x&quot;: 0.0,
+          &quot;y1&quot;: 6180.0293,
+          &quot;y2&quot;: 58.9999,
+          &quot;y3&quot;: 19.4999
+        },
+        {
+          &quot;x&quot;: 10.0,
+          &quot;y1&quot;: 6180.015,
+          &quot;y2&quot;: 58.9999,
+          &quot;y3&quot;: 19.4999
+        },
+        {
+          &quot;x&quot;: 20.0,
+          &quot;y1&quot;: 6180.0093,
+          &quot;y2&quot;: 58.9999,
+          &quot;y3&quot;: 19.4999
+        }
+      ],
+      &quot;curve_metadata&quot;: [
+        {
+          &quot;key&quot;: &quot;adtmeasvalues&quot;,
+          &quot;value&quot;: &quot;302&quot;
+        }
+      ]
+    }
+  ]
+}
+</code></pre>
+<p>The <code>curvedata-generic</code> module in this repository implements a pipeline that transfers machine connectivity data in this format to the Manufacturing Analytics Platform (MAP). It uses the <a href="https://github.boschdevcloud.com/bios-asc/vasapi">vasapi library</a> to consume <code>curvedata-generic</code> messages published to kafka and transport them to MAP (Databricks on Azure).</p>
 <div class="nav-next">
-<p><strong>Next:</strong> <a href="overview.html">Overview</a></p>
+<p><strong>Next:</strong> <a href="opp.html">Open Production Protocol (OPP)</a></p>
 </div>
 </div>
 <div class="large-3 show-for-large column" data-sticky-container>
@@ -170,7 +254,7 @@ C16.952,7,17,6.553,17,6c0-0.553-0.048-1-0.6-1H3.6C3.048,5,3,5.447,3,6C3,6.553,3.
 <script type="text/javascript" src="lib/prettify/prettify.js"></script>
 <script type="text/javascript" src="lib/prettify/lang-scala.js"></script>
 <script type="text/javascript">jQuery(function(){window.prettyPrint && prettyPrint()});</script>
-<script type="text/javascript">jQuery(function(jq){initOldVersionWarnings(jq, '2.4.0-SNAPSHOT', 'https://github.boschdevcloud.com/bios-asc/machine-conn-pipelines/')});</script>
+<script type="text/javascript">jQuery(function(jq){initOldVersionWarnings(jq, '2.4.1-SNAPSHOT', 'https://github.boschdevcloud.com/bios-asc/machine-conn-pipelines/')});</script>
 
 
 </html>
