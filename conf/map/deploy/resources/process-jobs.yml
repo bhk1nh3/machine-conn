@@ -391,6 +391,8 @@ resources:
           webhook_notifications:
             on_failure:
               - id: ${var.teams_notification_channel_id}
+            on_success:
+              - id: ${var.teams_notification_channel_id}
           max_retries: -1
           min_retry_interval_millis: 60000
           retry_on_timeout: false
@@ -441,6 +443,7 @@ resources:
           webhook_notifications:
             on_failure:
               - id: ${var.teams_notification_channel_id}
+            #Removing on_success to avoid too many notifications
           libraries:
             - jar: ../artifacts/machine-conn-pipelines*-assembly.jar
           spark_jar_task:
