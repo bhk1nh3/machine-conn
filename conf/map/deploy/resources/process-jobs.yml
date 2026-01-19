@@ -443,8 +443,6 @@ resources:
           webhook_notifications:
             on_failure:
               - id: ${var.teams_notification_channel_id}
-            on_success:
-              - id: ${var.teams_notification_channel_id}
           libraries:
             - jar: ../artifacts/machine-conn-pipelines*-assembly.jar
           spark_jar_task:
