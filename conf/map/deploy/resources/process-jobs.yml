@@ -244,7 +244,7 @@ resources:
             num_workers: 2
             autoscale:
               min_workers: 0
-              max_workers: 2
+              max_workers: 4
 
     curvedata-pipeline-streams:
       name: Curve Data Generic and OPP Pipeline Streams
@@ -308,7 +308,7 @@ resources:
             num_workers: 2
             autoscale:
               min_workers: 0
-              max_workers: 2
+              max_workers: 4
 
     single-processes-pipeline-stream:
       name: Single Processes Pipeline Stream
@@ -426,7 +426,7 @@ resources:
             num_workers: 2
             autoscale:
               min_workers: 0
-              max_workers: 2
+              max_workers: 4
 
     viscom-aoi-haran-xml-events-batch:
       name: Viscom AOI HARAN XML Events Batch
