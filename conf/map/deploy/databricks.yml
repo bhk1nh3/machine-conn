@@ -74,7 +74,7 @@ targets:
         github_reference: ${var.GITHUB_REF}
     variables:
       databricks_bundle_suffix: "_${var.DATABRICKS_BUNDLE_MODIFIER}"
-      databricks_task_timeout: 14400
+#      databricks_task_timeout: 14400
       databricks_group_prefix: IdM2BCD_bmlpdp_me_emea_d_
       teams_notification_channel_id: d38fd3c0-65f8-48cc-b757-14f790ed287a
   # The target for quality assessment and testing purposes.
