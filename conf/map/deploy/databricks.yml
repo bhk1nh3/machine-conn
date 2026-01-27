@@ -37,6 +37,9 @@ variables:
   teams_notification_channel_id:
     description: The identifier of the MS Teams channel for observability specific notifications.
     default: 84b44b9c-f0e8-45bd-8cff-b015421323d0
+  byox_space_name:
+    description: The Databricks space name of the BYOX use case to implement the tagging policy.
+    default: "machine"
 
 # These are the default workspace settings
 workspace:
@@ -72,6 +75,7 @@ targets:
         bundle_target: ${bundle.target}
         github_actor: ${var.GITHUB_ACTOR}
         github_reference: ${var.GITHUB_REF}
+        space_name: ${var.byox_space_name}
     variables:
       databricks_bundle_suffix: "_${var.DATABRICKS_BUNDLE_MODIFIER}"
       databricks_task_timeout: 14400
@@ -93,6 +97,7 @@ targets:
         bundle_target: ${bundle.target}
         github_actor: ${var.GITHUB_ACTOR}
         github_reference: ${var.GITHUB_REF}
+        space_name: ${var.byox_space_name}
     variables:
       databricks_task_timeout: 604800
       databricks_group_prefix: IdM2BCD_bmlpdp_me_emea_q_
@@ -114,3 +119,4 @@ targets:
         bundle_target: ${bundle.target}
         github_actor: ${var.GITHUB_ACTOR}
         github_reference: ${var.GITHUB_REF}
+        space_name: ${var.byox_space_name}
