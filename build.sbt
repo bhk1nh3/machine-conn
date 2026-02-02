@@ -53,7 +53,6 @@ lazy val core = (project in file("."))
     ,lbwVisionDbc
     ,viscomAoiHaranXml
     ,hybridOpticalBonding
-    ,atlasCopco
     ,curvedataOpp
     ,tfmAutomold
   )
@@ -70,7 +69,6 @@ lazy val core = (project in file("."))
     ,lbwVisionDbc
     ,viscomAoiHaranXml
     ,hybridOpticalBonding
-    ,atlasCopco
     ,curvedataOpp
     ,tfmAutomold
   )
