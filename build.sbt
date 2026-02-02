@@ -241,19 +241,6 @@ lazy val hybridOpticalBonding = (project in file("hybrid-optical-bonding"))
     basePipeline
   )
 
-lazy val atlasCopco = (project in file("atlas-copco"))
-  .settings(
-    name := "atlas-copco-pipeline",
-    publishArtifact := false,
-    assembly / mainClass := Some(s"$organization.tightening.AtlasCopco"),
-    buildSettings,
-    pipelineSettings,
-    packageSettings
-  )
-  .dependsOn(
-    basePipeline
-  )
-
 lazy val curvedataOpp = (project in file("curvedata-opp"))
   .settings(
     name := "curvedata-opp-pipeline",
