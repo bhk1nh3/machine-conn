@@ -41,8 +41,8 @@ resources:
           run_job_task:
             job_id: ${resources.jobs.clda-collective-machinedata-pipeline-stream.id}
 
-        - task_key: Run_single_processes_Pipeline_Stream
-          description: Start the EPS ipn_processes streaming pipeline.
+        - task_key: Run_single_processes_Pipeline_Stream_1
+          description: Start the EPS ipn_processes streaming pipeline set 1.
           webhook_notifications:
             on_failure:
               - id: ${var.teams_notification_channel_id}
@@ -53,7 +53,23 @@ resources:
           retry_on_timeout: false
           run_if: ALL_SUCCESS
           run_job_task:
-            job_id: ${resources.jobs.single-processes-pipeline-stream.id}
+            job_id: ${resources.jobs.single-processes-pipeline-stream-1.id}
+
+        - task_key: Run_single_processes_Pipeline_Stream_2
+          description: Start the EPS ipn_processes streaming pipeline set 2.
+          webhook_notifications:
+            on_failure:
+              - id: ${var.teams_notification_channel_id}
+            on_success:
+              - id: ${var.teams_notification_channel_id}
+          max_retries: -1
+          min_retry_interval_millis: 60000
+          retry_on_timeout: false
+          depends_on:
+            - task_key: Configure_Machine_Data_Pipeline_Functions
+          run_if: ALL_SUCCESS
+          run_job_task:
+            job_id: ${resources.jobs.single-processes-pipeline-stream-2.id}
 
       job_clusters:
         - job_cluster_key: dbw-jc-dbr-16-4lts-sn
