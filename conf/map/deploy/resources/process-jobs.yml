@@ -222,8 +222,8 @@ resources:
               DATABRICKS_GROUP_PREFIX: ${var.databricks_group_prefix}
             azure_attributes:
               availability: ON_DEMAND_AZURE
-            driver_node_type_id: Standard_E8d_v4
-            node_type_id: Standard_E8d_v4
+            driver_node_type_id: Standard_E4d_v4
+            node_type_id: Standard_E4d_v4
             runtime_engine: STANDARD
             enable_elastic_disk: true
             kind: CLASSIC_PREVIEW
@@ -232,7 +232,7 @@ resources:
             num_workers: 2
             autoscale:
               min_workers: 0
-              max_workers: 2
+              max_workers: 4
 
     curvedata-pipeline-streams:
       name: Curve Data Generic and OPP Pipeline Streams
@@ -286,8 +286,8 @@ resources:
               DATABRICKS_GROUP_PREFIX: ${var.databricks_group_prefix}
             azure_attributes:
               availability: ON_DEMAND_AZURE
-            driver_node_type_id: Standard_E8d_v4
-            node_type_id: Standard_E8d_v4
+            driver_node_type_id: Standard_E4d_v4
+            node_type_id: Standard_E4d_v4
             runtime_engine: STANDARD
             enable_elastic_disk: true
             kind: CLASSIC_PREVIEW
@@ -296,7 +296,7 @@ resources:
             num_workers: 2
             autoscale:
               min_workers: 0
-              max_workers: 2
+              max_workers: 4
 
     single-processes-pipeline-stream-1:
       name: Single Processes Pipeline Stream Set 1
@@ -350,8 +350,8 @@ resources:
               DATABRICKS_GROUP_PREFIX: ${var.databricks_group_prefix}
             azure_attributes:
               availability: ON_DEMAND_AZURE
-            driver_node_type_id: Standard_E8d_v4
-            node_type_id: Standard_E8d_v4
+            driver_node_type_id: Standard_E4d_v4
+            node_type_id: Standard_E4d_v4
             runtime_engine: STANDARD
             enable_elastic_disk: true
             kind: CLASSIC_PREVIEW
@@ -360,7 +360,7 @@ resources:
             num_workers: 2
             autoscale:
               min_workers: 0
-              max_workers: 2
+              max_workers: 4
 
     single-processes-pipeline-stream-2:
       name: Single Processes Pipeline Stream Set 2
@@ -417,8 +417,8 @@ resources:
               DATABRICKS_GROUP_PREFIX: ${var.databricks_group_prefix}
             azure_attributes:
               availability: ON_DEMAND_AZURE
-            driver_node_type_id: Standard_E8d_v4
-            node_type_id: Standard_E8d_v4
+            driver_node_type_id: Standard_E4d_v4
+            node_type_id: Standard_E4d_v4
             runtime_engine: STANDARD
             enable_elastic_disk: true
             kind: CLASSIC_PREVIEW
@@ -427,7 +427,7 @@ resources:
             num_workers: 2
             autoscale:
               min_workers: 0
-              max_workers: 2
+              max_workers: 4
 
     viscom-aoi-haran-xml-events-batch:
       name: Viscom AOI HARAN XML Events Batch
