@@ -113,7 +113,7 @@ resources:
             is_single_node: true
             num_workers: 1
 
-    
+
 
     clda-pipeline-cleanup:
       name: CLDA Data Pipeline Cleanup
@@ -248,19 +248,6 @@ resources:
           spark_jar_task:
             main_class_name: com.bosch.asc.pipelines.ipn_processes_eps.LbwVisionDbc
             parameters: [map-lbw-vision-dbc/cleanup.tables.application.conf]
-          job_cluster_key: dbw-jc-dbr-16-4lts-sn
-          health:
-            rules:
-              - metric: RUN_DURATION_SECONDS
-                op: GREATER_THAN
-                value: 600
-        - task_key: Cleanup_tightening_Pipeline_Tables
-          description: Drop all related tightening pipeline tables and views.
-          libraries:
-            - jar: ../artifacts/machine-conn-pipelines_*-assembly.jar
-          spark_jar_task:
-            main_class_name: com.bosch.asc.pipelines.tightening.AtlasCopco
-            parameters: [map-atlas-copco/cleanup.tables.application.conf]
           job_cluster_key: dbw-jc-dbr-16-4lts-sn
           health:
             rules:
