@@ -35,19 +35,6 @@ resources:
               - metric: RUN_DURATION_SECONDS
                 op: GREATER_THAN
                 value: 600
-        - task_key: Cleanup_atlas_copco_Pipeline_Functions
-          description: Drop all related tables.
-          libraries:
-            - jar: ../artifacts/machine-conn-pipelines_*-assembly.jar
-          spark_jar_task:
-            main_class_name: com.bosch.asc.pipelines.machineconn.PipelineSetup
-            parameters: [map-setup-init/tables.conf]
-          job_cluster_key: dbw-jc-dbr-16-4lts-sn
-          health:
-            rules:
-              - metric: RUN_DURATION_SECONDS
-                op: GREATER_THAN
-                value: 600
       job_clusters:
         - job_cluster_key: dbw-jc-dbr-16-4lts-sn
           new_cluster:
