@@ -26,7 +26,6 @@ on:
       - "clda/**"
       - "ipn_processes_eps/**"
       - "hybrid-optical-bonding/**"
-      - 'atlas-copco/**'
       - "curvedata-opp/**"
   pull_request:
     types:
@@ -45,7 +44,6 @@ on:
       - "clda/**"
       - "ipn_processes_eps/**"
       - "hybrid-optical-bonding/**"
-      - 'atlas-copco/**'
       - "curvedata-opp/**"
 
 # Multiple jobs are executed in parallel per default
