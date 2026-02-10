@@ -22,13 +22,12 @@ on:
       - "project/**"
       - "conf/**"
       - "base-pipeline/src/main/**"
-      - "setup-init/**"
       - "curvedata-generic/**"
       - "clda/**"
       - "ipn_processes_eps/**"
       - "hybrid-optical-bonding/**"
-      - 'atlas-copco/**'
       - "curvedata-opp/**"
+      - "viscom-aoi-haran-xml/**"
   pull_request:
     types:
       - opened
@@ -42,13 +41,12 @@ on:
       - "project/**"
       - "conf/**"
       - "base-pipeline/src/main/**"
-      - "setup-init/**"
       - "curvedata-generic/**"
       - "clda/**"
       - "ipn_processes_eps/**"
       - "hybrid-optical-bonding/**"
-      - 'atlas-copco/**'
       - "curvedata-opp/**"
+      - "viscom-aoi-haran-xml/**"
 
 # Multiple jobs are executed in parallel per default
 jobs:

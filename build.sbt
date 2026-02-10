@@ -42,7 +42,6 @@ lazy val core = (project in file("."))
   )
   .dependsOn(
     basePipeline
-    ,setupInit
     ,curvedataGeneric
     ,environmentCabinet
     ,plcEnergydata
@@ -53,13 +52,11 @@ lazy val core = (project in file("."))
     ,lbwVisionDbc
     ,viscomAoiHaranXml
     ,hybridOpticalBonding
-    ,atlasCopco
     ,curvedataOpp
     ,tfmAutomold
   )
   .aggregate(
     basePipeline
-    ,setupInit
     ,curvedataGeneric
     ,environmentCabinet
     ,plcEnergydata
@@ -70,7 +67,6 @@ lazy val core = (project in file("."))
     ,lbwVisionDbc
     ,viscomAoiHaranXml
     ,hybridOpticalBonding
-    ,atlasCopco
     ,curvedataOpp
     ,tfmAutomold
   )
@@ -89,21 +85,6 @@ lazy val basePipeline = (project in file("base-pipeline"))
     publish := false,
     assembly / mainClass := Some(s"$organization.machineconn.BasePipeline")
   )
-
-
-lazy val setupInit = (project in file("setup-init"))
-  .settings(
-    name := "setup-init-pipeline",
-    publishArtifact := false,
-    assembly / mainClass := Some(s"$organization.machineconn.PipelineSetup"),
-    buildSettings,
-    pipelineSettings,
-    packageSettings
-  )
-  .dependsOn(
-    basePipeline
-  )
-
 
 lazy val curvedataGeneric = (project in file("curvedata-generic"))
   .settings(
@@ -233,19 +214,6 @@ lazy val hybridOpticalBonding = (project in file("hybrid-optical-bonding"))
     publishArtifact := false,
     assembly / mainClass := Some(s"$organization.hob.HybridOpticalBonding"),
 
-    buildSettings,
-    pipelineSettings,
-    packageSettings
-  )
-  .dependsOn(
-    basePipeline
-  )
-
-lazy val atlasCopco = (project in file("atlas-copco"))
-  .settings(
-    name := "atlas-copco-pipeline",
-    publishArtifact := false,
-    assembly / mainClass := Some(s"$organization.tightening.AtlasCopco"),
     buildSettings,
     pipelineSettings,
     packageSettings

@@ -19,19 +19,13 @@
         }
       },
       "cleanup_jobs": {
-        "machine-pipelines-setup-cleanup": {
-          "run_flags": [
-            "--refresh-all",
-            "--restart"
-          ]
-        },
         "curvedata-pipelines-cleanup": {
           "run_flags": [
             "--refresh-all",
             "--restart"
           ]
         },
-        
+
         "clda-pipeline-cleanup": {
           "run_flags": [
             "--refresh-all",
@@ -50,7 +44,6 @@
         "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/curvedata_generic/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR",
         "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/clda/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR",
         "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/viscom_aoi_haran_xml/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR",
-        "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/atlas-copco/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR",
         "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/hob/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR",
         "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/ipn-processes-eps/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR",
         "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/tfm-automold/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR"
@@ -74,19 +67,13 @@
         }
       },
       "cleanup_jobs": {
-        "machine-pipelines-setup-cleanup": {
-          "run_flags": [
-            "--refresh-all",
-            "--restart"
-          ]
-        },
         "curvedata-pipelines-cleanup": {
           "run_flags": [
             "--refresh-all",
             "--restart"
           ]
         },
-        
+
         "clda-pipeline-cleanup": {
           "run_flags": [
             "--refresh-all",
@@ -105,7 +92,6 @@
         "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/curvedata_generic/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR",
         "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/clda/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR",
         "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/viscom_aoi_haran_xml/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR",
-        "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/atlas-copco/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR",
         "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/hob/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR",
         "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/ipn-processes-eps/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR",
         "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/tfm-automold/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR"
