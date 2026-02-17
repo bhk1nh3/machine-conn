@@ -40,6 +40,9 @@ variables:
   byox_space_name:
     description: The Databricks space name of the BYOX use case to implement the tagging policy.
     default: "machine"
+  radar_pipeline_name:
+    description: radar pipeline base name
+    default: "radar-pipeline"
 
 # These are the default workspace settings
 workspace:
