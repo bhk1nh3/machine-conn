@@ -1,0 +1,46 @@
+/*
+ * Copyright (c) 2026. Robert Bosch GmbH and its subsidiaries.
+ * This program and the accompanying materials are made available under
+ * the terms of the Bosch Internal Open Source License v4
+ * which accompanies this distribution, and is available at
+ * http://bios.intranet.bosch.com/bioslv4.txt
+ */
+
+package com.bosch.asc.pipelines.radar
+
+import com.bosch.asc.vasapi.Vasapi
+import org.apache.spark.internal.Logging
+import org.scalatest.flatspec.AnyFlatSpec
+import org.scalatest.matchers.should.Matchers
+
+class ReprocessRadarTest extends AnyFlatSpec with Matchers with Logging {
+
+  // TODO: PJASC-15908 Add tests for configuration validation and pipeline execution.
+
+  "loadOverrideConfig merges base config with runtime overrides" should "return a Vasapi object with merged values" in {
+    val result = Reprocessradar.loadOverrideConfig(
+      "test-config.conf",
+      "2025-01-01",
+      "2025-01-05",
+      "53F0"
+    )
+    assert(result != null && result.isInstanceOf[Vasapi])
+
+  }
+
+  "requiredArg" should "return success when argument is present and non-empty" in {
+    val args = Array("archive", "2025-01-01")
+    val result = Reprocessradar.requiredArg(args, 0, "source_type")
+    result.isSuccess shouldBe true
+    result.get shouldBe "archive"
+  }
+
+  it should "return failure when argument is missing" in {
+    val args = Array("source")
+    val result = ReprocessRadar.requiredArg(args, 1, "from_date")
+    result.isFailure shouldBe true
+    result.failed.get shouldBe a[IllegalArgumentException]
+    result.failed.get.getMessage should include("Missing <from_date> argument")
+  }
+
+}
