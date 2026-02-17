@@ -21,7 +21,7 @@ import scala.util.{Try, Success, Failure}
 
 /** object for MwsXml pipeline.
  */
-object ReprocessMwsXml extends Logging {
+object ReprocessRadar extends Logging {
 
   /** Extracts a required argument from the provided array.
    *
