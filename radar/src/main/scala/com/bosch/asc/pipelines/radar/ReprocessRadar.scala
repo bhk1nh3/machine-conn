@@ -120,7 +120,7 @@ object ReprocessRadar extends Logging {
 
         sapPlantId = args.lift(3).filter(_.nonEmpty).map(id => s"'$id'")
 
-        mwsConfig <- Try(
+        radarConfig <- Try(
           loadOverrideConfig(
             sourceType.configFileName,
             paramFromDate,
@@ -137,7 +137,7 @@ object ReprocessRadar extends Logging {
           s"reprocessing started for date range: $paramFromDate to $paramToDate"
         )
 
-        MwsXmlApp.run(mwsConfig)
+        RadarXmlApp.run(radarConfig)
       }
 
     reprocessRun match {
