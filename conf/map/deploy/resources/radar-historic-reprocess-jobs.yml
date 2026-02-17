@@ -46,7 +46,7 @@ resources:
           libraries:
             - jar: ../artifacts/machine-conn-pipelines*-assembly.jar
           spark_jar_task:
-            main_class_name: com.bosch.asc.pipelines.mws.ReprocessMwsXml
+            main_class_name: com.bosch.asc.pipelines.radar.ReprocessRadar
             parameters: [
               "{{job.parameters.source_type}}",
               "{{job.parameters.from_date}}",
@@ -63,7 +63,7 @@ resources:
               DATABRICKS_BUNDLE_NAME: ${bundle.name}
               DATABRICKS_BUNDLE_SUFFIX: ${var.databricks_bundle_suffix}
               DATABRICKS_GROUP_PREFIX: ${var.databricks_group_prefix}
-              DATABRICKS_PIPELINE_NAME: ${var.mws_xml_pipeline_name}
+              DATABRICKS_PIPELINE_NAME: ${var.radar_pipeline_name}
             azure_attributes:
               availability: ON_DEMAND_AZURE
             driver_node_type_id: Standard_E8d_v4
