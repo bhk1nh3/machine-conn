@@ -28,9 +28,9 @@ resources:
       max_concurrent_runs: 1
       webhook_notifications:
         on_failure:
-          - id: ${var.mws_teams_notification_channel_id}
+          - id: ${var.teams_notification_channel_id}
         on_success:
-          - id: ${var.mws_teams_notification_channel_id}
+          - id: ${var.teams_notification_channel_id}
       parameters:
         - name: source_type
           default: archive
