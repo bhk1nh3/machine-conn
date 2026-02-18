@@ -57,7 +57,7 @@ jobs:
   call-sbt-common-build:
     name: "Call SBT common build, test and publish"
     # Calling the required workflow
-    uses: bios-asc/de-shared-workflows/.github/workflows/sbt-common-build.yml@v0.4.1
+    uses: bios-asc/de-shared-workflows/.github/workflows/sbt-common-build.yml@v0.4.7
     with:
       publish_snapshot: "true"
       skip_release: ${{ github.event.action == 'closed' }}
@@ -75,7 +75,7 @@ jobs:
     # Defining it depends on another workflow
     needs: call-sbt-common-build
     # Calling out the required workflow file
-    uses: bios-asc/de-shared-workflows/.github/workflows/sbt-gh-pages.yml@v0.4.1
+    uses: bios-asc/de-shared-workflows/.github/workflows/sbt-gh-pages.yml@v0.4.7
     # Sets permissions for the workflow
     permissions:
       actions: write
