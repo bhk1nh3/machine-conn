@@ -67,7 +67,7 @@ object MachineConnUdf extends VasapiUDF with Logging {
       .orElse(findPlantBySapId(2))
       .getOrElse {
         val attempted = Seq(1, 2)
-          .flatMap(topicParts.lift)
+          .flatMap(i => topicParts.lift(i))
           .mkString("', '")
         throw new NoSuchElementException(
           s"could not find sapPlantId for topic '$topic' (tried: '$attempted') in configuration"
