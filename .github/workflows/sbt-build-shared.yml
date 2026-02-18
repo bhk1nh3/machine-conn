@@ -125,7 +125,7 @@ jobs:
       # Derive Databricks pipeline environment variables
       - name: "Derive environment variables"
         run: |
-          if [ "$GITHUB_BASE_REF" == 'develop' -a "${GITHUB_HEAD_REF:0:8}" == 'feature/' ]; then
+          if [ "$GITHUB_BASE_REF" == 'develop' -a \( "${GITHUB_HEAD_REF:0:8}" == 'feature/' -o "${GITHUB_HEAD_REF:0:7}" == 'bugfix/' \) ]; then
             printf 'DEPLOYMENT_TARGET=development\n' \
               >> "$GITHUB_ENV"
             if [ "${{ github.event.action }}" == 'closed' ]; then
