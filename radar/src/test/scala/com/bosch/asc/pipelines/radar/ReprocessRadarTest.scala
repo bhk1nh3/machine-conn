@@ -8,6 +8,7 @@
 
 package com.bosch.asc.pipelines.radar
 
+import com.bosch.asc.vasapi.Vasapi
 import org.apache.spark.internal.Logging
 import org.scalatest.flatspec.AnyFlatSpec
 import org.scalatest.matchers.should.Matchers
