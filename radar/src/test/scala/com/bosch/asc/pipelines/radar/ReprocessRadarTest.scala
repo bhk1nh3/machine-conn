@@ -8,7 +8,6 @@
 
 package com.bosch.asc.pipelines.radar
 
-import com.bosch.asc.vasapi.Vasapi
 import org.apache.spark.internal.Logging
 import org.scalatest.flatspec.AnyFlatSpec
 import org.scalatest.matchers.should.Matchers
@@ -18,7 +17,7 @@ class ReprocessRadarTest extends AnyFlatSpec with Matchers with Logging {
   // TODO: PJASC-15908 Add tests for configuration validation and pipeline execution.
 
   "loadOverrideConfig merges base config with runtime overrides" should "return a Vasapi object with merged values" in {
-    val result = Reprocessradar.loadOverrideConfig(
+    val result = ReprocessRadar.loadOverrideConfig(
       "test-config.conf",
       "2025-01-01",
       "2025-01-05",
@@ -30,7 +29,7 @@ class ReprocessRadarTest extends AnyFlatSpec with Matchers with Logging {
 
   "requiredArg" should "return success when argument is present and non-empty" in {
     val args = Array("archive", "2025-01-01")
-    val result = Reprocessradar.requiredArg(args, 0, "source_type")
+    val result = ReprocessRadar.requiredArg(args, 0, "source_type")
     result.isSuccess shouldBe true
     result.get shouldBe "archive"
   }
