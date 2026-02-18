@@ -20,20 +20,20 @@ import scala.jdk.CollectionConverters._
 import scala.util.{Try, Success, Failure}
 
 /** object for MwsXml pipeline.
- */
+  */
 object ReprocessRadar extends Logging {
 
   /** Extracts a required argument from the provided array.
-   *
-   * @param args
-   *   The array of command-line arguments.
-   * @param idx
-   *   The index of the required argument.
-   * @param name
-   *   The name of the argument (for error messages).
-   * @return
-   *   The value of the argument if present, otherwise exception is returned.
-   */
+    *
+    * @param args
+    *   The array of command-line arguments.
+    * @param idx
+    *   The index of the required argument.
+    * @param name
+    *   The name of the argument (for error messages).
+    * @return
+    *   The value of the argument if present, otherwise exception is returned.
+    */
   def requiredArg(args: Array[String], idx: Int, name: String): Try[String] =
     args
       .lift(idx)
@@ -48,28 +48,28 @@ object ReprocessRadar extends Logging {
       )
 
   /** Loads and merges pureconfig configuration
-   *
-   * This method combines a base configuration file with runtime overrides for
-   * specific parameters such as date range and SAP plant ID. The merged
-   * configuration is then parsed into a `Vasapi` object using PureConfig.
-   *
-   * @param configFileName
-   *   The name of the base configuration file to load.
-   * @param paramFromDate
-   *   The start date for the reprocessing range.
-   * @param paramToDate
-   *   The end date for the reprocessing range.
-   * @param sapPlantId
-   *   The SAP plant ID to include in the configuration.
-   * @return
-   *   A `Vasapi` object containing the merged configuration.
-   */
+    *
+    * This method combines a base configuration file with runtime overrides for
+    * specific parameters such as date range and SAP plant ID. The merged
+    * configuration is then parsed into a `Vasapi` object using PureConfig.
+    *
+    * @param configFileName
+    *   The name of the base configuration file to load.
+    * @param paramFromDate
+    *   The start date for the reprocessing range.
+    * @param paramToDate
+    *   The end date for the reprocessing range.
+    * @param sapPlantId
+    *   The SAP plant ID to include in the configuration.
+    * @return
+    *   A `Vasapi` object containing the merged configuration.
+    */
   def loadOverrideConfig(
-                          configFileName: String,
-                          paramFromDate: String,
-                          paramToDate: String,
-                          sapPlantId: String
-                        ): Vasapi = {
+      configFileName: String,
+      paramFromDate: String,
+      paramToDate: String,
+      sapPlantId: String
+  ): Vasapi = {
     val overrides = ConfigFactory.parseMap(
       Map(
         "merge.sources.params.from_date" -> paramFromDate,
@@ -83,15 +83,15 @@ object ReprocessRadar extends Logging {
   }
 
   /** main method for MwsXml pipeline.
-   *
-   * If the pipeline is run with the spark-submit command, the main method is
-   * called. If no arguments are provided, Vasapi attempts to load the default
-   * configuration file. Otherwise, vasapi attempts to load the configuration
-   * file specified in the first argument (from file, classpath or url).
-   *
-   * @param args
-   *   arguments
-   */
+    *
+    * If the pipeline is run with the spark-submit command, the main method is
+    * called. If no arguments are provided, Vasapi attempts to load the default
+    * configuration file. Otherwise, vasapi attempts to load the configuration
+    * file specified in the first argument (from file, classpath or url).
+    *
+    * @param args
+    *   arguments
+    */
   def main(args: Array[String]): Unit = {
     logInfo("starting radar reprocess application.")
 

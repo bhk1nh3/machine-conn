@@ -19,7 +19,6 @@ import org.apache.spark.internal.Logging
 object RadarXmlApp extends Logging {
   def run(radarConfig: Vasapi)(implicit spark: SparkSession): Unit = {
     logInfo("vasapi configuration loaded for mws.")
-   
 
     // vasapi generic pipeline registration
     // TODO: PJASC-12149 - accessing the sparkContext directly seems to throw an exception on Databricks
