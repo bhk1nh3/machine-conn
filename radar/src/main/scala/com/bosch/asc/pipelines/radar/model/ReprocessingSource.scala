@@ -38,7 +38,7 @@ object ReprocessingSource extends Enum[ReprocessingSource] {
   val values = findValues
   case object Archive
       extends ReprocessingSource(
-        "map-mws-xml-pipeline/historic-process.archive-source.application.conf"
+        "radar-pipeline/historic-process.archive-source.application.conf"
       ) {
 
     // For Archive source, returns the input dates as-is.
@@ -50,7 +50,7 @@ object ReprocessingSource extends Enum[ReprocessingSource] {
   }
   case object Kafka
       extends ReprocessingSource(
-        "map-mws-xml-pipeline/historic-process.kafka-source.application.conf"
+        "radar-pipeline/historic-process.kafka-source.application.conf"
       ) {
 
     /** For Kafka source, converts the input dates to UTC epoch milliseconds
