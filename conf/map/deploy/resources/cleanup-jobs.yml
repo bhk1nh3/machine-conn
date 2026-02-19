@@ -10,6 +10,62 @@
 
 resources:
   jobs:
+    machine-pipelines-cleanup-init:
+      name: Machine Data Pipeline Base Cleanup
+      description: Orchestrator job that triggers all child cleanup jobs for individual pipelines.
+      queue:
+        enabled: true
+      max_concurrent_runs: 1
+      webhook_notifications:
+        on_failure:
+          - id: ${var.teams_notification_channel_id}
+        on_success:
+          - id: ${var.teams_notification_channel_id}
+      tasks:
+        - task_key: Run_curve_data_Pipeline_Cleanup
+          description: Trigger the Curve Data pipeline cleanup job.
+          webhook_notifications:
+            on_failure:
+              - id: ${var.teams_notification_channel_id}
+            on_success:
+              - id: ${var.teams_notification_channel_id}
+          run_if: ALL_SUCCESS
+          run_job_task:
+            job_id: ${resources.jobs.curvedata-pipelines-cleanup.id}
+
+        - task_key: Run_clda_collective_machinedata_Pipeline_Cleanup
+          description: Trigger the CLDA pipeline cleanup job.
+          webhook_notifications:
+            on_failure:
+              - id: ${var.teams_notification_channel_id}
+            on_success:
+              - id: ${var.teams_notification_channel_id}
+          run_if: ALL_SUCCESS
+          run_job_task:
+            job_id: ${resources.jobs.clda-pipeline-cleanup.id}
+
+        - task_key: Run_single_processes_Pipeline_Cleanup_1
+          description: Trigger the single processes pipeline cleanup job set 1.
+          webhook_notifications:
+            on_failure:
+              - id: ${var.teams_notification_channel_id}
+            on_success:
+              - id: ${var.teams_notification_channel_id}
+          run_if: ALL_SUCCESS
+          run_job_task:
+            job_id: ${resources.jobs.singles-processes-cleanup-1.id}
+
+        - task_key: Run_single_processes_Pipeline_Cleanup_2
+          description: Trigger the single processes pipeline cleanup job set 2.
+          webhook_notifications:
+            on_failure:
+              - id: ${var.teams_notification_channel_id}
+            on_success:
+              - id: ${var.teams_notification_channel_id}
+          run_if: ALL_SUCCESS
+          run_job_task:
+            job_id: ${resources.jobs.singles-processes-cleanup-2.id}
+
     curvedata-pipelines-cleanup:
       name: Curve Data Pipeline Cleanup
       description: Remove tables, views and others related to the curve data pipeline.
@@ -23,7 +79,7 @@ resources:
           - id: ${var.teams_notification_channel_id}
       tasks:
         - task_key: Cleanup_curve_data_Generic_Pipeline_Tables
-          description: Drop all related curve data pipeline tables and views.
+          description: Drop all related curve data generic pipeline tables and views.
           libraries:
             - jar: ../artifacts/machine-conn-pipelines_*-assembly.jar
           spark_jar_task:
@@ -36,7 +92,7 @@ resources:
                 op: GREATER_THAN
                 value: 600
         - task_key: Cleanup_curve_data_OPP_Pipeline_Tables
-          description: Drop all related curve data pipeline tables and views.
+          description: Drop all related curve data OPP pipeline tables and views.
           libraries:
             - jar: ../artifacts/machine-conn-pipelines_*-assembly.jar
           spark_jar_task:
@@ -68,8 +124,6 @@ resources:
             is_single_node: true
             num_workers: 1
 
-
-
     clda-pipeline-cleanup:
       name: CLDA Data Pipeline Cleanup
       description: Remove tables, views and others related to the clda data pipelines.
@@ -83,7 +137,7 @@ resources:
           - id: ${var.teams_notification_channel_id}
       tasks:
         - task_key: Cleanup_clda_Pipeline_Tables_EnvironmentCabinet
-          description: Drop all related CLDA pipeline tables and views.
+          description: Drop all related CLDA environment cabinet pipeline tables and views.
           libraries:
             - jar: ../artifacts/machine-conn-pipelines_*-assembly.jar
           spark_jar_task:
@@ -97,7 +151,7 @@ resources:
                 op: GREATER_THAN
                 value: 600
         - task_key: Cleanup_clda_Pipeline_Tables_PlcEnergydata
-          description: Drop all related CLDA pipeline tables and views.
+          description: Drop all related CLDA plc energydata pipeline tables and views.
           libraries:
             - jar: ../artifacts/machine-conn-pipelines_*-assembly.jar
           spark_jar_task:
@@ -110,7 +164,7 @@ resources:
                 op: GREATER_THAN
                 value: 600
         - task_key: Cleanup_clda_Pipeline_Tables_XtsCycletime
-          description: Drop all related CLDA pipeline tables and views.
+          description: Drop all related CLDA xts cycletime pipeline tables and views.
           libraries:
             - jar: ../artifacts/machine-conn-pipelines_*-assembly.jar
           spark_jar_task:
@@ -123,7 +177,7 @@ resources:
                 op: GREATER_THAN
                 value: 600
         - task_key: Cleanup_clda_Pipeline_Tables_TwaDiscreteValues
-          description: Drop all related CLDA pipeline tables and views.
+          description: Drop all related CLDA twa discrete values pipeline tables and views.
           libraries:
             - jar: ../artifacts/machine-conn-pipelines_*-assembly.jar
           spark_jar_task:
@@ -137,7 +191,7 @@ resources:
                 op: GREATER_THAN
                 value: 600
         - task_key: Cleanup_clda_Pipeline_Tables_AdtDiscreteValues
-          description: Drop all related CLDA pipeline tables and views.
+          description: Drop all related CLDA adt discrete values pipeline tables and views.
           libraries:
             - jar: ../artifacts/machine-conn-pipelines_*-assembly.jar
           spark_jar_task:
@@ -151,7 +205,7 @@ resources:
                 op: GREATER_THAN
                 value: 600
         - task_key: Cleanup_clda_Pipeline_Tables_SmpDiscreteValues
-          description: Drop all related CLDA pipeline tables and views.
+          description: Drop all related CLDA smp discrete values pipeline tables and views.
           libraries:
             - jar: ../artifacts/machine-conn-pipelines_*-assembly.jar
           spark_jar_task:
@@ -184,9 +238,80 @@ resources:
             is_single_node: true
             num_workers: 1
 
-    singles-processes-cleanup:
-      name: Signle IPN Processes Data Pipeline Cleanup
-      description: Remove tables, views and others related to the single Process data pipelines.
+    singles-processes-cleanup-1:
+      name: Single IPN Processes Data Pipeline Cleanup Set 1
+      description: Remove tables, views and others related to HOB, TFM Automold and Viscom AOI Haran XML pipelines.
+      queue:
+        enabled: true
+      max_concurrent_runs: 1
+      webhook_notifications:
+        on_failure:
+          - id: ${var.teams_notification_channel_id}
+        on_success:
+          - id: ${var.teams_notification_channel_id}
+      tasks:
+        - task_key: Cleanup_hob_Pipeline_Tables
+          description: Drop all related HOB pipeline tables and views.
+          libraries:
+            - jar: ../artifacts/machine-conn-pipelines_*-assembly.jar
+          spark_jar_task:
+            main_class_name: com.bosch.asc.pipelines.hob.HybridOpticalBonding
+            parameters: [map-hob/cleanup.tables.application.conf]
+          job_cluster_key: dbw-jc-dbr-16-4lts-sn
+          health:
+            rules:
+              - metric: RUN_DURATION_SECONDS
+                op: GREATER_THAN
+                value: 600
+        - task_key: Cleanup_tfm_automold_Pipeline_Tables
+          description: Drop all related TFM Automold pipeline tables and views.
+          libraries:
+            - jar: ../artifacts/machine-conn-pipelines_*-assembly.jar
+          spark_jar_task:
+            main_class_name: com.bosch.asc.pipelines.tfm.Automold
+            parameters: [map-tfm-automold/cleanup.tables.application.conf]
+          job_cluster_key: dbw-jc-dbr-16-4lts-sn
+          health:
+            rules:
+              - metric: RUN_DURATION_SECONDS
+                op: GREATER_THAN
+                value: 600
+        - task_key: Cleanup_viscom_aoi_haran_xml_Pipeline_Tables
+          description: Drop all related Viscom AOI HARAN XML pipeline tables and views.
+          libraries:
+            - jar: ../artifacts/machine-conn-pipelines_*-assembly.jar
+          spark_jar_task:
+            main_class_name: com.bosch.asc.pipelines.viscomaoiharan.ViscomAoiHaranXml
+            parameters: [map-viscom-aoi-haran-xml/cleanup.tables.application.conf]
+          job_cluster_key: dbw-jc-dbr-16-4lts-sn
+          health:
+            rules:
+              - metric: RUN_DURATION_SECONDS
+                op: GREATER_THAN
+                value: 600
+      job_clusters:
+        - job_cluster_key: dbw-jc-dbr-16-4lts-sn
+          new_cluster:
+            spark_version: 16.4.x-scala2.13
+            spark_env_vars:
+              DATABRICKS_CATALOG_NAME: ${var.DATABRICKS_CATALOG_NAME}
+              DATABRICKS_BUNDLE_NAME: ${bundle.name}
+              DATABRICKS_BUNDLE_SUFFIX: ${var.databricks_bundle_suffix}
+              DATABRICKS_GROUP_PREFIX: ${var.databricks_group_prefix}
+            azure_attributes:
+              availability: ON_DEMAND_AZURE
+            node_type_id: Standard_D4d_v4
+            runtime_engine: STANDARD
+            enable_elastic_disk: true
+            kind: CLASSIC_PREVIEW
+            data_security_mode: DATA_SECURITY_MODE_DEDICATED
+            single_user_name: ${workspace.current_user.userName}
+            is_single_node: true
+            num_workers: 1
+
+    singles-processes-cleanup-2:
+      name: Single IPN Processes Data Pipeline Cleanup Set 2
+      description: Remove tables, views and others related to the EPS LbwVision pipeline.
       queue:
         enabled: true
       max_concurrent_runs: 1
@@ -203,45 +328,6 @@ resources:
           spark_jar_task:
             main_class_name: com.bosch.asc.pipelines.ipn_processes_eps.LbwVisionDbc
             parameters: [map-lbw-vision-dbc/cleanup.tables.application.conf]
-          job_cluster_key: dbw-jc-dbr-16-4lts-sn
-          health:
-            rules:
-              - metric: RUN_DURATION_SECONDS
-                op: GREATER_THAN
-                value: 600
-        - task_key: Cleanup_hob_Pipeline_Tables
-          description: Drop all related HOB pipeline tables and views.
-          libraries:
-            - jar: ../artifacts/machine-conn-pipelines_*-assembly.jar
-          spark_jar_task:
-            main_class_name: com.bosch.asc.pipelines.hob.HybridOpticalBonding
-            parameters: [map-hob/cleanup.tables.application.conf]
-          job_cluster_key: dbw-jc-dbr-16-4lts-sn
-          health:
-            rules:
-              - metric: RUN_DURATION_SECONDS
-                op: GREATER_THAN
-                value: 600
-        - task_key: Cleanup_tfm_autmold_Pipeline_Tables
-          description: Drop all related TFM Automold pipeline tables and views.
-          libraries:
-            - jar: ../artifacts/machine-conn-pipelines_*-assembly.jar
-          spark_jar_task:
-            main_class_name: com.bosch.asc.pipelines.tfm.Automold
-            parameters: [ map-tfm-automold/cleanup.tables.application.conf ]
-          job_cluster_key: dbw-jc-dbr-16-4lts-sn
-          health:
-            rules:
-              - metric: RUN_DURATION_SECONDS
-                op: GREATER_THAN
-                value: 600
-        - task_key: Cleanup_viscom_aoi_haran_xml_Pipeline_Tables
-          description: Drop all related Viscom AOI HARAN XML pipeline tables and views.
-          libraries:
-            - jar: ../artifacts/machine-conn-pipelines_*-assembly.jar
-          spark_jar_task:
-            main_class_name: com.bosch.asc.pipelines.viscomaoiharan.ViscomAoiHaranXml
-            parameters: [ map-viscom-aoi-haran-xml/cleanup.tables.application.conf ]
           job_cluster_key: dbw-jc-dbr-16-4lts-sn
           health:
             rules:

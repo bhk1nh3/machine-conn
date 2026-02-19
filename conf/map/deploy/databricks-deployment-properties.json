@@ -7,7 +7,7 @@
           {
             "environment": "dbw-me-bmlp-emea-d4s-d"
           }
-          ]
+        ]
       },
       "process_jobs": {
         "machine-pipelines-setup-init": {
@@ -19,20 +19,7 @@
         }
       },
       "cleanup_jobs": {
-        "curvedata-pipelines-cleanup": {
-          "run_flags": [
-            "--refresh-all",
-            "--restart"
-          ]
-        },
-
-        "clda-pipeline-cleanup": {
-          "run_flags": [
-            "--refresh-all",
-            "--restart"
-          ]
-        },
-        "singles-processes-cleanup": {
+        "machine-pipelines-cleanup-init": {
           "run_flags": [
             "--refresh-all",
             "--restart"
@@ -42,7 +29,12 @@
       "cleanup_volume_paths": [
         "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/curvedata_opp/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR",
         "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/curvedata_generic/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR",
-        "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/clda/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR",
+        "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/clda/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR/checkpoints/environment_cabinet_$BUNDLE_VAR_DATABRICKS_BUNDLE_SUFFIX",
+        "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/clda/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR/checkpoints/plc_energydata_$BUNDLE_VAR_DATABRICKS_BUNDLE_SUFFIX",
+        "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/clda/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR/checkpoints/xts_cycletime_$BUNDLE_VAR_DATABRICKS_BUNDLE_SUFFIX",
+        "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/clda/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR/checkpoints/twa_discrete_values_$BUNDLE_VAR_DATABRICKS_BUNDLE_SUFFIX",
+        "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/clda/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR/checkpoints/adt_discrete_values_$BUNDLE_VAR_DATABRICKS_BUNDLE_SUFFIX",
+        "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/clda/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR/checkpoints/smp_discrete_values_$BUNDLE_VAR_DATABRICKS_BUNDLE_SUFFIX",
         "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/viscom_aoi_haran_xml/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR",
         "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/hob/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR",
         "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/ipn-processes-eps/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR",
@@ -67,20 +59,7 @@
         }
       },
       "cleanup_jobs": {
-        "curvedata-pipelines-cleanup": {
-          "run_flags": [
-            "--refresh-all",
-            "--restart"
-          ]
-        },
-
-        "clda-pipeline-cleanup": {
-          "run_flags": [
-            "--refresh-all",
-            "--restart"
-          ]
-        },
-        "singles-processes-cleanup": {
+        "machine-pipelines-cleanup-init": {
           "run_flags": [
             "--refresh-all",
             "--restart"
@@ -90,7 +69,12 @@
       "cleanup_volume_paths": [
         "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/curvedata_opp/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR",
         "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/curvedata_generic/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR",
-        "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/clda/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR",
+        "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/clda/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR/checkpoints/environment_cabinet_$BUNDLE_VAR_DATABRICKS_BUNDLE_SUFFIX",
+        "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/clda/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR/checkpoints/plc_energydata_$BUNDLE_VAR_DATABRICKS_BUNDLE_SUFFIX",
+        "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/clda/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR/checkpoints/xts_cycletime_$BUNDLE_VAR_DATABRICKS_BUNDLE_SUFFIX",
+        "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/clda/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR/checkpoints/twa_discrete_values_$BUNDLE_VAR_DATABRICKS_BUNDLE_SUFFIX",
+        "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/clda/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR/checkpoints/adt_discrete_values_$BUNDLE_VAR_DATABRICKS_BUNDLE_SUFFIX",
+        "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/clda/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR/checkpoints/smp_discrete_values_$BUNDLE_VAR_DATABRICKS_BUNDLE_SUFFIX",
         "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/viscom_aoi_haran_xml/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR",
         "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/hob/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR",
         "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/ipn-processes-eps/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR",
