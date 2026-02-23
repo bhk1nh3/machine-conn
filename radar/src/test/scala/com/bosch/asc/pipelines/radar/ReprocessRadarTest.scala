@@ -12,11 +12,20 @@ import com.bosch.asc.vasapi.Vasapi
 import org.apache.spark.internal.Logging
 import org.scalatest.flatspec.AnyFlatSpec
 import org.scalatest.matchers.should.Matchers
+import com.bosch.asc.vasapi.testing.VasapiSparkSessionHelper
+import org.apache.spark.sql.SparkSession
+import org.scalatest.{BeforeAndAfter, BeforeAndAfterAll}
 
-class ReprocessRadarTest extends AnyFlatSpec with Matchers with Logging {
+class ReprocessRadarTest
+    extends AnyFlatSpec
+    with Matchers
+    with VasapiSparkSessionHelper
+    with BeforeAndAfter
+    with BeforeAndAfterAll
+    with Logging {
 
   // use shared VasapiSparkSessionHelper setup
-  override implicit lazy val spark: SparkSession = vasapiTestSpark
+  implicit lazy val spark: SparkSession = vasapiTestSpark
 
   /** clean up to guarantee idempotent test runs register db and udfs, so that
     * pipeline validation succeeds
@@ -24,8 +33,6 @@ class ReprocessRadarTest extends AnyFlatSpec with Matchers with Logging {
   override def beforeAll(): Unit = {
     setupTestSparkSession()
     dropAllTablesAndViews()
-
-    MachineConnUdf.register()
   }
 
   /** clean up after all tests
