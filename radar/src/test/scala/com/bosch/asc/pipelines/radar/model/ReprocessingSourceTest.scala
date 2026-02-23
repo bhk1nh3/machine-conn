@@ -26,5 +26,4 @@ class ReprocessingSourceTest extends AnyFlatSpec with Matchers {
     ReprocessingSource.Archive.configFileName shouldBe "map-radar-pipeline/historic-process.archive-source.application.conf"
   }
 
-
 }
