@@ -19,6 +19,7 @@ on:
     branches:
       - main
     paths:
+      - '.github/workflows/**'
       - "project/**"
       - "conf/**"
       - "base-pipeline/src/main/**"
@@ -38,6 +39,7 @@ on:
       - develop
       - main
     paths:
+      - '.github/workflows/**'
       - "project/**"
       - "conf/**"
       - "base-pipeline/src/main/**"
@@ -123,14 +125,14 @@ jobs:
       # Derive Databricks pipeline environment variables
       - name: "Derive environment variables"
         run: |
-          if [ "$GITHUB_BASE_REF" == 'develop' -a "${GITHUB_HEAD_REF:0:8}" == 'feature/' ]; then
+          if [[ "$GITHUB_BASE_REF" == "develop" && ( "$GITHUB_HEAD_REF" == feature/* || "$GITHUB_HEAD_REF" == bugfix/* ) ]]; then
             printf 'DEPLOYMENT_TARGET=development\n' \
               >> "$GITHUB_ENV"
             if [ "${{ github.event.action }}" == 'closed' ]; then
               printf 'CLEANUP_DEPLOYMENT=true\n' \
                 >> "$GITHUB_ENV"
             fi
-          elif [ "$GITHUB_BASE_REF" == 'main' -a "${GITHUB_HEAD_REF:0:8}" == 'release/' ]; then
+          elif [[ "$GITHUB_BASE_REF" == "main" && ("$GITHUB_HEAD_REF" == release/* || "$GITHUB_HEAD_REF" == hotfix/* ) ]]; then
             printf 'DEPLOYMENT_TARGET=quality-assurance\n' \
               >> "$GITHUB_ENV"
             if [ "${{ github.event.action }}" == 'closed' ]; then
