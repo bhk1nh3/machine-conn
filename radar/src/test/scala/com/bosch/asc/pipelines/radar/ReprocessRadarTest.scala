@@ -15,6 +15,26 @@ import org.scalatest.matchers.should.Matchers
 
 class ReprocessRadarTest extends AnyFlatSpec with Matchers with Logging {
 
+  // use shared VasapiSparkSessionHelper setup
+  override implicit lazy val spark: SparkSession = vasapiTestSpark
+
+  /** clean up to guarantee idempotent test runs register db and udfs, so that
+    * pipeline validation succeeds
+    */
+  override def beforeAll(): Unit = {
+    setupTestSparkSession()
+    dropAllTablesAndViews()
+
+    MachineConnUdf.register()
+  }
+
+  /** clean up after all tests
+    */
+  override def afterAll(): Unit = {
+    localDirCleanup()
+    cleanUpSparkSession()
+  }
+
   // TODO: PJASC-15908 Add tests for configuration validation and pipeline execution.
 
   "loadOverrideConfig merges base config with runtime overrides" should "return a Vasapi object with merged values" in {
