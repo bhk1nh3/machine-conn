@@ -8,32 +8,16 @@
 
 package com.bosch.asc.pipelines.radar
 
-import com.bosch.asc.vasapi.{Pipeline, Vasapi}
-import org.apache.spark.sql.SparkSession
-import org.apache.spark.internal.Logging
+import com.bosch.asc.pipelines.machineconn.BasePipeline
 
-/** This contains shared code for Radar and Radar Historic reprocessing
-  * pipelines. This object initializes UDFs, registers queries, and manages
-  * Spark streaming lifecycle using the provided Vasapi configuration.
-  */
-object RadarXmlApp extends Logging {
-  def run(radarConfig: Vasapi)(implicit spark: SparkSession): Unit = {
-    logInfo("vasapi configuration loaded for radar.")
+object RadarXmlApp extends BasePipeline {
 
-    // vasapi generic pipeline registration
-    // TODO: PJASC-12149 - accessing the sparkContext directly seems to throw an exception on Databricks
-    // Pipeline.addContextInfoToLogs()
-    Pipeline.runVasapiInits(radarConfig)
-    Pipeline.registerUDFs(radarConfig)
-    Pipeline.registerQueries(radarConfig.queries)
-
-    logInfo("vasapi configuration for mws processed. streams started.")
-
-    if (spark.streams.active.nonEmpty) {
-      spark.streams.awaitAnyTermination()
-    }
-
-    logInfo("Radar shutting down because at least one stream stopped.")
+  /** Main method for the Pipeline.
+    *
+    * @param args
+    *   command line arguments
+    */
+  def main(args: Array[String]): Unit = {
+    run(args.headOption)
   }
-
 }
