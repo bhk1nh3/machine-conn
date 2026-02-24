@@ -44,9 +44,9 @@ object ReprocessRadar extends BasePipeline {
         "merge.sources.params.sap_plant_id" -> sapPlantId
       ).asJava
     )
-    val base = ConfigFactory.parseResources(configFileName)
-    val merged = overrides.withFallback(base).resolve()
-    ConfigSource.fromConfig(merged).loadOrThrow[Vasapi]
+    val baseConfig = ConfigFactory.parseResources(configFileName)
+    val mergedConfig = overrides.withFallback(baseConfig).resolve()
+    ConfigSource.fromConfig(mergedConfig).loadOrThrow[Vasapi]
   }
 
   /** Override the standard run method. Instead of a String locator, we pass the
