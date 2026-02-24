@@ -54,7 +54,8 @@ object ReprocessRadar extends BasePipeline {
     */
   def runReprocess(machineConfig: Vasapi): Unit = {
     logInfo("Starting reprocess execution with overridden config")
-
+    
+    Pipeline.registerUDFs(machineConfig)
     Pipeline.registerQueries(machineConfig.queries)
 
     logInfo("Reprocess configuration processed. Awaiting termination.")
