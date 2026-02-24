@@ -54,6 +54,7 @@ lazy val core = (project in file("."))
     ,hybridOpticalBonding
     ,curvedataOpp
     ,tfmAutomold
+    ,radar
   )
   .aggregate(
     basePipeline
@@ -69,6 +70,7 @@ lazy val core = (project in file("."))
     ,hybridOpticalBonding
     ,curvedataOpp
     ,tfmAutomold
+    ,radar
   )
 
 
@@ -247,3 +249,17 @@ lazy val tfmAutomold = (project in file("tfm-automold"))
   .dependsOn(
     basePipeline
   )
+
+lazy val radar = (project in file("radar"))
+  .settings(
+    name := "radar-pipeline",
+    publishArtifact := false,
+    assembly / mainClass := Some(s"$organization.tfm.Automold"),
+    buildSettings,
+    pipelineSettings,
+    packageSettings
+  )
+  .dependsOn(
+    basePipeline
+  )
+
