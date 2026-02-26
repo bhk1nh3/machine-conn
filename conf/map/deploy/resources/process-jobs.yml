@@ -9,6 +9,9 @@ resources:
     machine-pipelines-setup-init:
       name: Machine Data Pipeline Base Setup
       description: Contain task for triggering streaming app of individual pipeline.
+      tags:
+        pipeline_name: ${var.machine_pipeline_name}
+        pipeline_type: setup
       queue:
         enabled: true
       max_concurrent_runs: 1
@@ -92,6 +95,9 @@ resources:
     clda-collective-machinedata-pipeline-stream:
       name: CLDA Machinedata Pipeline Stream
       description: Streaming pipeline processing CLDA machine data.
+      tags:
+        pipeline_name: ${var.clda_pipeline_name}
+        pipeline_type: stream
       queue:
         enabled: true
       max_concurrent_runs: 1
@@ -235,6 +241,9 @@ resources:
     curvedata-pipeline-streams:
       name: Curve Data Generic and OPP Pipeline Streams
       description: Streaming Curve Data pipelines processing data from landing to raw layers.
+      tags:
+        pipeline_name: ${var.curvedata_pipeline_name}
+        pipeline_type: stream
       queue:
         enabled: true
       max_concurrent_runs: 1
@@ -299,6 +308,9 @@ resources:
     single-processes-pipeline-stream-1:
       name: Single Processes Pipeline Stream Set 1
       description: Streaming pipelines processing data for processes in IPN from landing to raw layers.
+      tags:
+        pipeline_name: ${var.processes_asis_pipeline_name}
+        pipeline_type: stream
       queue:
         enabled: true
       max_concurrent_runs: 1
@@ -382,6 +394,9 @@ resources:
     single-processes-pipeline-stream-2:
       name: Single Processes Pipeline Stream Set 2
       description: Streaming pipelines processing data for processes in IPN from landing to raw layers.
+      tags:
+        pipeline_name: ${var.processes_anp_pipeline_name}
+        pipeline_type: stream
       queue:
         enabled: true
       max_concurrent_runs: 1
@@ -430,6 +445,9 @@ resources:
     viscom-aoi-haran-xml-events-batch:
       name: Viscom AOI HARAN XML Events Batch
       description: Periodic batch job generating joined Viscom AOI HARAN events.
+      tags:
+        pipeline_name: ${var.aoi_haran_pipeline_name}
+        pipeline_type: stream
       queue:
         enabled: true
       max_concurrent_runs: 1
