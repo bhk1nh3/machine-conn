@@ -8,33 +8,11 @@ resources:
   jobs:
     machine-pipelines-setup-init:
       name: Machine Data Pipeline Base Setup
-      description: Initial setup of common functions for the Machine Data pipelines.
+      description: Contain task for triggering streaming app of individual pipeline.
       queue:
         enabled: true
       max_concurrent_runs: 1
       tasks:
-        - task_key: Configure_Machine_Data_Pipeline_Functions
-          description: Configure Machine Data Pipeline Functions
-          webhook_notifications:
-            on_failure:
-              - id: ${var.teams_notification_channel_id}
-            on_success:
-              - id: ${var.teams_notification_channel_id}
-          max_retries: -1
-          min_retry_interval_millis: 60000
-          retry_on_timeout: false
-          libraries:
-            - jar: ../artifacts/machine-conn-pipelines*-assembly.jar
-          spark_jar_task:
-            main_class_name: com.bosch.asc.pipelines.machineconn.PipelineSetup
-            parameters: [map-setup-init/init.functions.application.conf]
-          job_cluster_key: dbw-jc-dbr-16-4lts-sn
-          health:
-            rules:
-              - metric: RUN_DURATION_SECONDS
-                op: GREATER_THAN
-                value: 300
-
         - task_key: Run_curve_data_Pipeline_Streams
           description: Start the Curve Data streaming pipelines.
           webhook_notifications:
@@ -45,8 +23,6 @@ resources:
           max_retries: -1
           min_retry_interval_millis: 60000
           retry_on_timeout: false
-          depends_on:
-            - task_key: Configure_Machine_Data_Pipeline_Functions
           run_if: ALL_SUCCESS
           run_job_task:
             job_id: ${resources.jobs.curvedata-pipeline-streams.id}
@@ -61,14 +37,12 @@ resources:
           max_retries: -1
           min_retry_interval_millis: 60000
           retry_on_timeout: false
-          depends_on:
-            - task_key: Configure_Machine_Data_Pipeline_Functions
           run_if: ALL_SUCCESS
           run_job_task:
             job_id: ${resources.jobs.clda-collective-machinedata-pipeline-stream.id}
 
-        - task_key: Run_single_processes_Pipeline_Stream
-          description: Start the EPS ipn_processes streaming pipeline.
+        - task_key: Run_single_processes_Pipeline_Stream_1
+          description: Start the EPS ipn_processes streaming pipeline set 1.
           webhook_notifications:
             on_failure:
               - id: ${var.teams_notification_channel_id}
@@ -77,11 +51,23 @@ resources:
           max_retries: -1
           min_retry_interval_millis: 60000
           retry_on_timeout: false
-          depends_on:
-            - task_key: Configure_Machine_Data_Pipeline_Functions
           run_if: ALL_SUCCESS
           run_job_task:
-            job_id: ${resources.jobs.single-processes-pipeline-stream.id}
+            job_id: ${resources.jobs.single-processes-pipeline-stream-1.id}
+
+        - task_key: Run_single_processes_Pipeline_Stream_2
+          description: Start the EPS ipn_processes streaming pipeline set 2.
+          webhook_notifications:
+            on_failure:
+              - id: ${var.teams_notification_channel_id}
+            on_success:
+              - id: ${var.teams_notification_channel_id}
+          max_retries: -1
+          min_retry_interval_millis: 60000
+          retry_on_timeout: false
+          run_if: ALL_SUCCESS
+          run_job_task:
+            job_id: ${resources.jobs.single-processes-pipeline-stream-2.id}
 
       job_clusters:
         - job_cluster_key: dbw-jc-dbr-16-4lts-sn
@@ -234,8 +220,8 @@ resources:
               DATABRICKS_GROUP_PREFIX: ${var.databricks_group_prefix}
             azure_attributes:
               availability: ON_DEMAND_AZURE
-            driver_node_type_id: Standard_E4d_v4
-            node_type_id: Standard_E4d_v4
+            driver_node_type_id: Standard_E8d_v4
+            node_type_id: Standard_E8d_v4
             runtime_engine: STANDARD
             enable_elastic_disk: true
             kind: CLASSIC_PREVIEW
@@ -244,7 +230,7 @@ resources:
             num_workers: 2
             autoscale:
               min_workers: 0
-              max_workers: 4
+              max_workers: 2
 
     curvedata-pipeline-streams:
       name: Curve Data Generic and OPP Pipeline Streams
@@ -298,8 +284,8 @@ resources:
               DATABRICKS_GROUP_PREFIX: ${var.databricks_group_prefix}
             azure_attributes:
               availability: ON_DEMAND_AZURE
-            driver_node_type_id: Standard_E4d_v4
-            node_type_id: Standard_E4d_v4
+            driver_node_type_id: Standard_E8d_v4
+            node_type_id: Standard_E8d_v4
             runtime_engine: STANDARD
             enable_elastic_disk: true
             kind: CLASSIC_PREVIEW
@@ -308,33 +294,15 @@ resources:
             num_workers: 2
             autoscale:
               min_workers: 0
-              max_workers: 4
+              max_workers: 2
 
-    single-processes-pipeline-stream:
-      name: Single Processes Pipeline Stream
+    single-processes-pipeline-stream-1:
+      name: Single Processes Pipeline Stream Set 1
       description: Streaming pipelines processing data for processes in IPN from landing to raw layers.
       queue:
         enabled: true
       max_concurrent_runs: 1
       tasks:
-        - task_key: EPS_lbw_vision
-          description: Streaming pipeline processing EPS lbw_vison_dbc data from landing topics to the tables in the raw layers.
-          webhook_notifications:
-            on_failure:
-              - id: ${var.teams_notification_channel_id}
-            on_success:
-              - id:
-                  ${var.teams_notification_channel_id}
-          max_retries: -1
-          min_retry_interval_millis: 60000
-          retry_on_timeout: false
-          libraries:
-            - jar: ../artifacts/machine-conn-pipelines*-assembly.jar
-          spark_jar_task:
-            main_class_name: com.bosch.asc.pipelines.ipn_processes_eps.LbwVisionDbc
-            parameters: [map-lbw-vision-dbc/process.tables.application.conf]
-          job_cluster_key: dbw-jc-dbr-16-4lts-xs
-          timeout_seconds: ${var.databricks_task_timeout}
         - task_key: Hybrid_Optical_Bonding_Pipeline_Stream
           description: Streaming pipeline hob from landing topics to the tables.
           webhook_notifications:
@@ -350,23 +318,6 @@ resources:
           spark_jar_task:
             main_class_name: com.bosch.asc.pipelines.hob.HybridOpticalBonding
             parameters: [map-hob/process.tables.application.conf]
-          job_cluster_key: dbw-jc-dbr-16-4lts-xs
-          timeout_seconds: ${var.databricks_task_timeout}
-        - task_key: Atlas_Copco_Tightening_Pipeline_Stream
-          description: Streaming pipeline tightening from landing topics to the tables
-          webhook_notifications:
-            on_failure:
-              - id: ${var.teams_notification_channel_id}
-            on_success:
-              - id: ${var.teams_notification_channel_id}
-          max_retries: -1
-          min_retry_interval_millis: 60000
-          retry_on_timeout: false
-          libraries:
-            - jar: ../artifacts/machine-conn-pipelines*-assembly.jar
-          spark_jar_task:
-            main_class_name: com.bosch.asc.pipelines.tightening.AtlasCopco
-            parameters: ["map-atlas-copco/process.tables.application.conf"]
           job_cluster_key: dbw-jc-dbr-16-4lts-xs
           timeout_seconds: ${var.databricks_task_timeout}
         - task_key: TFM_Automold_Pipeline_Stream
@@ -416,8 +367,8 @@ resources:
               DATABRICKS_GROUP_PREFIX: ${var.databricks_group_prefix}
             azure_attributes:
               availability: ON_DEMAND_AZURE
-            driver_node_type_id: Standard_E4d_v4
-            node_type_id: Standard_E4d_v4
+            driver_node_type_id: Standard_E8d_v4
+            node_type_id: Standard_E8d_v4
             runtime_engine: STANDARD
             enable_elastic_disk: true
             kind: CLASSIC_PREVIEW
@@ -426,7 +377,55 @@ resources:
             num_workers: 2
             autoscale:
               min_workers: 0
-              max_workers: 4
+              max_workers: 2
+
+    single-processes-pipeline-stream-2:
+      name: Single Processes Pipeline Stream Set 2
+      description: Streaming pipelines processing data for processes in IPN from landing to raw layers.
+      queue:
+        enabled: true
+      max_concurrent_runs: 1
+      tasks:
+        - task_key: EPS_lbw_vision
+          description: Streaming pipeline processing EPS lbw_vison_dbc data from landing topics to the tables in the raw layers.
+          webhook_notifications:
+            on_failure:
+              - id: ${var.teams_notification_channel_id}
+            on_success:
+              - id:
+                  ${var.teams_notification_channel_id}
+          max_retries: -1
+          min_retry_interval_millis: 60000
+          retry_on_timeout: false
+          libraries:
+            - jar: ../artifacts/machine-conn-pipelines*-assembly.jar
+          spark_jar_task:
+            main_class_name: com.bosch.asc.pipelines.ipn_processes_eps.LbwVisionDbc
+            parameters: [ map-lbw-vision-dbc/process.tables.application.conf ]
+          job_cluster_key: dbw-jc-dbr-16-4lts-xs
+          timeout_seconds: ${var.databricks_task_timeout}
+      job_clusters:
+        - job_cluster_key: dbw-jc-dbr-16-4lts-xs
+          new_cluster:
+            spark_version: 16.4.x-scala2.13
+            spark_env_vars:
+              DATABRICKS_CATALOG_NAME: ${var.DATABRICKS_CATALOG_NAME}
+              DATABRICKS_BUNDLE_NAME: ${bundle.name}
+              DATABRICKS_BUNDLE_SUFFIX: ${var.databricks_bundle_suffix}
+              DATABRICKS_GROUP_PREFIX: ${var.databricks_group_prefix}
+            azure_attributes:
+              availability: ON_DEMAND_AZURE
+            driver_node_type_id: Standard_E8d_v4
+            node_type_id: Standard_E8d_v4
+            runtime_engine: STANDARD
+            enable_elastic_disk: true
+            kind: CLASSIC_PREVIEW
+            data_security_mode: DATA_SECURITY_MODE_DEDICATED
+            single_user_name: ${workspace.current_user.userName}
+            num_workers: 2
+            autoscale:
+              min_workers: 0
+              max_workers: 2
 
     viscom-aoi-haran-xml-events-batch:
       name: Viscom AOI HARAN XML Events Batch

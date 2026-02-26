@@ -19,16 +19,16 @@ on:
     branches:
       - main
     paths:
+      - '.github/workflows/**'
       - "project/**"
       - "conf/**"
       - "base-pipeline/src/main/**"
-      - "setup-init/**"
       - "curvedata-generic/**"
       - "clda/**"
       - "ipn_processes_eps/**"
       - "hybrid-optical-bonding/**"
-      - 'atlas-copco/**'
       - "curvedata-opp/**"
+      - "viscom-aoi-haran-xml/**"
   pull_request:
     types:
       - opened
@@ -39,16 +39,16 @@ on:
       - develop
       - main
     paths:
+      - '.github/workflows/**'
       - "project/**"
       - "conf/**"
       - "base-pipeline/src/main/**"
-      - "setup-init/**"
       - "curvedata-generic/**"
       - "clda/**"
       - "ipn_processes_eps/**"
       - "hybrid-optical-bonding/**"
-      - 'atlas-copco/**'
       - "curvedata-opp/**"
+      - "viscom-aoi-haran-xml/**"
 
 # Multiple jobs are executed in parallel per default
 jobs:
@@ -132,7 +132,7 @@ jobs:
               printf 'CLEANUP_DEPLOYMENT=true\n' \
                 >> "$GITHUB_ENV"
             fi
-          elif [ "$GITHUB_BASE_REF" == 'main' -a "${GITHUB_HEAD_REF:0:8}" == 'release/' ]; then
+          elif [[ "$GITHUB_BASE_REF" == "main" && ("$GITHUB_HEAD_REF" == release/* || "$GITHUB_HEAD_REF" == hotfix/* ) ]]; then
             printf 'DEPLOYMENT_TARGET=quality-assurance\n' \
               >> "$GITHUB_ENV"
             if [ "${{ github.event.action }}" == 'closed' ]; then

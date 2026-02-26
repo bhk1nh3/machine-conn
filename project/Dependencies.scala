@@ -22,7 +22,8 @@ object Dependencies {
 
   val coreDependencies: Seq[ModuleID] = Seq(
     "com.bosch.asc" %% "vasapi" % "2.3.0",
-    "org.apache.spark" %% "spark-sql" % sparkVersion % Provided
+    "org.apache.spark" %% "spark-sql" % sparkVersion % Provided,
+    "com.beachape" %% "enumeratum" % "1.7.0"
   )
 
   val fixedDependencies: Seq[ModuleID] = Seq(
