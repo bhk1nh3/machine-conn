@@ -43,6 +43,24 @@ variables:
   radar_pipeline_name:
     description: radar pipeline base name
     default: "radar-pipeline"
+  machine_pipeline_name:
+    description: Machine base setup pipeline base name
+    default: "machine-setup-pipeline"
+  cld_pipeline_name:
+    description: clada pipeline base name
+    default: "clda-pipeline"
+  curvedata_pipeline_name:
+    description: curvedata pipeline base name
+    default: "curvedata-pipeline"
+  processes_anp_pipeline_name:
+    description: processes group1 pipeline base name
+    default: "processes-anp-pipeline"
+  processes_asis_pipeline_name:
+    description: processes group2 pipeline base name
+    default: "processes-asis-pipeline"
+  aoi_haran_pipeline_name:
+    description: processes group2 pipeline base name
+    default: "aoi-haran-pipeline"
 
 # These are the default workspace settings
 workspace:
