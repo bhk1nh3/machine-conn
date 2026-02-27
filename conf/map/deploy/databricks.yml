@@ -59,8 +59,8 @@ variables:
     description: processes group2 pipeline base name
     default: "processes-asis-pipeline"
   aoi_haran_pipeline_name:
-    description: processes group2 pipeline base name
-    default: "aoi-haran-pipeline"
+    description: aoi haran batch pipeline base name
+    default: "aoi-haran-batch-pipeline"
 
 # These are the default workspace settings
 workspace:
