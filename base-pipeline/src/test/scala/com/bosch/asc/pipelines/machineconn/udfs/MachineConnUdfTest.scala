@@ -18,10 +18,10 @@ class MachineConnUdfTest extends AnyFlatSpec with Matchers {
     info(s"topic   : '$topic'")
     result match {
       case Some(id) => info(s"result  : Some(\"$id\")")
-      case None     => info(s"result  : None  [WARNING logged: topic not found in metadata]")
+      case None =>
+        info("result  : None  [WARNING logged: topic not found in metadata]")
     }
   }
-
 
   private val testPlants = Seq(
     Plant("1234", "TestPlant1", "Europe/Berlin", "kfkplant01"),
@@ -32,7 +32,7 @@ class MachineConnUdfTest extends AnyFlatSpec with Matchers {
   private val getSapPlantId = MachineConnUdf.getSapPlantIdByTopic(testPlants) _
 
   "getSapPlantIdByTopic" should "extract sapPlantId from index 1 (typical case)" in {
-    val topic  = "prefix.kfkplant01.stream.machine-conn-generic.json.processed"
+    val topic = "prefix.kfkplant01.stream.machine-conn-generic.json.processed"
     val result = getSapPlantId(topic)
     logResult(topic, result)
     result shouldBe Some("1234")
@@ -55,14 +55,14 @@ class MachineConnUdfTest extends AnyFlatSpec with Matchers {
   }
 
   it should "extract sapPlantId from two-part topic" in {
-    val topic  = "prefix.kfkplant02"
+    val topic = "prefix.kfkplant02"
     val result = getSapPlantId(topic)
     logResult(topic, result)
     result shouldBe Some("5678")
   }
 
   it should "handle empty topic parts gracefully" in {
-    val topic  = "prefix..prodszhpae.stream"
+    val topic = "prefix..prodszhpae.stream"
     val result = getSapPlantId(topic)
     logResult(topic, result)
     result shouldBe Some("9012")
@@ -77,14 +77,14 @@ class MachineConnUdfTest extends AnyFlatSpec with Matchers {
   }
 
   it should "return None with a warning for a single-part topic" in {
-    val topic  = "singlepart"
+    val topic = "singlepart"
     val result = getSapPlantId(topic)
     logResult(topic, result)
     result shouldBe None
   }
 
   it should "return None with a warning for an empty topic" in {
-    val topic  = ""
+    val topic = ""
     val result = getSapPlantId(topic)
     logResult(topic, result)
     result shouldBe None

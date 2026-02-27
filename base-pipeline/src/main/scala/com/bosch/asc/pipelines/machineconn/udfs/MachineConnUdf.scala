@@ -14,8 +14,8 @@ object MachineConnUdf extends VasapiUDF with Logging {
     MetadataPlants(confResourcePath = "other/plant-metadata.conf").plants
 
   val udfs: Map[String, UserDefinedFunction] = Map(
-    "getSapPlantIdByTopic" -> udf(
-      (topic: String) => getSapPlantIdByTopic(this.metadataPlants)(topic).orNull
+    "getSapPlantIdByTopic" -> udf((topic: String) =>
+      getSapPlantIdByTopic(this.metadataPlants)(topic).orNull
     )
   )
 
