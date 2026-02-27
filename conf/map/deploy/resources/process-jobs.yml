@@ -447,7 +447,7 @@ resources:
       description: Periodic batch job generating joined Viscom AOI HARAN events.
       tags:
         pipeline_name: ${var.aoi_haran_pipeline_name}
-        pipeline_type: stream
+        pipeline_type: batch
       queue:
         enabled: true
       max_concurrent_runs: 1
