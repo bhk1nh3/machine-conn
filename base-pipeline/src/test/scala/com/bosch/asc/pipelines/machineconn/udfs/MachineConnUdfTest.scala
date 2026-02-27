@@ -14,6 +14,15 @@ import org.scalatest.matchers.should.Matchers
 
 class MachineConnUdfTest extends AnyFlatSpec with Matchers {
 
+  private def logResult(topic: String, result: Option[String]): Unit = {
+    info(s"topic   : '$topic'")
+    result match {
+      case Some(id) => info(s"result  : Some(\"$id\")")
+      case None     => info(s"result  : None  [WARNING logged: topic not found in metadata]")
+    }
+  }
+
+
   private val testPlants = Seq(
     Plant("1234", "TestPlant1", "Europe/Berlin", "kfkplant01"),
     Plant("5678", "TestPlant2", "Europe/Berlin", "kfkplant02"),
@@ -23,56 +32,61 @@ class MachineConnUdfTest extends AnyFlatSpec with Matchers {
   private val getSapPlantId = MachineConnUdf.getSapPlantIdByTopic(testPlants) _
 
   "getSapPlantIdByTopic" should "extract sapPlantId from index 1 (typical case)" in {
-    val topic = "prefix.kfkplant01.stream.machine-conn-generic.json.processed"
-    getSapPlantId(topic) shouldBe "1234"
+    val topic  = "prefix.kfkplant01.stream.machine-conn-generic.json.processed"
+    val result = getSapPlantId(topic)
+    logResult(topic, result)
+    result shouldBe Some("1234")
   }
 
   it should "extract sapPlantId from index 2 (SzhP case)" in {
     val topic =
       "kfkhwshared00.kfkhwshared00.prodszhpae.stream.machine-conn-generic.json.processed"
-    getSapPlantId(topic) shouldBe "9012"
+    val result = getSapPlantId(topic)
+    logResult(topic, result)
+    result shouldBe Some("9012")
   }
 
   it should "prioritize index 1 over index 2 when both match" in {
     val topic =
       "prefix.kfkplant01.kfkplant02.stream.machine-conn-generic.json.processed"
-    getSapPlantId(topic) shouldBe "1234"
+    val result = getSapPlantId(topic)
+    logResult(topic, result)
+    result shouldBe Some("1234")
   }
 
   it should "extract sapPlantId from two-part topic" in {
-    val topic = "prefix.kfkplant02"
-    getSapPlantId(topic) shouldBe "5678"
+    val topic  = "prefix.kfkplant02"
+    val result = getSapPlantId(topic)
+    logResult(topic, result)
+    result shouldBe Some("5678")
   }
 
   it should "handle empty topic parts gracefully" in {
-    val topic = "prefix..prodszhpae.stream"
-    getSapPlantId(topic) shouldBe "9012"
+    val topic  = "prefix..prodszhpae.stream"
+    val result = getSapPlantId(topic)
+    logResult(topic, result)
+    result shouldBe Some("9012")
   }
 
-  it should "throw NoSuchElementException when no match is found at any index" in {
+  it should "return None with a warning when no match is found at any index" in {
     val topic =
       "prefix.unknown.unknown2.stream.machine-conn-generic.json.processed"
-    val exception = intercept[NoSuchElementException] {
-      getSapPlantId(topic)
-    }
-    exception.getMessage should include("could not find sapPlantId for topic")
-    exception.getMessage should include("unknown")
-    exception.getMessage should include("unknown2")
+    val result = getSapPlantId(topic)
+    logResult(topic, result)
+    result shouldBe None
   }
 
-  it should "throw NoSuchElementException for single-part topic" in {
-    val topic = "singlepart"
-    val exception = intercept[NoSuchElementException] {
-      getSapPlantId(topic)
-    }
-    exception.getMessage should include("could not find sapPlantId")
+  it should "return None with a warning for a single-part topic" in {
+    val topic  = "singlepart"
+    val result = getSapPlantId(topic)
+    logResult(topic, result)
+    result shouldBe None
   }
 
-  it should "throw NoSuchElementException with empty topic" in {
-    val topic = ""
-    val exception = intercept[NoSuchElementException] {
-      getSapPlantId(topic)
-    }
-    exception.getMessage should include("could not find sapPlantId")
+  it should "return None with a warning for an empty topic" in {
+    val topic  = ""
+    val result = getSapPlantId(topic)
+    logResult(topic, result)
+    result shouldBe None
   }
 }

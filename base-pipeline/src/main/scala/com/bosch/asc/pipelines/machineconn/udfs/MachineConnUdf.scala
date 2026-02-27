@@ -14,7 +14,9 @@ object MachineConnUdf extends VasapiUDF with Logging {
     MetadataPlants(confResourcePath = "other/plant-metadata.conf").plants
 
   val udfs: Map[String, UserDefinedFunction] = Map(
-    "getSapPlantIdByTopic" -> udf(getSapPlantIdByTopic(this.metadataPlants) _)
+    "getSapPlantIdByTopic" -> udf(
+      (topic: String) => getSapPlantIdByTopic(this.metadataPlants)(topic).orNull
+    )
   )
 
   /** registers the udfs with the spark session
@@ -38,14 +40,13 @@ object MachineConnUdf extends VasapiUDF with Logging {
     *   - Falls back to index 2 if no match is found (e.g., for SzhP topics)
     *
     * @return
-    *   sap_plant_id for the plant
-    * @throws NoSuchElementException
-    *   if sapPlantId cannot be retrieved from both positions - this avoids
-    *   undefined data processing
+    *   [[Some]] sap_plant_id for the plant if found, [[None]] otherwise (a
+    *   warning is logged so unresolved topics can be investigated without
+    *   failing the pipeline)
     */
   private[machineconn] def getSapPlantIdByTopic(
       plants: Seq[Plant]
-  )(topic: String): String = {
+  )(topic: String): Option[String] = {
 
     val topicParts = topic.split("\\.")
 
@@ -63,16 +64,18 @@ object MachineConnUdf extends VasapiUDF with Logging {
             }
         }
 
-    findPlantBySapId(1)
-      .orElse(findPlantBySapId(2))
-      .getOrElse {
-        val attempted = Seq(1, 2)
-          .flatMap(i => topicParts.lift(i))
-          .mkString("', '")
-        throw new NoSuchElementException(
-          s"could not find sapPlantId for topic '$topic' (tried: '$attempted') in configuration"
-        )
-      }
+    val result = findPlantBySapId(1).orElse(findPlantBySapId(2))
+
+    if (result.isEmpty) {
+      val attempted = Seq(1, 2)
+        .flatMap(i => topicParts.lift(i))
+        .mkString("', '")
+      logWarning(
+        s"could not find sapPlantId for topic '$topic' (tried: '$attempted') in configuration — returning null"
+      )
+    }
+
+    result
   }
 
 }
