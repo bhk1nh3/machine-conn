@@ -1,0 +1,79 @@
+# Copyright (c) 2025 Robert Bosch GmbH and its subsidiaries.
+# This program and the accompanying materials are made available under
+# the terms of the Bosch Internal Open Source License v4
+# which accompanies this distribution, and is available at
+# http://bios.intranet.bosch.com/bioslv4.txt
+
+# This is a Databricks asset bundle definition according to the schema:
+# yaml-language-server: $schema=/usr/share/schemas/databricks-bundle-configuration.schema.json
+# See https://docs.databricks.com/dev-tools/bundles/index.html for documentation.
+
+resources:
+  jobs:
+    radar-historic-reprocess:
+      name: RADAR Pipeline Historic data reprocess
+      description: |
+        Reprocess historic data from archive or Kafka source for the RADAR pipeline.
+
+        Parameters:
+          - source_type: source type for the reprocessing. Possible values are 'archive' or 'kafka'.
+          - from_date: from date in format YYYY-MM-DD for the reprocessing
+          - to_date: to date in format YYYY-MM-DD for the reprocessing
+          - sap_plant_id: SAP Plant ID to filter the reprocessing. Leave empty to reprocess for all plants.
+      tags:
+        pipeline-name: ${var.radar_pipeline_name}
+        pipeline_type: historic_reprocessing
+      queue:
+        enabled: false
+      max_concurrent_runs: 1
+      webhook_notifications:
+        on_failure:
+          - id: ${var.teams_notification_channel_id}
+        on_success:
+          - id: ${var.teams_notification_channel_id}
+      parameters:
+        - name: source_type
+          default: archive
+        - name: from_date
+          default: ""
+        - name: to_date
+          default: ""
+        - name: sap_plant_id
+          default: ""
+      tasks:
+        - task_key: Historic_Reprocessing_RADAR_Data
+          description: Reprocess data from archive/Kafka for the RADAR pipeline.
+          libraries:
+            - jar: ../artifacts/machine-conn-pipelines*-assembly.jar
+          spark_jar_task:
+            main_class_name: com.bosch.asc.pipelines.radar.ReprocessRadar
+            parameters: [
+              "{{job.parameters.source_type}}",
+              "{{job.parameters.from_date}}",
+              "{{job.parameters.to_date}}",
+              "{{job.parameters.sap_plant_id}}"
+            ]
+          job_cluster_key: dbw-jc-dbr-16-4lts-l
+      job_clusters:
+        - job_cluster_key: dbw-jc-dbr-16-4lts-l
+          new_cluster:
+            spark_version: 16.4.x-scala2.13
+            spark_env_vars:
+              DATABRICKS_CATALOG_NAME: ${var.DATABRICKS_CATALOG_NAME}
+              DATABRICKS_BUNDLE_NAME: ${bundle.name}
+              DATABRICKS_BUNDLE_SUFFIX: ${var.databricks_bundle_suffix}
+              DATABRICKS_GROUP_PREFIX: ${var.databricks_group_prefix}
+              DATABRICKS_PIPELINE_NAME: ${var.radar_pipeline_name}
+            azure_attributes:
+              availability: ON_DEMAND_AZURE
+            driver_node_type_id: Standard_E8d_v4
+            node_type_id: Standard_E16d_v4
+            runtime_engine: STANDARD
+            enable_elastic_disk: true
+            kind: CLASSIC_PREVIEW
+            data_security_mode: DATA_SECURITY_MODE_DEDICATED
+            single_user_name: ${workspace.current_user.userName}
+            num_workers: 5
+            autoscale:
+              min_workers: 3
+              max_workers: 5

@@ -40,9 +40,14 @@ class pmxViscomAoiHaranXmlTest
       Some("test-conf/test.map.viscom_aoi_haran_xml.transforms.conf")
     )
 
-    // Register required UDFs before validation so template functions resolve
+    // Register required UDFs before validation so template functions resolve.
+    // The stub mirrors the real UDF's nullable-String contract: known topics
+    // resolve to Some(topic) here, unknown ones would yield null (None.orNull).
     Pipeline.registerUDFs(vasapiObj)
-    spark.udf.register("getSapPlantIdByTopic", (topic: String) => topic)
+    spark.udf.register(
+      "getSapPlantIdByTopic",
+      (topic: String) => Option(topic).orNull
+    )
   }
 
   ("template validation" should "check whether the pipeline is correctly set up") in new pipelineConf {
