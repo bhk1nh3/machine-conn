@@ -8,7 +8,8 @@
 
 package com.bosch.asc.pipelines.machineconn.udfs
 
-import com.bosch.asc.pipelines.machineconn.model.Plant
+import com.bosch.asc.map.utils.MapUdf
+import com.bosch.asc.map.utils.model.Plant
 import org.scalatest.flatspec.AnyFlatSpec
 import org.scalatest.matchers.should.Matchers
 
@@ -29,7 +30,7 @@ class MachineConnUdfTest extends AnyFlatSpec with Matchers {
     Plant("9012", "SzhP", "Asia/Shanghai", "prodszhpae")
   )
 
-  private val getSapPlantId = MachineConnUdf.getSapPlantIdByTopic(testPlants) _
+  private val getSapPlantId = MapUdf.getSapPlantIdByTopic(testPlants) _
 
   "getSapPlantIdByTopic" should "extract sapPlantId from index 1 (typical case)" in {
     val topic = "prefix.kfkplant01.stream.machine-conn-generic.json.processed"
