@@ -1,0 +1,1 @@
+-J-Dsbt.boot.credentials=${HOME}/.sbt/.credentials
