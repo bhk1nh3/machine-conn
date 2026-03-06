@@ -21,7 +21,7 @@ object Dependencies {
   val icebergVersion = "1.7.1"
 
   val coreDependencies: Seq[ModuleID] = Seq(
-    "com.bosch.asc" %% "vasapi" % "2.3.0",
+    "com.bosch.asc" %% "vasapi" % "2.4.0-SNAPSHOT",
     "org.apache.spark" %% "spark-sql" % sparkVersion % Provided,
     "com.beachape" %% "enumeratum" % "1.7.0"
   )

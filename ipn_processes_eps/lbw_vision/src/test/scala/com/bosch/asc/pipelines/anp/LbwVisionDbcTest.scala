@@ -8,8 +8,8 @@
 
 package com.bosch.asc.pipelines.ipn_processes_eps
 
-import com.bosch.asc.pipelines.machineconn.udfs.MachineConnUdf
 import com.bosch.asc.vasapi.{Pipeline, Vasapi}
+import com.bosch.asc.map.utils.MapUdf
 import com.bosch.asc.vasapi.testing.{VasapiSparkSessionHelper, VasapiValidator}
 import com.holdenkarau.spark.testing.DataFrameSuiteBase
 import org.apache.spark.internal.Logging
@@ -39,7 +39,7 @@ class LbwVisionDbcTest
     setupTestSparkSession()
     dropAllTablesAndViews()
 
-    MachineConnUdf.register()
+    MapUdf.register()
   }
 
   /** clean up after all tests

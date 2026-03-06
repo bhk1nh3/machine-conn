@@ -10,7 +10,7 @@ package com.bosch.asc.pipelines.curvedata
 
 import com.bosch.asc.pipelines.curvedata.OppTransformation._
 import com.bosch.asc.pipelines.machineconn.BasePipeline
-import com.bosch.asc.pipelines.machineconn.udfs.MachineConnUdf
+import com.bosch.asc.map.utils.MapUdf
 import com.bosch.asc.vasapi.{Pipeline, Vasapi}
 import org.apache.spark.sql.{DataFrame, SparkSession}
 
@@ -25,7 +25,7 @@ object CurvedataOPP extends BasePipeline {
     */
   private def registerAllUdfs(conf: Vasapi): Unit = {
     Pipeline.registerUDFs(conf)
-    MachineConnUdf.register()
+    MapUdf.register()
   }
 
   private def registerSources(
