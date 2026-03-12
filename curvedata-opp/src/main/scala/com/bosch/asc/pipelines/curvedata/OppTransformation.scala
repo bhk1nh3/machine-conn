@@ -47,6 +47,7 @@ object OppTransformation {
     "location_stat_no",
     "location_tool_pos",
     "location_work_pos",
+    "message_name",
     "process_type_id",
     "process_result",
     "process_start_timestamp",
@@ -151,6 +152,7 @@ object OppTransformation {
         col("header.source.context.statNo").alias("location_stat_no"),
         col("header.source.context.toolPos").alias("location_tool_pos"),
         col("header.source.context.workPos").alias("location_work_pos"),
+        col("header.source.context.messageName").alias("message_name"),
 
         // Process fields from domain request content
         col("domain_req.content.processTypeId").alias("process_type_id"),
