@@ -8,8 +8,8 @@
 
 package com.bosch.asc.pipelines.curvedata
 
-import com.bosch.asc.pipelines.machineconn.udfs.MachineConnUdf
 import com.bosch.asc.vasapi.testing.{VasapiSparkSessionHelper, VasapiValidator}
+import com.bosch.asc.map.utils.MapUdf
 import com.bosch.asc.vasapi.{Pipeline, Vasapi}
 import com.holdenkarau.spark.testing.DataFrameSuiteBase
 import org.apache.spark.internal.Logging
@@ -42,7 +42,7 @@ class CurvedataOppTest
     setupTestSparkSession()
     dropAllTablesAndViews()
 
-    MachineConnUdf.register()
+    MapUdf.register()
 
     // make sure the test database exists before attempting to register tables
     vasapiTestSpark.sql("CREATE DATABASE IF NOT EXISTS db").show()
