@@ -1,1 +1,1 @@
-ThisBuild / version := "2.4.5-SNAPSHOT-hob"
+ThisBuild / version := "2.4.5-SNAPSHOT-hob-test"
