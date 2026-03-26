@@ -102,7 +102,8 @@ object OppSparkSchema {
                 StructField("statIdx", StringType, nullable = true),
                 StructField("statNo", StringType, nullable = true),
                 StructField("toolPos", StringType, nullable = true),
-                StructField("workPos", StringType, nullable = true)
+                StructField("workPos", StringType, nullable = true),
+                StructField("messageName", StringType, nullable = true)
               )
             ),
             nullable = true

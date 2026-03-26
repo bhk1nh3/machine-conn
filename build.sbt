@@ -51,7 +51,6 @@ lazy val core = (project in file("."))
     ,smpDiscreteValues
     ,lbwVisionDbc
     ,viscomAoiHaranXml
-    ,hybridOpticalBonding
     ,curvedataOpp
     ,tfmAutomold
     ,radar
@@ -67,7 +66,6 @@ lazy val core = (project in file("."))
     ,smpDiscreteValues
     ,lbwVisionDbc
     ,viscomAoiHaranXml
-    ,hybridOpticalBonding
     ,curvedataOpp
     ,tfmAutomold
     ,radar
@@ -202,20 +200,6 @@ lazy val viscomAoiHaranXml = (project in file("viscom-aoi-haran-xml"))
     name := "viscom-aoi-haran-xml-pipeline",
     publishArtifact := false,
     assembly / mainClass := Some(s"$organization.viscomaoiharan.ViscomAoiHaranXml"),
-    buildSettings,
-    pipelineSettings,
-    packageSettings
-  )
-  .dependsOn(
-    basePipeline
-  )
-
-lazy val hybridOpticalBonding = (project in file("hybrid-optical-bonding"))
-  .settings(
-    name := "hybrid-optical-bonding-pipeline",
-    publishArtifact := false,
-    assembly / mainClass := Some(s"$organization.hob.HybridOpticalBonding"),
-
     buildSettings,
     pipelineSettings,
     packageSettings
