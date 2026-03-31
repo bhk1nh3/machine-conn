@@ -332,25 +332,6 @@ resources:
             parameters: [ "map-tfm-automold/process.tables.application.conf" ]
           job_cluster_key: dbw-jc-dbr-16-4lts-xs
           timeout_seconds: ${var.databricks_task_timeout}
-        - task_key: Viscom_Aoi_Haran_Xml_Pipeline_Stream
-          description: Streaming pipeline processing Viscom AOI HARAN XML from landing topics to the tables.
-          webhook_notifications:
-            on_failure:
-              - id: ${var.teams_notification_channel_id}
-            on_success:
-              - id: ${var.teams_notification_channel_id}
-          max_retries: -1
-          min_retry_interval_millis: 60000
-          retry_on_timeout: false
-          libraries:
-            - jar: ../artifacts/machine-conn-pipelines*-assembly.jar
-          spark_jar_task:
-            main_class_name: com.bosch.asc.pipelines.viscomaoiharan.ViscomAoiHaranXml
-            parameters: [
-              map-viscom-aoi-haran-xml/process.tables.application.conf
-            ]
-          job_cluster_key: dbw-jc-dbr-16-4lts-xs
-          timeout_seconds: ${var.databricks_task_timeout}
       job_clusters:
         - job_cluster_key: dbw-jc-dbr-16-4lts-xs
           new_cluster:
@@ -415,57 +396,6 @@ resources:
               availability: ON_DEMAND_AZURE
             driver_node_type_id: Standard_E8d_v4
             node_type_id: Standard_E8d_v4
-            runtime_engine: STANDARD
-            enable_elastic_disk: true
-            kind: CLASSIC_PREVIEW
-            data_security_mode: DATA_SECURITY_MODE_DEDICATED
-            single_user_name: ${workspace.current_user.userName}
-            num_workers: 2
-            autoscale:
-              min_workers: 0
-              max_workers: 2
-
-    viscom-aoi-haran-xml-events-batch:
-      name: Viscom AOI HARAN XML Events Batch
-      description: Periodic batch job generating joined Viscom AOI HARAN events.
-      tags:
-        pipeline_name: ${var.aoi_haran_pipeline_name}
-        pipeline_type: batch
-      queue:
-        enabled: true
-      max_concurrent_runs: 1
-      schedule:
-        quartz_cron_expression: "0 0/30 * * * ?"
-        timezone_id: "UTC"
-      tasks:
-        - task_key: Viscom_Aoi_Haran_Xml_Events_Batch
-          description: Run batch job to generate final events.
-          webhook_notifications:
-            on_failure:
-              - id: ${var.teams_notification_channel_id}
-          libraries:
-            - jar: ../artifacts/machine-conn-pipelines*-assembly.jar
-          spark_jar_task:
-            main_class_name: com.bosch.asc.pipelines.PmxViscomXmlEventsGenerator
-            parameters: [
-              map-viscom-aoi-haran-xml/viscom_xml_events_generator.conf
-            ]
-          job_cluster_key: dbw-jc-dbr-16-4lts-xs
-          timeout_seconds: ${var.databricks_task_timeout}
-      job_clusters:
-        - job_cluster_key: dbw-jc-dbr-16-4lts-xs
-          new_cluster:
-            spark_version: 16.4.x-scala2.13
-            spark_env_vars:
-              DATABRICKS_CATALOG_NAME: ${var.DATABRICKS_CATALOG_NAME}
-              DATABRICKS_BUNDLE_NAME: ${bundle.name}
-              DATABRICKS_BUNDLE_SUFFIX: ${var.databricks_bundle_suffix}
-              DATABRICKS_GROUP_PREFIX: ${var.databricks_group_prefix}
-              DATABRICKS_STRUCTURED_SCHEMA_NAME: x_machine_raw_structured
-            azure_attributes:
-              availability: ON_DEMAND_AZURE
-            driver_node_type_id: Standard_E4d_v4
-            node_type_id: Standard_E4d_v4
             runtime_engine: STANDARD
             enable_elastic_disk: true
             kind: CLASSIC_PREVIEW
