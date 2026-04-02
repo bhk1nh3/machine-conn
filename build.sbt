@@ -51,7 +51,6 @@ lazy val core = (project in file("."))
     ,smpDiscreteValues
     ,lbwVisionDbc
     ,curvedataOpp
-    ,tfmAutomold
     ,radar
   )
   .aggregate(
@@ -65,7 +64,6 @@ lazy val core = (project in file("."))
     ,smpDiscreteValues
     ,lbwVisionDbc
     ,curvedataOpp
-    ,tfmAutomold
     ,radar
   )
 
@@ -197,19 +195,6 @@ lazy val curvedataOpp = (project in file("curvedata-opp"))
     name := "curvedata-opp-pipeline",
     publishArtifact := false,
     assembly / mainClass := Some(s"$organization.curvedata.CurvedataOPP"),
-    buildSettings,
-    pipelineSettings,
-    packageSettings
-  )
-  .dependsOn(
-    basePipeline
-  )
-
-lazy val tfmAutomold = (project in file("tfm-automold"))
-  .settings(
-    name := "tfm-automold-pipeline",
-    publishArtifact := false,
-    assembly / mainClass := Some(s"$organization.tfm.Automold"),
     buildSettings,
     pipelineSettings,
     packageSettings

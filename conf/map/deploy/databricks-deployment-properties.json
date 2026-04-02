@@ -43,8 +43,7 @@
         "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/curvedata_opp/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR",
         "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/curvedata_generic/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR",
         "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/clda/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR",
-        "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/ipn-processes-eps/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR",
-        "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/tfm-automold/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR"
+        "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/ipn-processes-eps/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR"
       ]
     },
     "quality-assurance": {
@@ -89,8 +88,7 @@
         "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/curvedata_opp/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR",
         "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/curvedata_generic/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR",
         "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/clda/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR",
-        "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/ipn-processes-eps/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR",
-        "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/tfm-automold/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR"
+        "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/ipn-processes-eps/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR"
       ]
     },
     "production": {
