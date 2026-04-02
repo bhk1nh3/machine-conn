@@ -209,19 +209,6 @@ resources:
               - metric: RUN_DURATION_SECONDS
                 op: GREATER_THAN
                 value: 600
-        - task_key: Cleanup_tfm_autmold_Pipeline_Tables
-          description: Drop all related TFM Automold pipeline tables and views.
-          libraries:
-            - jar: ../artifacts/machine-conn-pipelines_*-assembly.jar
-          spark_jar_task:
-            main_class_name: com.bosch.asc.pipelines.tfm.Automold
-            parameters: [ map-tfm-automold/cleanup.tables.application.conf ]
-          job_cluster_key: dbw-jc-dbr-16-4lts-sn
-          health:
-            rules:
-              - metric: RUN_DURATION_SECONDS
-                op: GREATER_THAN
-                value: 600
         - task_key: Cleanup_viscom_aoi_haran_xml_Pipeline_Tables
           description: Drop all related Viscom AOI HARAN XML pipeline tables and views.
           libraries:
