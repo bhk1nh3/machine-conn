@@ -1,1 +1,2 @@
-ThisBuild / version := "2.7.0-SNAPSHOT-bww-kns-bonder"
+ThisBuild / version := "2.7.1-SNAPSHOT-bww-kns-bonder"
+
