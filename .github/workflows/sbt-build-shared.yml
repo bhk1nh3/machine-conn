@@ -28,7 +28,6 @@ on:
       - "ipn_processes_eps/**"
       - "hybrid-optical-bonding/**"
       - "curvedata-opp/**"
-      - "viscom-aoi-haran-xml/**"
       - build.sbt
   pull_request:
     types:
@@ -49,7 +48,6 @@ on:
       - "ipn_processes_eps/**"
       - "hybrid-optical-bonding/**"
       - "curvedata-opp/**"
-      - "viscom-aoi-haran-xml/**"
       - build.sbt
 
 # Multiple jobs are executed in parallel per default
