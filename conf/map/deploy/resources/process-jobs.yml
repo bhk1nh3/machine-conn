@@ -275,8 +275,8 @@ resources:
               DATABRICKS_GROUP_PREFIX: ${var.databricks_group_prefix}
             azure_attributes:
               availability: ON_DEMAND_AZURE
-            driver_node_type_id: Standard_D4_v4
-            node_type_id: Standard_D4_v4
+            driver_node_type_id: Standard_D4ds_v4
+            node_type_id: Standard_D4ds_v4
             runtime_engine: STANDARD
             enable_elastic_disk: true
             kind: CLASSIC_PREVIEW
