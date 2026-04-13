@@ -275,8 +275,8 @@ resources:
               DATABRICKS_GROUP_PREFIX: ${var.databricks_group_prefix}
             azure_attributes:
               availability: ON_DEMAND_AZURE
-            driver_node_type_id: Standard_E8d_v4
-            node_type_id: Standard_E8d_v4
+            driver_node_type_id: Standard_D4_v4
+            node_type_id: Standard_D4_v4
             runtime_engine: STANDARD
             enable_elastic_disk: true
             kind: CLASSIC_PREVIEW
@@ -284,7 +284,7 @@ resources:
             single_user_name: ${workspace.current_user.userName}
             num_workers: 2
             autoscale:
-              min_workers: 0
+              min_workers: 1
               max_workers: 2
 
     single-processes-pipeline-stream:
