@@ -50,9 +50,7 @@ lazy val core = (project in file("."))
     ,adtDiscreteValues
     ,smpDiscreteValues
     ,lbwVisionDbc
-    ,viscomAoiHaranXml
     ,curvedataOpp
-    ,tfmAutomold
     ,radar
   )
   .aggregate(
@@ -65,9 +63,7 @@ lazy val core = (project in file("."))
     ,adtDiscreteValues
     ,smpDiscreteValues
     ,lbwVisionDbc
-    ,viscomAoiHaranXml
     ,curvedataOpp
-    ,tfmAutomold
     ,radar
   )
 
@@ -194,38 +190,11 @@ lazy val lbwVisionDbc = (project in file("ipn_processes_eps/lbw_vision"))
     basePipeline
   )
 
-
-lazy val viscomAoiHaranXml = (project in file("viscom-aoi-haran-xml"))
-  .settings(
-    name := "viscom-aoi-haran-xml-pipeline",
-    publishArtifact := false,
-    assembly / mainClass := Some(s"$organization.viscomaoiharan.ViscomAoiHaranXml"),
-    buildSettings,
-    pipelineSettings,
-    packageSettings
-  )
-  .dependsOn(
-    basePipeline
-  )
-
 lazy val curvedataOpp = (project in file("curvedata-opp"))
   .settings(
     name := "curvedata-opp-pipeline",
     publishArtifact := false,
     assembly / mainClass := Some(s"$organization.curvedata.CurvedataOPP"),
-    buildSettings,
-    pipelineSettings,
-    packageSettings
-  )
-  .dependsOn(
-    basePipeline
-  )
-
-lazy val tfmAutomold = (project in file("tfm-automold"))
-  .settings(
-    name := "tfm-automold-pipeline",
-    publishArtifact := false,
-    assembly / mainClass := Some(s"$organization.tfm.Automold"),
     buildSettings,
     pipelineSettings,
     packageSettings
