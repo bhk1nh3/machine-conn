@@ -59,7 +59,7 @@ object CustomParadoxSettings {
 
   private val paradoxRootPatterns: List[String] = List(
     "index.html",
-  //  "code-coverage-results.html",
-  //  "source-data.html"
+    "code-coverage-results.html",
+    "source-data.html"
   )
 }
