@@ -34,7 +34,7 @@ Machine connectivity pipeline release page
 ---
 
 ## API Documentation
-List of all APIs used in [Machine Connectivity - API)](scaladoc-index.html).
+List of all APIs used in [Machine Connectivity - API](scaladoc-index.html).
 
 ---
 

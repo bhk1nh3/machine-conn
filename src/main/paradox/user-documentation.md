@@ -10,7 +10,7 @@
 
 # User Documentation for MAP
 
-l## Data Access
+## Data Access
 
 This chapter helps users find, understand, and use data provided by this pipeline.
 You can find generic information on required IdM roles for MAP [here](https://pages.github.boschdevcloud.com/TPE7RT/map_tutorial/index.html).
@@ -43,6 +43,28 @@ You can find generic information on required IdM roles for MAP [here](https://pa
 | dbw-me-bmlp-d4s-p | JuP1  | ✓      | v2.0.0                 |
 | dbw-me-bmlp-d4s-p | PgP   | ✓      | v2.0.0                 |
 | dbw-me-bmlp-d4s-p | WuJ   | ✖      |                        |
+
+**Pipeline/Data Product wise Rollout Overview:**
+
+| Pipeline / Data Product                 | RtP2 | BrgP | SzP | AnP | HtvP | CeaP | SzhP1 | Nh3P | MdP | CljP | JuP1 | PgP | WuJ |
+|-----------------------------------------|:----:|:----:|:---:|:---:|:----:|:----:|:-----:|:----:|:---:|:----:|:----:|:---:|:---:|
+| Hybrid Optical Bonding                  |      |      |     |     |      |      |       |      |     |      |      | ✓   |     |
+| Viscom AOI XML (VPC)                    | ✓    |      |     |     |      |      |       |      |     |      |      |     |     |
+| Atlas Copco Tightening Data             |      |      |     |     |      |      |       |      |     |      |      | ✓   |     |
+| Rexroth Tightening Data                 |      |      | ✓   | ✓   | ✓    |      |       | ✓    |     |      |      |     |     |
+| Cluster 2 Data Pipelines                |      |      |     | ✓   |      |      |       |      |     |      |      |     |     |
+| Viscom AOI Haran XML                    | ✓    |      |     |     | ✓    |      |       |      |     |      |      |     |     |
+| Automold Transfermolding                | ✓    |      |     |     | ✓    |      |       |      |     |      |      |     |     |
+| Pressin Servopress Machine Connectivity |      |      |     | ✓   |      |      |       |      |     |      |      |     |     |
+| CCS XML Radar                           | ✓    | ✓    |     |     | ✓    |      |       | ✓    |     |      | ✓    |     |     |
+| Curvedata Generic Pipeline              |      |      |     | ✓   |      |      |       |      |     |      |      |     |     |
+| Curvedata OPP pipeline                  | ✓    | ✓    | ✓   | ✓   | ✓    |      |       | ✓    |     | ✓    | ✓    | ✓   |     |
+| Ultrasonic Pin welding                  | ✓    |      |     |     |      |      |       |      |     |      |      |     |     |
+| PROSI Wire Bonding                      | ✓    |      |     |     |      |      |       |      |     |      |      |     |     |
+| Wire(kns) Bonding                       | ✓    |      |     |     |      |      |       |      |     |      |      |     |     |
+| Short circuit test process curves       | ✓    |      |     |     |      |      |       |      |     |      |      |     |     |
+| Laser beam welding(PMoC)                | ✓    |      |     |     |      |      |       |      |     |      |      |     |     |
+| Zwick Tool Measurement                  | ✓    |      |     |     |      |      |       |      |     |      |      |     |     |
 
 ---
 
@@ -103,6 +125,14 @@ The tables below are created and optimized for analytical purposes.
 | Short circuit test                 | `bmlpdp_x_me_emea_p.x_machine_harmonization`  | Currently Available in OPP            |                                            | ✓              | Row-level security; partition: `sap_plant_id`                                            |
 | PMoC Schiller (laser beam welding) | `bmlpdp_x_me_emea_p.x_machine_harmonization`  | Currently Available in OPP            |                                            | ✓              | Row-level security; partition: `sap_plant_id`                                            |
 | Zwick measurement tool             | `bmlpdp_x_me_emea_p.x_machine_harmonization`  | `tfm_zwickmeasurement`                |                                            | ✓              | Row-level security; partition: `sap_plant_id`                                            |
+| Q-DAS                              | `bmlpdp_x_me_emea_p.x_machine_harmonization`  | `qdas_shear_bww`                             |                                            | ✓       | Row-level security; partition: `sap_plant_id`                                            |
+| Q-DAS                              | `bmlpdp_x_me_emea_p.x_machine_harmonization`  | `qdas_wli_ssa`                             |                                            | ✓       | Row-level security; partition: `sap_plant_id`                                            |
+| Q-DAS                              | `bmlpdp_x_me_emea_p.x_machine_harmonization`  | `qdas_wli_bww`                             |                                            | ✓       | Row-level security; partition: `sap_plant_id`                                            |
+| Q-DAS                              | `bmlpdp_x_me_emea_p.x_machine_harmonization`  | `qdas_pull_lsb`                             |                                            | ✓       | Row-level security; partition: `sap_plant_id`                                            |
+| Q-DAS                              | `bmlpdp_x_me_emea_p.x_machine_harmonization`  | `qdas_wli_ldf`                             |                                            | ✓       | Row-level security; partition: `sap_plant_id`                                            |
+| Q-DAS                              | `bmlpdp_x_me_emea_p.x_machine_harmonization`  | `qdas_wli_lsb`                             |                                            | ✓       | Row-level security; partition: `sap_plant_id`                                            |
+| Q-DAS                              | `bmlpdp_x_me_emea_p.x_machine_harmonization`  | `qdas_pull_bww`                             |                                            | ✓       | Row-level security; partition: `sap_plant_id`                                            |
+| Q-DAS                              | `bmlpdp_x_me_emea_p.x_machine_harmonization`  | `qdas_shear_lsb`                             |                                            | ✓       | Row-level security; partition: `sap_plant_id`                                            |
 | All Pipeline                       | `bmlpdp_x_me_emea_p.x_machine_raw_structured` |                         |                       | ✖               | Above views are generated based on tables in raw structured, not to be used by end user. |
 
 

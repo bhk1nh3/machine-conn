@@ -404,3 +404,15 @@ Example Message:
 
 The `curvedata-opp` module in this repository implements a pipeline that transfers machine connectivity data in this format to the Manufacturing Analytics Platform (MAP).
 It uses the [vasapi library](https://github.boschdevcloud.com/bios-asc/vasapi) to consume `curvedata-opp` messages published to kafka and transport them to MAP (Databricks on Azure).
+
+## Derived Data Products
+
+| Data Product Name         | View Name(s)                                                                                                                     |
+|--------------------------|----------------------------------------------------------------------------------------------------------------------------------|
+| Radar MRR XML            | ccs_xml, mrr_xml_raw_vasapi                                                                                                      |
+| Atlas Copco Tightening   | scr_atlas_copco_tightening                                                                                                       |
+| Hybrid Optical Bonding   | hob_locationresults_mitsplc,hob_locationresults_loader,hob_locationresults_unloader                                              |
+| Zwick Measurement Tool   | tfm_zwickmeasurement                                                                                                             |
+| Automold Transfermolding | tfm_asmpt_aoi,tfm_asmpt_cleaning,tfm_asmpt_degating,tfm_asmpt_error,tfm_asmpt_media,tfm_asmpt_molding,tfm_asmpt_parameterchange,tfm_asmpt_performance |
+| Viscom AOI Haran XML     | oi_viscom_xml_events                                                                                                             |
+| BWW KNS Bonder           | bww_kns_bonder                                                                                                                   |
