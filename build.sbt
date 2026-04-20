@@ -8,6 +8,7 @@
 
 import Settings.pipelineSettings
 import Packaging.packageSettings
+import CustomParadoxSettings.paradoxSettings
 import Settings.*
 
 lazy val buildSettings = Seq(
@@ -23,6 +24,7 @@ enablePlugins(
   ParadoxSitePlugin,
   ScalaUnidocPlugin,
   ScoverageSbtPlugin,
+  ParadoxMaterialThemePlugin,
   ScalafixPlugin,
   CustomTasks
 )

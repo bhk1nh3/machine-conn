@@ -1,10 +1,10 @@
-# Curvedata Generic
+## Curvedata Generic
 
 CurveData generic is a data structure that attempts to standardize machine connectivity data into a common format,
 enabling simpler usage for users and applications.
 It was initially developed as part of the [CLDA project](https://inside-docupedia.bosch.com/confluence/x/tpL86w) and its data pipelines.
 
-A sample for such a message looks as follows:
+Example Message:
 
 ```json
 {
