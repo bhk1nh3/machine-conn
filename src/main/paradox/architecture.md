@@ -26,7 +26,7 @@ For more info OPP Converter, see [here](https://pages.github.boschdevcloud.com/b
   <img src="architecture_v2.png" alt="Machine Connectivity 2 Architecture" width="1300" />
 </a>
 
-## Version 1.0 – MAP
+## Version 1.0 – Hadoop
 
 In hadoop, individual process/machine data was processed as depicted below( separate streaming pipeline/process).
 
@@ -37,9 +37,9 @@ In hadoop, individual process/machine data was processed as depicted below( sepa
 
 ### Handling of Date & Time (v2.0)
 
-| Column                         | Time zone | Type      | Description                                                                       |
-|--------------------------------|-----------|-----------|-----------------------------------------------------------------------------------|
-| `proess_end_timestamp`         | UTC       | timestamp | Event time as received from the source system, converted to UTC in flow converters.|
-| `pipeline_processed_date`      | UTC       | string    | Date derived from `current_date()`, used as partition column            |
+| Column                    | Time zone | Type      | Description                                                                       |
+|---------------------------|-----------|-----------|-----------------------------------------------------------------------------------|
+| `process_end_timestamp`   | UTC       | timestamp | Event time as received from the source system, converted to UTC in flow converters.|
+| `pipeline_processed_date` | UTC       | string    | Date derived from `current_date()`, used as partition column            |
 
 ---
