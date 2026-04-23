@@ -13,6 +13,7 @@ import org.apache.spark.sql.functions.{
   coalesce,
   col,
   current_date,
+  current_timestamp,
   explode,
   from_json,
   lit,
