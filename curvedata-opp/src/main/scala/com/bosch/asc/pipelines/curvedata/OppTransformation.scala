@@ -13,6 +13,7 @@ import org.apache.spark.sql.functions.{
   coalesce,
   col,
   current_date,
+  current_timestamp,
   explode,
   from_json,
   lit,
@@ -214,6 +215,7 @@ object OppTransformation {
         col("partition").cast("bigint").alias("kafka_partition"),
         col("topic").alias("kafka_topic"),
         col("timestamp").alias("kafka_timestamp"),
+        current_timestamp().alias("pipeline_processed_timestamp"),
         col("header.source.context.sapPlantId").alias("sap_plant_id"),
         current_date().cast("string").alias("pipeline_processed_date")
       )
