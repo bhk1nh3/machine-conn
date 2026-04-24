@@ -1,0 +1,138 @@
+/* ============================================
+   HEADER TITLE AND LOGO
+   ============================================ */
+
+.md-header {
+    position: fixed !important;
+    top: 0 !important;
+    height: 95px !important;
+    -webkit-backface-visibility: hidden;
+}
+
+.md-grid {
+    max-width: 98%;
+    margin-right: 0;
+    margin-left: 0;
+}
+
+.md-sidebar {
+    position: absolute !important;
+    width: 24.2rem !important;
+    padding: 2.4rem 0 !important;
+    overflow: hidden !important;
+    margin-top: 1.5% !important;
+}
+
+.md-sidebar.md-sidebar--primary {
+    border-right: 2px solid #e0e0e0 !important;
+}
+
+.md-sidebar.md-sidebar--secondary {
+    margin-left: 100%;
+    border-left: 2px solid #e0e0e0 !important;
+}
+
+.md-content {
+    height: 100vh !important;
+}
+
+.md-content__inner {
+    margin: 0 1.6rem 2.4rem;
+    padding-top: 1.2rem;
+    margin-top: 2% !important;
+    height: 100vh !important;
+    overflow-y: scroll !important;
+    overflow-x: hidden !important;
+    scroll-behavior: smooth!important;
+    width: 100% !important;
+    scrollbar-width: none !important;
+}
+
+.md-flex__cell--shrink:first-child {
+    width: auto !important;
+    min-width: 180px !important;
+    flex: 0 0 auto !important;
+}
+
+a.md-header-nav__button.md-logo {
+    display: flex !important;
+    align-items: center !important;
+    padding: 2px 2px !important;
+    overflow: clip !important;
+    width: auto !important;
+    height: auto !important;
+}
+
+a.md-header-nav__button.md-logo img {
+    width: 160px !important;
+    height: 80px !important;
+    max-width: none !important;
+    max-height: none !important;
+    min-width: 160px !important;
+    min-height: 44px !important;
+    object-fit: contain !important;
+    display: block !important;
+    -webkit-appearance: none;
+}
+
+.md-flex__ellipsis.md-header-nav__title {
+    font-size: 2.5rem !important;
+    font-weight: 700 !important;
+}
+
+.md-header-nav__title {
+    padding: 0 2rem !important;
+    font-size: 1.8rem !important;
+    line-height: 1.8rem !important;
+    visibility: hidden !important;
+}
+
+.md-header[data-md-state="shadow"] {
+    box-shadow: 0 0 0.2rem rgb(43 41 41 / 10%), 0 0.1rem 0.1rem rgba(0, 0, 0, 0.2) !important;
+}
+
+.md-header-nav__topic {
+    display: block;
+    position: fixed;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    visibility: hidden !important;
+}
+
+.md-flex__cell {
+    display: table-cell !important;
+    position: relative !important;
+    vertical-align: middle !important;
+}
+
+/* ============================================
+   FOOTER COPYRIGHT - centred
+   ============================================ */
+.md-footer-copyright {
+    text-align: center !important;
+    width: 100% !important;
+    float: none !important;
+}
+
+.md-footer-meta__inner {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    flex-direction: column !important;
+}
+
+.md-flex__ellipsis {
+    display: block !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+}
+
+/* ============================================
+   SIDEBAR LOGO (mobile drawer)
+   ============================================ */
+.md-nav__title .md-nav__button img {
+    width: 140px !important;
+    height: 40px !important;
+    object-fit: contain !important;
+}

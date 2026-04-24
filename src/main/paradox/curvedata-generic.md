@@ -1,10 +1,10 @@
-# Curvedata Generic
+## Curvedata Generic
 
 CurveData generic is a data structure that attempts to standardize machine connectivity data into a common format,
 enabling simpler usage for users and applications.
 It was initially developed as part of the [CLDA project](https://inside-docupedia.bosch.com/confluence/x/tpL86w) and its data pipelines.
 
-A sample for such a message looks as follows:
+Example Message:
 
 ```json
 {
@@ -86,3 +86,10 @@ A sample for such a message looks as follows:
 
 The `curvedata-generic` module in this repository implements a pipeline that transfers machine connectivity data in this format to the Manufacturing Analytics Platform (MAP).
 It uses the [vasapi library](https://github.boschdevcloud.com/bios-asc/vasapi) to consume `curvedata-generic` messages published to kafka and transport them to MAP (Databricks on Azure).
+
+## Derived Data Products
+
+| Data Product Name     | View Name(s)                                                                                         |
+|----------------------|------------------------------------------------------------------------------------------------------|
+| ServoPress Promess | servopress_promess_cycle,servopress_promess_variables, servopress_promess_curves                     |
+| QDAS             | qdas_pull_bww,qdas_pull_lsb,qdas_shear_bww, qdas_shear_lsb, qdas_wli_bww, qdas_wli_ldf,qdas_wli_lsb,qdas_wli_ssa |
