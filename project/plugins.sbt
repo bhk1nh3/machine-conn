@@ -15,3 +15,4 @@ addSbtPlugin("org.scalameta" % "sbt-scalafmt" % "2.5.5")
 addSbtPlugin("ch.epfl.scala" % "sbt-scalafix" % "0.14.4")
 addSbtPlugin("net.vonbuchholtz" %% "sbt-dependency-check" % "5.1.0")
 addDependencyTreePlugin
+addSbtPlugin("com.github.sbt" % "sbt-paradox-material-theme" % "0.7.0")

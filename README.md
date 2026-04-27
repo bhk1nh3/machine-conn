@@ -48,40 +48,52 @@ Refer to the [documentation](https://pages.github.boschdevcloud.com/bios-asc/mac
 
 ## <a name="build">How to build and test it</a>
 
-This application is an sbt project and can be built, tested and published using sbt. For details on how to set up and use
-sbt we refer to the sbt documentation and our internal [sbt configuration guidelines](https://inside-docupedia.bosch.com/confluence/display/AEProjectHouseDesignTest/Setting+up+a+Scala+development+environment).
+This application is a sbt project and can be built, tested and published using sbt.
+For details on how to set up and use sbt we refer to
+the [sbt documentation](https://www.scala-sbt.org/1.x/docs/index.html)
+and our internal [sbt configuration guidelines](https://inside-docupedia.bosch.com/confluence/x/ZVrq0).
 
 ## <a name="coveragedata">Code Coverage</a>
 
-a code coverage report of this repository can be accessed here:
+A code coverage report of this repository can be accessed here:
 
 :eight_spoked_asterisk: [Current code coverage](https://pages.github.boschdevcloud.com/bios-asc/machine-conn-pipelines/code-coverage-results.html)
 
 ## <a name="contribute">How to contribute</a>
 
-Please refer to [BIOS way of facilitating contributions](http://bos.ch/ygF) on how
-users can make contributions to the contents of this repository.
+We follow the [BIOS way of facilitating contributions](http://bos.ch/ygF).
 
 ## <a name="licenses">Used 3rd party Licenses</a>
 
 You can find a complete list of used 3rd party components (incl. OSS components) in the [docs](https://pages.github.boschdevcloud.com/bios-asc/machine-conn-pipelines/machine-conn-pipelines-licenses.html).
 
+### License <a name="license"></a>
+
+[![License: BIOSL v4](http://bios.intranet.bosch.com/bioslv4-badge.svg)](#license)
+
+> Copyright (c) 2001, 2023 Robert Bosch GmbH and its subsidiaries.
+> This program and the accompanying materials are made available under
+> the terms of the Bosch Internal Open Source License v4
+> which accompanies this distribution, and is available at
+> http://bios.intranet.bosch.com/bioslv4.txt
+
 ## <a name="encryption">Used encryption</a>
 
 Declaration of the usage of any encryption (see BIOS Repository Policy §4.a ).
 
-No encryption technology is used in the content of this repository itself (may not extend to used frameworks).
+No encryption is used in this repo.
 
 ## <a name="feedback">Feedback</a>
 
-For questions, ideas or requests please contact us via email.
+For questions, ideas or requests please contact the maintainers via email.
 
 <!---
 
-	Copyright (c) 2009, 2022 Robert Bosch GmbH and its subsidiaries.
+	Copyright (c) 2001, 2023 Robert Bosch GmbH and its subsidiaries.
 	This program and the accompanying materials are made available under
 	the terms of the Bosch Internal Open Source License v4
 	which accompanies this distribution, and is available at
 	http://bios.intranet.bosch.com/bioslv4.txt
 
 -->
+

@@ -7,10 +7,8 @@
  */
 
 import sbt.*
-import sbt.Keys.{resolvers, *}
-import com.lightbend.paradox.sbt.ParadoxPlugin.autoImport.*
+import sbt.Keys.{baseDirectory, mappings, sourceDirectory, *}
 import com.typesafe.sbt.site.SiteScaladocPlugin.autoImport.SiteScaladoc
-import sbt.Keys.{baseDirectory, mappings, sourceDirectory}
 import com.typesafe.sbt.site.SitePlugin.autoImport.{makeSite, siteSourceDirectory, siteSubdirName}
 import Dependencies.*
 import scoverage.ScoverageKeys.{coverageEnabled, coverageExcludedFiles}
@@ -129,28 +127,5 @@ object Settings {
     )
 
   lazy val pipelineSettings: Seq[Def.Setting[?]] = commonSettings ++ testSettings ++ addResolvers ++ coverageSettings
-
-  lazy val paradoxSettings: Seq[Def.Setting[?]] = Seq(
-    siteSourceDirectory := baseDirectory.value / "src" / "main" / "paradox",
-    makeSite / mappings ++= Seq(
-      file("LICENSE") -> "LICENSE",
-      file("src/assets/favicon.ico") -> "favicon.ico"
-    ),
-    paradoxProperties ++= Map(
-      "extref.rfc.base_url" -> "https://tools.ietf.org/html/rfc%s"
-    ),
-    paradoxTheme := Some(builtinParadoxTheme("generic")),
-    paradox / sourceDirectory := sourceDirectory.value / "src" / "main" / "paradox",
-    paradoxOverlayDirectories := Seq(
-      baseDirectory.value / "src" / "main" / "paradox"
-    ),
-    paradoxIllegalLinkPath := raw".*\.md".r,
-    paradoxRoots := Seq("index.html", "code-coverage-results.html").toList,
-
-    SiteScaladoc / siteSubdirName := Seq(
-      baseDirectory.value / "src" / "main" / "paradox"
-    ).toString()
-
-  )
 
 }
