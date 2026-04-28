@@ -1,6 +1,5 @@
+in progress ⌛
 # Zwick Measurement Tool App
-
-in progress
 
 # Requirements
 
