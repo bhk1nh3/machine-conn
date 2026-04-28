@@ -1,3 +1,7 @@
+@@@ index
+* [Data Products](data-products/index.md)
+@@@
+
 ## Curvedata OPP
 
 CurveData OPP is a data structure that attempts to standardize machine connectivity data into a standard format named [Open Production Protocol](https://github.boschdevcloud.com/NexeedFoundation/OpenProductionProtocol/tree/master/src/v1.0/content/product-quality/process-result)
@@ -407,12 +411,12 @@ It uses the [vasapi library](https://github.boschdevcloud.com/bios-asc/vasapi) t
 
 ## Derived Data Products
 
-| Data Product Name         | View Name(s)                                                                                                                     |
-|--------------------------|----------------------------------------------------------------------------------------------------------------------------------|
-| Radar MRR XML            | ccs_xml, mrr_xml_raw_vasapi                                                                                                      |
-| Atlas Copco Tightening   | scr_atlas_copco_tightening                                                                                                       |
-| Hybrid Optical Bonding   | hob_locationresults_mitsplc,hob_locationresults_loader,hob_locationresults_unloader                                              |
-| Zwick Measurement Tool   | tfm_zwickmeasurement                                                                                                             |
-| Automold Transfermolding | tfm_asmpt_aoi,tfm_asmpt_cleaning,tfm_asmpt_degating,tfm_asmpt_error,tfm_asmpt_media,tfm_asmpt_molding,tfm_asmpt_parameterchange,tfm_asmpt_performance |
-| Viscom AOI Haran XML     | oi_viscom_xml_events                                                                                                             |
-| BWW KNS Bonder           | bww_kns_bonder                                                                                                                   |
+| Data Product Name                                                     | View Name(s)                                                                                                                                        |
+|-----------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------|
+| @ref:[Radar MRR XML](data-products/radar.md)                          | ccs_xml, mrr_xml_raw_vasapi                                                                                                                         |
+| @ref:[Atlas Copco Tightening](data-products/atlas_copco.md)           | scr_atlas_copco_tightening                                                                                                                          |
+| @ref:[Hybrid Optical Bonding](data-products/hybridoptical-bonding.md) | hob_locationresults_mitsplc,hob_locationresults_loader,hob_locationresults_unloader                                                                 |
+| @ref:[Zwick Measurement Tool](data-products/zwick_measurements.md)    | tfm_zwickmeasurement                                                                                                                                |
+| @ref:[Automold Transfermolding](data-products/tfm_automolding.md)     | tfm_asmpt_aoi,tfm_asmpt_cleaning,tfm_asmpt_degating,tfm_asmpt_error,tfm_asmpt_media,tfm_asmpt_molding,tfm_asmpt_parameterchange,tfm_asmpt_performance |
+| @ref:[Viscom AOI Haran XML](data-products/viscom_aoi_haran_xml.md)    | oi_viscom_xml_events                                                                                                                                |
+| @ref:[BWW KNS Bonder](data-products/bww_kns_bonder.md)                | bww_kns_bonder                                                                                                                                      |
