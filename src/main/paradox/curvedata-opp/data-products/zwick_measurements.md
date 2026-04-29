@@ -1,4 +1,4 @@
-in progress ⌛
+Work in progress ⌛
 # Zwick Measurement Tool App
 
 # Requirements
