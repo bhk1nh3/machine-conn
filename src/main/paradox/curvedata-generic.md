@@ -93,3 +93,10 @@ It uses the [vasapi library](https://github.boschdevcloud.com/bios-asc/vasapi) t
 |----------------------|------------------------------------------------------------------------------------------------------|
 | ServoPress Promess | servopress_promess_cycle,servopress_promess_variables, servopress_promess_curves                     |
 | QDAS             | qdas_pull_bww,qdas_pull_lsb,qdas_shear_bww, qdas_shear_lsb, qdas_wli_bww, qdas_wli_ldf,qdas_wli_lsb,qdas_wli_ssa |
+
+## Assumption and Convention
+
+* The pipeline reads kafka topic from a different pattern such as `kfkhwshared00.kfkhwshared00.<plant>.stream.machine-conn-generic.json.processed` other than standard pattern `kfkhwshared00.<plant>.<plant>.stream.machine-conn-generic.json.processed`. This is because certain plants which doesn't have dedicate FLOW asetup are deployed in central-p FLOW instance.
+* view creation statement of Q-DAS is included in this pipeline, to avoid adding additional folder and use of separate compute. In future these views can be removed once the plant users are familiar to use consolidated view `qdas_spc`.
+* Q-DAS views statement are specific to RTP2 only.
+* For promess, Gaugings data is not mapped in flow connectors ( this as per requirement , aligned with ANP Plant PDO)
