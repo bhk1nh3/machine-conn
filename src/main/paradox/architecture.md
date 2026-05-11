@@ -18,7 +18,7 @@ Not every version introduced architectural changes, so only selected versions ar
 ## Version 2.0 – Flow + MAP
 
 With this version pipeline was migrated to MAP with Confluent Cloud Kafka and Delta tables on Azure
-Databricks. In here , a pre-processing app named OPP converter was introduced which handled transforming any source format data into standard OPP format.
+Databricks. In here , a pre-processing app named [OPP converter](https://pages.github.boschdevcloud.com/bios-asc/flow-connectors/machine-process-converters/index.html) was introduced which handled transforming any source format data into standard OPP format.
 
 For more info OPP Converter, see [here](https://pages.github.boschdevcloud.com/bios-asc/flow-connectors/machine-process-converters/index.html)
 
