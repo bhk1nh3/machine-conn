@@ -14,6 +14,7 @@ import org.apache.spark.sql.functions.{
   col,
   current_date,
   current_timestamp,
+  to_date,
   explode,
   from_json,
   lit,
@@ -136,7 +137,6 @@ object OppTransformation {
         col("timestamp")
       )
       .select(
-        // Common base fields from header
         col("domain_req.content.referenceId").alias("reference_id"),
         when(
           col("item.identifier.type") === "uniquePartId",
@@ -154,8 +154,6 @@ object OppTransformation {
         col("header.source.context.toolPos").alias("location_tool_pos"),
         col("header.source.context.workPos").alias("location_work_pos"),
         col("header.source.context.messageName").alias("message_name"),
-
-        // Process fields from domain request content
         col("domain_req.content.processTypeId").alias("process_type_id"),
         col("domain_req.content.result").alias("process_result"),
         col("domain_req.content.processStartTimestamp")
@@ -164,22 +162,16 @@ object OppTransformation {
         col("domain_req.content.processEndTimestamp")
           .cast("timestamp")
           .alias("process_end_timestamp"),
-
-        // Program fields (flattened)
         col("domain_req.content.program.id").alias("program_id"),
         col("domain_req.content.program.name").alias("program_name"),
         col("domain_req.content.program.lastChangedTimestamp")
           .alias("program_last_changed_timestamp"),
-
-        // Item fields (flattened)
         col("item.typeNumber").alias("type_number"),
         col("item.typeVariant").alias("type_variant"),
         col("item.typeVersion").alias("type_version"),
         col("item.batch").alias("batch"),
         col("item.resultCode").cast("string").alias("result_code"),
         col("item.processingCode").cast("int").alias("processing_code"),
-
-        // Complex nested structures
         col("item.signals").alias("signals"),
         col("group").alias("group"),
         col("progress").alias("progress"),
@@ -187,14 +179,10 @@ object OppTransformation {
         col("domain_req.groupContent").alias("domain_request_group_content"),
         col("domain_req.content.measurements").alias("measurements_array"),
         col("domain_req.content.processValues").alias("process_values_array"),
-
-        // Custom extension fields
         col("header.source.customExtension").alias("source_custom_extension"),
         col("domain_req.content.customExtension")
           .alias("content_custom_extension"),
         col("item.customExtension").alias("item_custom_extension"),
-
-        // Additional fields (kept as reference)
         col("header.type").alias("_header_type"),
         col("header.sender.id").alias("_sender_id"),
         col("header.sender.type").alias("_sender_type"),
@@ -209,15 +197,20 @@ object OppTransformation {
           .alias("_domain_request_timestamp"),
         col("domain_req.senderCorrelationId")
           .alias("_domain_request_sender_correlation_id"),
-
-        // Kafka metadata fields
         col("offset").alias("kafka_offset"),
         col("partition").cast("bigint").alias("kafka_partition"),
         col("topic").alias("kafka_topic"),
         col("timestamp").alias("kafka_timestamp"),
         current_timestamp().alias("pipeline_processed_timestamp"),
         col("header.source.context.sapPlantId").alias("sap_plant_id"),
-        current_date().cast("string").alias("pipeline_processed_date")
+
+        // ✅ Updated line
+        when(
+          col("domain_req.content.processEndTimestamp").isNull(),
+          current_date().cast("string")
+        ).otherwise(
+          to_date(col("domain_req.content.processEndTimestamp")).cast("string")
+        ).alias("pipeline_processed_date")
       )
   }
 
