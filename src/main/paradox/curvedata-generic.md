@@ -96,7 +96,7 @@ It uses the [vasapi library](https://github.boschdevcloud.com/bios-asc/vasapi) t
 
 ## Assumption and Convention
 
-* The pipeline reads kafka topic from a different pattern such as `kfkhwshared00.kfkhwshared00.<plant>.stream.machine-conn-generic.json.processed` other than standard pattern `kfkhwshared00.<plant>.<plant>.stream.machine-conn-generic.json.processed`. This is because certain plants which doesn't have dedicate FLOW asetup are deployed in central-p FLOW instance.
-* view creation statement of Q-DAS is included in this pipeline, to avoid adding additional folder and use of separate compute. In future these views can be removed once the plant users are familiar to use consolidated view `qdas_spc`.
+* The pipeline reads kafka topic from a different pattern such as `kfkhwshared00.kfkhwshared00.<plant>.stream.machine-conn-generic.json.processed` other than standard pattern `kfkhwshared00.<plant>.<plant>.stream.machine-conn-generic.json.processed`. This is because certain plants which doesn't have dedicated FLOW setup, are deployed in central-p FLOW instance.
+* The view creation statement of Q-DAS is included in this pipeline, to avoid adding additional folder and use of separate compute. In future these views can be removed once the plant users are familiar to use consolidated view `qdas_spc`.
 * Q-DAS views statement are specific to RTP2 only.
 * For promess, Gaugings data is not mapped in flow connectors ( this as per requirement , aligned with ANP Plant PDO)
