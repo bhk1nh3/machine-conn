@@ -1,7 +1,7 @@
 @@@ index
 * [Data Products](data-products/index.md)
-  @@@
-* 
+@@@
+
 ## Curvedata OPP
 
 CurveData OPP is a data structure that attempts to standardize machine connectivity data into a standard format named [Open Production Protocol](https://github.boschdevcloud.com/NexeedFoundation/OpenProductionProtocol/tree/master/src/v1.0/content/product-quality/process-result)
