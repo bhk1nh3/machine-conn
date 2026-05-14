@@ -100,3 +100,7 @@ It uses the [vasapi library](https://github.boschdevcloud.com/bios-asc/vasapi) t
 * The view creation statement of Q-DAS is included in this pipeline, to avoid adding additional folder and use of separate compute. In future these views can be removed once the plant users are familiar to use consolidated view `qdas_spc`.
 * Q-DAS views statement are specific to RTP2 only.
 * For promess, Gaugings data is not mapped in flow connectors ( this as per requirement , aligned with ANP Plant PDO)
+
+@@@ index
+* [Data Products](data-products/index.md)
+@@@
