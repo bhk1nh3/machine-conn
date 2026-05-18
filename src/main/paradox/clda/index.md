@@ -222,3 +222,6 @@ The `clda` module in this repository implements the pipeline for CLDA data. The 
 
 - [CLDA Project Documentation](https://inside-docupedia.bosch.com/confluence/x/tpL86w)
 
+@@@ index
+* [Data Products](data-products/index.md)
+@@@

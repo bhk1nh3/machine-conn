@@ -37,7 +37,7 @@ The requirements are grouped by release version. For each version you will find:
 ## Use Case (Process/Machine) Specific Requirement
 
 @@@ index
-* [CurveData Generic](curvedata-generic.md)
-* [CurveData OPP](curvedata-opp.md)
-* [CLDA](clda.md)
+* [CurveData Generic](curvedata-generic/index.md)
+* [CurveData OPP](curvedata-opp/index.md)
+* [CLDA](clda/index.md)
 @@@
