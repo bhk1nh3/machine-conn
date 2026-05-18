@@ -142,9 +142,40 @@ bios-asc/machine-conn-pipelines
   <li><a href="user-documentation.html" class="page">User Documentation for MAP</a></li>
   <li><a href="requirements.html" class="page">Requirements</a>
   <ul>
-    <li><a href="curvedata-generic.html" class="page">Curvedata Generic</a></li>
-    <li><a href="curvedata-opp.html" class="page">Curvedata OPP</a></li>
-    <li><a href="clda.html" class="page">CLDA</a></li>
+    <li><a href="curvedata-generic/index.html" class="page">Curvedata Generic</a>
+    <ul>
+      <li><a href="curvedata-generic/data-products/index.html" class="page">Data Products</a>
+      <ul>
+        <li><a href="curvedata-generic/data-products/qdas.html" class="page">QDAS</a></li>
+        <li><a href="curvedata-generic/data-products/servopromess.html" class="page">servopomess</a></li>
+      </ul></li>
+    </ul></li>
+    <li><a href="curvedata-opp/index.html" class="page">Curvedata OPP</a>
+    <ul>
+      <li><a href="curvedata-opp/data-products/index.html" class="page">Data Products</a>
+      <ul>
+        <li><a href="curvedata-opp/data-products/atlas_copco.html" class="page">Atlas_copco</a></li>
+        <li><a href="curvedata-opp/data-products/bww_kns_bonder.html" class="page">Bww Kns Bonder</a></li>
+        <li><a href="curvedata-opp/data-products/hybridoptical-bonding.html" class="page">Hybrid Optical Bonding</a></li>
+        <li><a href="curvedata-opp/data-products/radar.html" class="page">Radar</a></li>
+        <li><a href="curvedata-opp/data-products/rexorth_tightening.html" class="page">Rexorth Tightening</a></li>
+        <li><a href="curvedata-opp/data-products/tfm_automolding.html" class="page">TFM Automolding</a></li>
+        <li><a href="curvedata-opp/data-products/viscom_aoi_haran_xml.html" class="page">Viscom Aoi Haran</a></li>
+        <li><a href="curvedata-opp/data-products/zwick_measurements.html" class="page">Zwick Measurement Tool App</a></li>
+      </ul></li>
+    </ul></li>
+    <li><a href="clda/index.html" class="page">CLDA</a>
+    <ul>
+      <li><a href="clda/data-products/index.html" class="page">Data Products</a>
+      <ul>
+        <li><a href="clda/data-products/adt_discrete_values.html" class="page">adt_discrete_values</a></li>
+        <li><a href="clda/data-products/environment_cabinet.html" class="page">environment cabinet</a></li>
+        <li><a href="clda/data-products/plc_energy_data.html" class="page">plc energy data</a></li>
+        <li><a href="clda/data-products/smp_discret_values.html" class="page">smp discrete values</a></li>
+        <li><a href="clda/data-products/twa_discrete_values.html" class="page">twa discrete values</a></li>
+        <li><a href="clda/data-products/xts_cycletime.html" class="page">xts cycletime</a></li>
+      </ul></li>
+    </ul></li>
   </ul></li>
   <li><a href="architecture.html" class="active page">Architecture</a></li>
 </ul>
@@ -166,7 +197,7 @@ bios-asc/machine-conn-pipelines
 <ul style="display: none">
 <li class="md-nav__item md-version" id="project.version">
 <label class="md-nav__link" for="__version">
-<i class="md-icon" title="Version">label_outline</i> 2.9.1*
+<i class="md-icon" title="Version">label_outline</i> 2.10.0*
 </label>
 </li>
 </ul>
@@ -209,7 +240,7 @@ bios-asc/machine-conn-pipelines
 <p>The following sections show a high-level design of the Machine Connectivity pipeline and how it evolved over time. Not every version introduced architectural changes, so only selected versions are depicted here.</p>
 <hr/>
 <h2><a href="#version-2-0-flow-map" name="version-2-0-flow-map" class="anchor"><span class="anchor-link"></span></a>Version 2.0 – Flow + MAP</h2>
-<p>With this version pipeline was migrated to MAP with Confluent Cloud Kafka and Delta tables on Azure Databricks. In here , a pre-processing app named OPP converter was introduced which handled transforming any source format data into standard OPP format.</p>
+<p>With this version pipeline was migrated to MAP with Confluent Cloud Kafka and Delta tables on Azure Databricks. In here , a pre-processing app named <a href="https://pages.github.boschdevcloud.com/bios-asc/flow-connectors/machine-process-converters/index.html">OPP converter</a> was introduced which handled transforming any source format data into standard OPP format.</p>
 <p>For more info OPP Converter, see <a href="https://pages.github.boschdevcloud.com/bios-asc/flow-connectors/machine-process-converters/index.html">here</a></p>
 <a href="architecture_v2.png" target="_blank">
   <img src="architecture_v2.png" alt="Machine Connectivity 2 Architecture" width="1300" />
@@ -248,7 +279,7 @@ bios-asc/machine-conn-pipelines
 </div>
 <div class="print-only">
 <span class="md-source-file md-version">
-2.9.1*
+2.10.0*
 </span>
 </div>
 </article>
@@ -258,7 +289,7 @@ bios-asc/machine-conn-pipelines
 <footer class="md-footer">
 <div class="md-footer-nav">
 <nav class="md-footer-nav__inner md-grid">
-<a href="clda.html" title="CLDA" class="md-flex md-footer-nav__link md-footer-nav__link--prev" rel="prev">
+<a href="clda/data-products/xts_cycletime.html" title="xts cycletime" class="md-flex md-footer-nav__link md-footer-nav__link--prev" rel="prev">
 <div class="md-flex__cell md-flex__cell--shrink">
 <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
 </div>
@@ -267,7 +298,7 @@ bios-asc/machine-conn-pipelines
 <span class="md-footer-nav__direction">
 Previous
 </span>
-CLDA
+xts cycletime
 </span>
 </div>
 </a>
