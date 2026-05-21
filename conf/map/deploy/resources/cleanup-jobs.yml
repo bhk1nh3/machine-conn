@@ -22,19 +22,6 @@ resources:
         on_success:
           - id: ${var.teams_notification_channel_id}
       tasks:
-        - task_key: Cleanup_curve_data_Generic_Pipeline_Tables
-          description: Drop all related curve data pipeline tables and views.
-          libraries:
-            - jar: ../artifacts/machine-conn-pipelines_*-assembly.jar
-          spark_jar_task:
-            main_class_name: com.bosch.asc.pipelines.curvedata.CurvedataGeneric
-            parameters: [map-curvedata-generic/cleanup.tables.application.conf]
-          job_cluster_key: dbw-jc-dbr-16-4lts-sn
-          health:
-            rules:
-              - metric: RUN_DURATION_SECONDS
-                op: GREATER_THAN
-                value: 600
         - task_key: Cleanup_curve_data_OPP_Pipeline_Tables
           description: Drop all related curve data pipeline tables and views.
           libraries:

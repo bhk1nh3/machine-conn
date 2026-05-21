@@ -10,7 +10,7 @@
           ]
       },
       "process_jobs": {
-        "machine-pipelines-setup-init": {
+        "curvedata-pipeline-streams": {
           "run_flags": [
             "--refresh-all",
             "--restart",
@@ -24,26 +24,10 @@
             "--refresh-all",
             "--restart"
           ]
-        },
-
-        "clda-pipeline-cleanup": {
-          "run_flags": [
-            "--refresh-all",
-            "--restart"
-          ]
-        },
-        "singles-processes-cleanup": {
-          "run_flags": [
-            "--refresh-all",
-            "--restart"
-          ]
         }
       },
       "cleanup_volume_paths": [
-        "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/curvedata_opp/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR",
-        "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/curvedata_generic/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR",
-        "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/clda/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR",
-        "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/ipn-processes-eps/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR"
+        "dbfs:/Volumes/$BUNDLE_VAR_DATABRICKS_CATALOG_NAME/x_ppl/machine-config/curvedata_opp/$BUNDLE_VAR_DATABRICKS_BUNDLE_DESIGNATOR"
       ]
     },
     "quality-assurance": {
