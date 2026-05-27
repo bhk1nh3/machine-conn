@@ -73,7 +73,7 @@ jobs:
           printf 'deployment_bundle_path=%s\n' "$DEPLOYMENT_BUNDLE_PATH" \
             >> "$GITHUB_OUTPUT"
           printf 'deployment_matrix=%s\n' \
-            "$(jq -c --arg target "development" \
+            "$(jq -c --arg target "production" \
             '.bundle_targets[$target].deployment_matrix' \
             "$DEPLOYMENT_CONFIG_FILE")" >> "$GITHUB_OUTPUT"
           printf 'pipeline_artifacts=["%s"]\n' \
