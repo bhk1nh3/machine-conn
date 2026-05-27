@@ -1,0 +1,100 @@
+# Copyright (c) 2025 Robert Bosch GmbH and its subsidiaries.
+# This program and the accompanying materials are made available under
+# the terms of the Bosch Internal Open Source License v4
+# which accompanies this distribution, and is available at
+# http://bios.intranet.bosch.com/bioslv4.txt
+
+#
+# GitHub workflow for MACHINE CONNECTIVITY pipeline tag-based production deployment
+#
+
+name: 'MACHINE CONNECTIVITY Pipelines - Tag-based production deployment'
+
+on:
+  push:
+    tags:
+      - 'v*'
+    # NO paths filter — tag pushes must always trigger
+
+jobs:
+  call-sbt-common-build:
+    name: 'Call SBT common build (tag)'
+    uses: bios-asc/de-shared-workflows/.github/workflows/sbt-common-build.yml@v0.4.7
+    with:
+      publish_snapshot: 'false'
+      skip_release: true
+    permissions:
+      contents: write
+    secrets: inherit
+
+  prepare-databricks-pipeline-deployment:
+    name: 'Prepare Databricks pipeline deployment'
+    permissions:
+      contents: read
+    runs-on: [ raas-external-small ]
+    needs: call-sbt-common-build
+    defaults:
+      run:
+        shell: bash
+    env:
+      DEPLOYMENT_BUNDLE_PATH: conf/map/deploy
+      DEPLOYMENT_CONFIG_FILE: databricks-deployment-properties.json
+    outputs:
+      deployment_bundle_path: ${{ steps.set-variables.outputs.deployment_bundle_path }}
+      deployment_matrix: ${{ steps.set-variables.outputs.deployment_matrix }}
+      pipeline_artifacts: ${{ steps.set-variables.outputs.pipeline_artifacts }}
+    steps:
+      - name: 'Checkout repository'
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          sparse-checkout: conf/map/deploy
+          sparse-checkout-cone-mode: true
+
+      # Safety check to ensure released artifact URL is valid before production deployment.
+      # Fails fast if artifact URL is empty (Artifactory propagation delay) or
+      # contains SNAPSHOT (which should never reach production).
+      - name: 'Validate artifact URL is not empty'
+        run: |
+          artifact_url="${{ needs.call-sbt-common-build.outputs.artifact_url }}"
+          if [ -z "$artifact_url" ]; then
+            echo "::error::artifact_url is empty. Release artifact may not have been published yet."
+            exit 1
+          fi
+          if [[ "$artifact_url" == *"SNAPSHOT"* ]]; then
+            echo "::error::artifact_url contains SNAPSHOT. A release artifact is required for production."
+            exit 1
+          fi
+          echo "artifact_url is valid: $artifact_url"
+
+      - name: 'Set deployment variables'
+        id: set-variables
+        working-directory: conf/map/deploy
+        run: |
+          printf 'deployment_bundle_path=%s\n' "$DEPLOYMENT_BUNDLE_PATH" \
+            >> "$GITHUB_OUTPUT"
+          printf 'deployment_matrix=%s\n' \
+            "$(jq -c --arg target "production" \
+            '.bundle_targets[$target].deployment_matrix' \
+            "$DEPLOYMENT_CONFIG_FILE")" >> "$GITHUB_OUTPUT"
+          printf 'pipeline_artifacts=["%s"]\n' \
+            "${{ needs.call-sbt-common-build.outputs.artifact_url }}" \
+            >> "$GITHUB_OUTPUT"
+
+  call-databricks-pipeline-deployment:
+    name: 'Call Databricks pipeline deployment'
+    uses: bios-asc/imagen/.github/workflows/shared-databricks-pipeline-deployment.yml@release/v2.1.0
+    needs: prepare-databricks-pipeline-deployment
+    permissions:
+      contents: read
+    strategy:
+      matrix:
+        ${{ fromJSON(needs.prepare-databricks-pipeline-deployment.outputs.deployment_matrix) }}
+      fail-fast: true
+      max-parallel: 3
+    with:
+      environment: ${{ matrix.environment }}
+      bundle_path: ${{ needs.prepare-databricks-pipeline-deployment.outputs.deployment_bundle_path }}
+      pipeline_artifacts: ${{ needs.prepare-databricks-pipeline-deployment.outputs.pipeline_artifacts }}
+      run_deployment: true
+      cleanup_deployment: false
+    secrets: inherit
