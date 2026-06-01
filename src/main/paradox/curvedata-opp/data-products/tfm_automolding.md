@@ -29,18 +29,6 @@ Source machine:
 
 ### (1) Source Configuration
 
-| Version | Type | Title                                          | Description | References                                                                                                                                    |
-|---------|------|------------------------------------------------|-------------|-----------------------------------------------------------------------------------------------------------------------------------------------|
-| 1.0.0   |Functional/Non-Functional    | Data Requirements                              |    Pipeline related info like retention,data source and it’s update frequency,data governence and data volume is maintained here.         | [TFM - ASM Transfermolding](https://inside-docupedia.bosch.com/confluence/spaces/AEDataManagement/pages/2947059580/TFM+-+ASM+Transfermolding) |
-| 1.0.0   | Functional     | Initial Machine Data Ingestion to MAP platform | The pipeline must support ingestion of machine data from all supported plant locations.             |                                                                                                                                               |
-| 1.0.0   | Functional     | Provide data with short latency ( < 5 min )    |  Some use cases need to access data with lower latency to take corrective actions in production. Since these use cases are still human-centered (a person needs to take action).            |                                                                                                                                               |
-| 1.0.0   |   Non-Functional   | Data Quality Monitoring                        | As per data requirements, this pipeline requires a data completeness check. It should be measured and reported continuously how well the pipeline does with regard to this data quality metric.             | [PJASC-15866](https://rb-tracker.bosch.com/tracker01/browse/PJASC-15866)                                                                      |
-| 2.0.0   | Functional     |  Onboard OPP data to MAP                                               | Ingest machine data into MAP in OPP format.             | [PJASC-14305](https://rb-tracker.bosch.com/tracker01/browse/PJASC-14305)                                                                      |
-| 2.9.1   | Functional     |  create user view on top of OPP tables                                               |    For this pipeline views are created filtering prefix tfm.          | [PJASC-16119](https://rb-tracker.bosch.com/tracker01/browse/PJASC-16119)                                                                      |
-
-
-### (2) Message Definition
-
 Specifications:
 
   | Name  | Value                                                                                             |

@@ -1,4 +1,7 @@
 # QDAS
+Q-DAS GmbH is a company providing several solutions for SW based technical statistics. It is widely used within Bosch for various applications such as general statistics, machine capability calculations (cmk/ cpk values), SPC measurement and tracking (Statistical process control) or measurement equipment capability calculations.
+
+All calculation backgrounds such as statistically allowed distribution models etc. are centrally defined in collaboration with the central quality departments and pre-defined and pre-selected for all RB users.
 # Requirements
 
 | Version | Type                      | Title                                 | Description                                                                                                                                                                                     | References                                                                                                                                             |
@@ -25,15 +28,6 @@ Source Database:
 |Q-DAS plant Overview | P0074(RtP2)|https://inside-docupedia.bosch.com/confluence/x/Ki5dSQ   |
 |Database Details RtP2 |Name/ No.: "DB_SPC_PROD_10155_SQL" |   |
 |   Get access for user|	Step by step tutorial by CI available|	https://inside-docupedia.bosch.com/confluence/x/As0Qi |
-
-
-
-| Database Details             |           |          |   |
-|------------------------------|-----------|----------|---|
-| Value Database               | Sqlserver | SPC_U115 |db-spc-emea-HA3.bosch.com (new) / FE0SQC35.de.bosch.com\INST01,56482 (old)   |           |
-| Data source machine supplier | Access    |          | \\bosch.com\dfsrb\DfsDE\DIV\CI\BC\SPC-PLATFORM_P\Plant\P0074\V12\Databases\QDAS_CONFIG.MDB  |
-
-
 
 
 ### (1) architecture
