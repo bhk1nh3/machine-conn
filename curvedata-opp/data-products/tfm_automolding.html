@@ -154,7 +154,7 @@ bios-asc/machine-conn-pipelines
     <ul>
       <li><a href="../../curvedata-opp/data-products/index.html" class="page">Data Products</a>
       <ul>
-        <li><a href="../../curvedata-opp/data-products/atlas_copco.html" class="page">Atlas_copco</a></li>
+        <li><a href="../../curvedata-opp/data-products/atlas_copco.html" class="page">Atlas copco</a></li>
         <li><a href="../../curvedata-opp/data-products/bww_kns_bonder.html" class="page">Bww Kns Bonder</a></li>
         <li><a href="../../curvedata-opp/data-products/hybridoptical-bonding.html" class="page">Hybrid Optical Bonding</a></li>
         <li><a href="../../curvedata-opp/data-products/radar.html" class="page">Radar</a></li>
@@ -189,7 +189,6 @@ bios-asc/machine-conn-pipelines
     <ul>
       <li><a href="../../curvedata-opp/data-products/tfm_automolding.html#0-machine-configuration" class="header">(0) Machine Configuration</a></li>
       <li><a href="../../curvedata-opp/data-products/tfm_automolding.html#1-source-configuration" class="header">(1) Source Configuration</a></li>
-      <li><a href="../../curvedata-opp/data-products/tfm_automolding.html#2-message-definition" class="header">(2) Message Definition</a></li>
     </ul></li>
   </ul></li>
 </ul>
@@ -199,7 +198,7 @@ bios-asc/machine-conn-pipelines
 <ul style="display: none">
 <li class="md-nav__item md-version" id="project.version">
 <label class="md-nav__link" for="__version">
-<i class="md-icon" title="Version">label_outline</i> 2.10.0*
+<i class="md-icon" title="Version">label_outline</i> 2.11.0*
 </label>
 </li>
 </ul>
@@ -219,7 +218,6 @@ bios-asc/machine-conn-pipelines
     <ul>
       <li><a href="../../curvedata-opp/data-products/tfm_automolding.html#0-machine-configuration" class="header">(0) Machine Configuration</a></li>
       <li><a href="../../curvedata-opp/data-products/tfm_automolding.html#1-source-configuration" class="header">(1) Source Configuration</a></li>
-      <li><a href="../../curvedata-opp/data-products/tfm_automolding.html#2-message-definition" class="header">(2) Message Definition</a></li>
     </ul></li>
   </ul></li>
 </ul>
@@ -318,62 +316,6 @@ bios-asc/machine-conn-pipelines
   </tbody>
 </table>
 <h3><a href="#1-source-configuration" name="1-source-configuration" class="anchor"><span class="anchor-link"></span></a>(1) Source Configuration</h3>
-<table>
-  <thead>
-    <tr>
-      <th>Version </th>
-      <th>Type </th>
-      <th>Title </th>
-      <th>Description </th>
-      <th>References </th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>1.0.0 </td>
-      <td>Functional/Non-Functional </td>
-      <td>Data Requirements </td>
-      <td>Pipeline related info like retention,data source and it’s update frequency,data governence and data volume is maintained here. </td>
-      <td><a href="https://inside-docupedia.bosch.com/confluence/spaces/AEDataManagement/pages/2947059580/TFM+-+ASM+Transfermolding">TFM - ASM Transfermolding</a> </td>
-    </tr>
-    <tr>
-      <td>1.0.0 </td>
-      <td>Functional </td>
-      <td>Initial Machine Data Ingestion to MAP platform </td>
-      <td>The pipeline must support ingestion of machine data from all supported plant locations. </td>
-      <td> </td>
-    </tr>
-    <tr>
-      <td>1.0.0 </td>
-      <td>Functional </td>
-      <td>Provide data with short latency ( &lt; 5 min ) </td>
-      <td>Some use cases need to access data with lower latency to take corrective actions in production. Since these use cases are still human-centered (a person needs to take action). </td>
-      <td> </td>
-    </tr>
-    <tr>
-      <td>1.0.0 </td>
-      <td>Non-Functional </td>
-      <td>Data Quality Monitoring </td>
-      <td>As per data requirements, this pipeline requires a data completeness check. It should be measured and reported continuously how well the pipeline does with regard to this data quality metric. </td>
-      <td><a href="https://rb-tracker.bosch.com/tracker01/browse/PJASC-15866">PJASC-15866</a> </td>
-    </tr>
-    <tr>
-      <td>2.0.0 </td>
-      <td>Functional </td>
-      <td>Onboard OPP data to MAP </td>
-      <td>Ingest machine data into MAP in OPP format. </td>
-      <td><a href="https://rb-tracker.bosch.com/tracker01/browse/PJASC-14305">PJASC-14305</a> </td>
-    </tr>
-    <tr>
-      <td>2.9.1 </td>
-      <td>Functional </td>
-      <td>create user view on top of OPP tables </td>
-      <td>For this pipeline views are created filtering prefix tfm. </td>
-      <td><a href="https://rb-tracker.bosch.com/tracker01/browse/PJASC-16119">PJASC-16119</a> </td>
-    </tr>
-  </tbody>
-</table>
-<h3><a href="#2-message-definition" name="2-message-definition" class="anchor"><span class="anchor-link"></span></a>(2) Message Definition</h3>
 <p>Specifications:</p>
 <table>
   <thead>
@@ -406,7 +348,7 @@ bios-asc/machine-conn-pipelines
 </div>
 <div class="print-only">
 <span class="md-source-file md-version">
-2.10.0*
+2.11.0*
 </span>
 </div>
 </article>
