@@ -12,10 +12,10 @@ import CustomParadoxSettings.paradoxSettings
 import Settings.*
 
 lazy val buildSettings = Seq(
-  crossScalaVersions := Seq("2.12.18","2.13.16"),
   organization := "com.bosch.asc.pipelines",
   semanticdbEnabled := true,
-  semanticdbVersion := scalafixSemanticdb.revision
+  semanticdbVersion := scalafixSemanticdb.revision,
+  ThisBuild / scapegoatVersion := "3.3.4"
 )
 
 enablePlugins(
@@ -217,4 +217,3 @@ lazy val radar = (project in file("radar"))
   .dependsOn(
     basePipeline
   )
-

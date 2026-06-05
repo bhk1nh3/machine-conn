@@ -16,15 +16,15 @@ object Dependencies {
    *
    * Define general versions of used libraries
    */
-  private val sparkVersion: String = "3.5.3"
-  val sparkVersionPrefix = "3.5"
-  val icebergVersion = "1.7.1"
+  private val sparkVersion: String = "4.1.1"
+  val sparkVersionPrefix = "4.1"
+  val icebergVersion = "1.10.1"
 
   val coreDependencies: Seq[ModuleID] = Seq(
-    "com.bosch.asc" %% "vasapi" % "2.4.2",
-    "com.bosch.asc" %% "vasapi-map-utils" % "2.4.2",
+    "com.bosch.asc" %% "vasapi" % "3.0.1-SNAPSHOT",
+    "com.bosch.asc" %% "vasapi-map-utils" % "3.0.1-SNAPSHOT",
     "org.apache.spark" %% "spark-sql" % sparkVersion % Provided,
-    "com.beachape" %% "enumeratum" % "1.7.0"
+    "com.beachape" %% "enumeratum" % "1.9.7"
   )
 
   val fixedDependencies: Seq[ModuleID] = Seq(
@@ -32,12 +32,9 @@ object Dependencies {
   )
 
   val testDependencies: Seq[ModuleID] = Seq(
-    "org.mockito" %% "mockito-scala" % "2.0.0" % Test,
-    "com.holdenkarau" %% "spark-testing-base" % s"${sparkVersion}_2.0.1" % Test,
-    "org.scalatest" %% "scalatest" % "3.2.19" % Test,
-    "io.delta" %% "delta-spark" % "3.3.1" % Test,
-    "org.apache.iceberg" %% s"iceberg-spark-runtime-${sparkVersionPrefix}" % icebergVersion % Test,
-    "org.apache.spark" %% "spark-sql-kafka-0-10" % sparkVersion % Test
+    "org.mockito" %% "mockito-scala" % "2.2.1" % Test,
+    "org.scalatest" %% "scalatest" % "3.2.20" % Test,
+    "org.apache.spark" %% "spark-sql-kafka-0-10" % "4.1.2" % Test
   )
 
 }

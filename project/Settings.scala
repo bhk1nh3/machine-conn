@@ -9,33 +9,33 @@
 import sbt.*
 import sbt.Keys.{baseDirectory, mappings, sourceDirectory, *}
 import com.typesafe.sbt.site.SiteScaladocPlugin.autoImport.SiteScaladoc
-import com.typesafe.sbt.site.SitePlugin.autoImport.{makeSite, siteSourceDirectory, siteSubdirName}
+import com.typesafe.sbt.site.SitePlugin.autoImport.{
+  makeSite,
+  siteSourceDirectory,
+  siteSubdirName
+}
 import Dependencies.*
 import scoverage.ScoverageKeys.{coverageEnabled, coverageExcludedFiles}
 
 object Settings {
 
   /** General project related configuration
-   *
-   * Define common project related properties
-   *
-   */
+    *
+    * Define common project related properties
+    */
   lazy private val baseSettings = Seq(
-
     organization := "com.bosch.asc.pipelines",
 
     /** General Scala configuration
-     *
-     * Define scala/scalac options
-     *
-     * scalaVersion  : scala version to be used in the project
-     * scalacOptions : scala compiler settings
-     * scalacOptions in doc: scala compiler options for scaladoc creation
-     *
-     */
-    scalaVersion := "2.13.16",
-    scalacOptions :=  {
-      val baseOptions = Seq(
+      *
+      * Define scala/scalac options
+      *
+      * scalaVersion : scala version to be used in the project scalacOptions :
+      * scala compiler settings scalacOptions in doc: scala compiler options for
+      * scaladoc creation
+      */
+    scalaVersion := "2.13.18",
+    scalacOptions := Seq(
       // warnings are reported as errors
       "-Xfatal-warnings",
       // linting options
@@ -49,18 +49,12 @@ object Settings {
       "-Ywarn-dead-code",
       "-Ywarn-numeric-widen",
       "-Ywarn-value-discard",
-      "-Xlint:nullary-unit"
-      )
-      if (scalaVersion.value.startsWith("2.12")) baseOptions
-      else
-        baseOptions ++ Seq(
-          // Additional compiler warnings enabled only in Scala 2.13+
-          // (not supported or cause errors in Scala 2.12)
-          "-Wunused:imports",
-          "-Wvalue-discard",
-          "-Wnumeric-widen"
-        )
-    },
+      "-Xlint:nullary-unit",
+      // Scala 2.13+ warnings
+      "-Wunused:imports",
+      "-Wvalue-discard",
+      "-Wnumeric-widen"
+    ),
     Compile / doc / scalacOptions := Seq(
       "-diagrams",
       "-groups",
@@ -71,22 +65,22 @@ object Settings {
     autoAPIMappings := true
   )
 
-
   lazy private val addResolvers = Seq(
     resolvers += "bidos" at "https://artifactory.boschdevcloud.com/artifactory/asc-de-generic-local/",
     resolvers += "cloudera-remote" at "https://artifactory.boschdevcloud.com/artifactory/cloudera-maven-remote/",
     resolvers += "maven-google" at "https://maven.google.com/"
   )
+
   /** Test configuration
-   *
-   * Define the settings only applied for testing.
-   *
-   * fork              : Test task need to be forked into new JVM to activate test-only JVM options
-   * parallelExecution : Run tests sequentially to easily spot failed tests
-   * logBuffered       : Disable the buffered loggingfor each test source.
-   * javaOptions       : Additional JVM options used only for testing (note that sequence needs
-   *                          to be appended).
-   */
+    *
+    * Define the settings only applied for testing.
+    *
+    * fork : Test task need to be forked into new JVM to activate test-only JVM
+    * options parallelExecution : Run tests sequentially to easily spot failed
+    * tests logBuffered : Disable the buffered loggingfor each test source.
+    * javaOptions : Additional JVM options used only for testing (note that
+    * sequence needs to be appended).
+    */
   lazy private val testSettings = Seq(
     Test / fork := true,
     Test / parallelExecution := false,
@@ -104,28 +98,28 @@ object Settings {
       "--add-opens=java.base/java.lang=ALL-UNNAMED"
     ),
 
-    /**
-     * We don't run our tests in parallel.
-     */
+    /** We don't run our tests in parallel.
+      */
     Test / parallelExecution := false,
     Test / publishArtifact := false
   )
 
-  lazy val coverageSettings: Seq[Def.Setting[?]] = Seq(
+  lazy val coverageSettings: Seq[Def.Setting[_]] = Seq(
     Test / coverageEnabled := true,
     coverageExcludedFiles := "target/.*;project/.*;./*.;api/.*;pipelines/.*;.github/.*;sbom/.*;"
   )
+
   /** Configuration of the MES DP project
-   *
-   * Use all common project related properties
-   *
-   */
-  lazy val commonSettings: Seq[Def.Setting[?]] = baseSettings ++
+    *
+    * Use all common project related properties
+    */
+  lazy val commonSettings: Seq[Def.Setting[_]] = baseSettings ++
     Seq(
       libraryDependencies ++= coreDependencies ++ testDependencies,
-      dependencyOverrides ++= fixedDependencies,
+      dependencyOverrides ++= fixedDependencies
     )
 
-  lazy val pipelineSettings: Seq[Def.Setting[?]] = commonSettings ++ testSettings ++ addResolvers ++ coverageSettings
+  lazy val pipelineSettings: Seq[Def.Setting[_]] =
+    commonSettings ++ testSettings ++ addResolvers ++ coverageSettings
 
 }
