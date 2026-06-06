@@ -30,7 +30,7 @@ class CurvedataOppTest
     with Logging {
 
   // use shared VasapiSparkSessionHelper setup
-  override val withDelta: Boolean = false
+  override val withDelta: Boolean = true
   implicit lazy val spark: SparkSession = vasapiTestSpark
 
   /** clean up to guarantee idempotent test runs register db and udfs, so that
