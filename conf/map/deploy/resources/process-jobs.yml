@@ -38,7 +38,7 @@ resources:
             on_success:
               - id: ${var.teams_notification_channel_id}
           max_retries: -1
-          min_retry_interval_millis: 60000
+          min_retry_interval_millis: 120000
           retry_on_timeout: false
           run_if: ALL_SUCCESS
           run_job_task:
@@ -96,7 +96,7 @@ resources:
             on_success:
               - id: ${var.teams_notification_channel_id}
           max_retries: -1
-          min_retry_interval_millis: 60000
+          min_retry_interval_millis: 120000
           retry_on_timeout: false
           libraries:
             - jar: ../artifacts/machine-conn-pipelines*-assembly.jar
@@ -115,7 +115,7 @@ resources:
             on_success:
               - id: ${var.teams_notification_channel_id}
           max_retries: -1
-          min_retry_interval_millis: 60000
+          min_retry_interval_millis: 120000
           retry_on_timeout: false
           libraries:
             - jar: ../artifacts/machine-conn-pipelines*-assembly.jar
@@ -133,7 +133,7 @@ resources:
             on_success:
               - id: ${var.teams_notification_channel_id}
           max_retries: -1
-          min_retry_interval_millis: 60000
+          min_retry_interval_millis: 120000
           retry_on_timeout: false
           libraries:
             - jar: ../artifacts/machine-conn-pipelines*-assembly.jar
@@ -151,7 +151,7 @@ resources:
             on_success:
               - id: ${var.teams_notification_channel_id}
           max_retries: -1
-          min_retry_interval_millis: 60000
+          min_retry_interval_millis: 120000
           retry_on_timeout: false
           libraries:
             - jar: ../artifacts/machine-conn-pipelines*-assembly.jar
@@ -170,7 +170,7 @@ resources:
             on_success:
               - id: ${var.teams_notification_channel_id}
           max_retries: -1
-          min_retry_interval_millis: 60000
+          min_retry_interval_millis: 120000
           retry_on_timeout: false
           libraries:
             - jar: ../artifacts/machine-conn-pipelines*-assembly.jar
@@ -189,7 +189,7 @@ resources:
             on_success:
               - id: ${var.teams_notification_channel_id}
           max_retries: -1
-          min_retry_interval_millis: 60000
+          min_retry_interval_millis: 120000
           retry_on_timeout: false
           libraries:
             - jar: ../artifacts/machine-conn-pipelines*-assembly.jar
