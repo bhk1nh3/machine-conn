@@ -44,6 +44,12 @@ trait BasePipeline extends Logging {
     val machineConfig = Pipeline.readVasapiConfig(confLocator)
     logInfo("vasapi configuration loaded")
 
+    val catalogName = sys.env.getOrElse("DATABRICKS_CATALOG_NAME", "")
+    if (catalogName.nonEmpty) {
+      spark.sql(s"USE CATALOG `$catalogName`")
+      logInfo(s"Catalog context set to: $catalogName")
+    }
+
     // Placeholder for custom UDF registration
     registerCustomUDFs()
 
