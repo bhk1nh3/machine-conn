@@ -62,6 +62,9 @@ resources:
         - job_cluster_key: dbw-jc-dbr-17-3lts-sn
           new_cluster:
             spark_version: 17.3.x-scala2.13
+            spark_conf:
+              spark.sql.ansi.enabled: "false"
+              spark.databricks.delta.schema.autoMerge.enabled: "true"
             spark_env_vars:
               DATABRICKS_CATALOG_NAME: ${var.DATABRICKS_CATALOG_NAME}
               DATABRICKS_BUNDLE_NAME: ${bundle.name}
@@ -204,6 +207,9 @@ resources:
         - job_cluster_key: "dbw-jc-dbr-17-3lts-xs"
           new_cluster:
             spark_version: 17.3.x-scala2.13
+            spark_conf:
+              spark.sql.ansi.enabled: "false"
+              spark.databricks.delta.schema.autoMerge.enabled: "true"
             spark_env_vars:
               DATABRICKS_CATALOG_NAME: ${var.DATABRICKS_CATALOG_NAME}
               DATABRICKS_BUNDLE_NAME: ${bundle.name}
@@ -268,6 +274,9 @@ resources:
         - job_cluster_key: dbw-jc-dbr-17-3lts-xs
           new_cluster:
             spark_version: 17.3.x-scala2.13
+            spark_conf:
+              spark.sql.ansi.enabled: "false"
+              spark.databricks.delta.schema.autoMerge.enabled: "true"
             spark_env_vars:
               DATABRICKS_CATALOG_NAME: ${var.DATABRICKS_CATALOG_NAME}
               DATABRICKS_BUNDLE_NAME: ${bundle.name}
@@ -319,6 +328,9 @@ resources:
         - job_cluster_key: dbw-jc-dbr-17-3lts-xs
           new_cluster:
             spark_version: 17.3.x-scala2.13
+            spark_conf:
+              spark.sql.ansi.enabled: "false"
+              spark.databricks.delta.schema.autoMerge.enabled: "true"
             spark_env_vars:
               DATABRICKS_CATALOG_NAME: ${var.DATABRICKS_CATALOG_NAME}
               DATABRICKS_BUNDLE_NAME: ${bundle.name}
