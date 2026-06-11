@@ -44,6 +44,9 @@ trait BasePipeline extends Logging {
     val machineConfig = Pipeline.readVasapiConfig(confLocator)
     logInfo("vasapi configuration loaded")
 
+    // In Spark 4.1.1 (DBR 17.3), the default catalog is no longer implicitly set —
+    // it must be explicitly configured, unlike Spark 3.5 where the cluster automatically resolved
+    // the catalog context
     val catalogName = sys.env.getOrElse("DATABRICKS_CATALOG_NAME", "")
     if (catalogName.nonEmpty) {
       spark.sql(s"USE CATALOG `$catalogName`")
