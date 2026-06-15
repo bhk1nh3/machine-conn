@@ -272,7 +272,8 @@ object OppTransformation {
               .alias("process_value_timestamp"),
             coalesce(col("pv.value").cast("double"), lit(null).cast("double"))
               .alias("process_value_double"),
-            functions.lit(null).cast("string").alias("process_value_string"),
+            coalesce(col("pv.stringValue").cast("string"), lit(null).cast("string"))
+              .alias("process_value_string"),
             col("pv.value").cast("string").alias("process_value"),
             col("pv.unit").alias("process_value_unit"),
             col("pv.phaseId").alias("process_value_phase_id")
