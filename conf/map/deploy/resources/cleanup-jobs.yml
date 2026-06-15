@@ -29,7 +29,7 @@ resources:
           spark_jar_task:
             main_class_name: com.bosch.asc.pipelines.curvedata.CurvedataGeneric
             parameters: [map-curvedata-generic/cleanup.tables.application.conf]
-          job_cluster_key: dbw-jc-dbr-16-4lts-sn
+          job_cluster_key: dbw-jc-dbr-17-3lts-sn
           health:
             rules:
               - metric: RUN_DURATION_SECONDS
@@ -42,16 +42,16 @@ resources:
           spark_jar_task:
             main_class_name: com.bosch.asc.vasapi.Pipeline
             parameters: [map-curvedata-opp/cleanup.tables.application.conf]
-          job_cluster_key: dbw-jc-dbr-16-4lts-sn
+          job_cluster_key: dbw-jc-dbr-17-3lts-sn
           health:
             rules:
               - metric: RUN_DURATION_SECONDS
                 op: GREATER_THAN
                 value: 600
       job_clusters:
-        - job_cluster_key: dbw-jc-dbr-16-4lts-sn
+        - job_cluster_key: dbw-jc-dbr-17-3lts-sn
           new_cluster:
-            spark_version: 16.4.x-scala2.13
+            spark_version: 17.3.x-scala2.13
             spark_env_vars:
               DATABRICKS_CATALOG_NAME: ${var.DATABRICKS_CATALOG_NAME}
               DATABRICKS_BUNDLE_NAME: ${bundle.name}
@@ -90,7 +90,7 @@ resources:
             main_class_name: com.bosch.asc.pipelines.clda.EnvironmentCabinet
             parameters:
               [map-environment-cabinet/cleanup.tables.application.conf]
-          job_cluster_key: dbw-jc-dbr-16-4lts-sn
+          job_cluster_key: dbw-jc-dbr-17-3lts-sn
           health:
             rules:
               - metric: RUN_DURATION_SECONDS
@@ -103,7 +103,7 @@ resources:
           spark_jar_task:
             main_class_name: com.bosch.asc.pipelines.clda.PlcEnergydata
             parameters: [map-plc-energydata/cleanup.tables.application.conf]
-          job_cluster_key: dbw-jc-dbr-16-4lts-sn
+          job_cluster_key: dbw-jc-dbr-17-3lts-sn
           health:
             rules:
               - metric: RUN_DURATION_SECONDS
@@ -116,7 +116,7 @@ resources:
           spark_jar_task:
             main_class_name: com.bosch.asc.pipelines.clda.XtsCycletime
             parameters: [map-xts-cycletime/cleanup.tables.application.conf]
-          job_cluster_key: dbw-jc-dbr-16-4lts-sn
+          job_cluster_key: dbw-jc-dbr-17-3lts-sn
           health:
             rules:
               - metric: RUN_DURATION_SECONDS
@@ -130,7 +130,7 @@ resources:
             main_class_name: com.bosch.asc.pipelines.clda.TwaDiscreteValues
             parameters:
               [map-twa-discrete-values/cleanup.tables.application.conf]
-          job_cluster_key: dbw-jc-dbr-16-4lts-sn
+          job_cluster_key: dbw-jc-dbr-17-3lts-sn
           health:
             rules:
               - metric: RUN_DURATION_SECONDS
@@ -144,7 +144,7 @@ resources:
             main_class_name: com.bosch.asc.pipelines.clda.AdtDiscreteValues
             parameters:
               [map-adt-discrete-values/cleanup.tables.application.conf]
-          job_cluster_key: dbw-jc-dbr-16-4lts-sn
+          job_cluster_key: dbw-jc-dbr-17-3lts-sn
           health:
             rules:
               - metric: RUN_DURATION_SECONDS
@@ -158,16 +158,16 @@ resources:
             main_class_name: com.bosch.asc.pipelines.clda.SmpDiscreteValues
             parameters:
               [map-smp-discrete-values/cleanup.tables.application.conf]
-          job_cluster_key: dbw-jc-dbr-16-4lts-sn
+          job_cluster_key: dbw-jc-dbr-17-3lts-sn
           health:
             rules:
               - metric: RUN_DURATION_SECONDS
                 op: GREATER_THAN
                 value: 600
       job_clusters:
-        - job_cluster_key: dbw-jc-dbr-16-4lts-sn
+        - job_cluster_key: dbw-jc-dbr-17-3lts-sn
           new_cluster:
-            spark_version: 16.4.x-scala2.13
+            spark_version: 17.3.x-scala2.13
             spark_env_vars:
               DATABRICKS_CATALOG_NAME: ${var.DATABRICKS_CATALOG_NAME}
               DATABRICKS_BUNDLE_NAME: ${bundle.name}
@@ -203,16 +203,16 @@ resources:
           spark_jar_task:
             main_class_name: com.bosch.asc.pipelines.ipn_processes_eps.LbwVisionDbc
             parameters: [map-lbw-vision-dbc/cleanup.tables.application.conf]
-          job_cluster_key: dbw-jc-dbr-16-4lts-sn
+          job_cluster_key: dbw-jc-dbr-17-3lts-sn
           health:
             rules:
               - metric: RUN_DURATION_SECONDS
                 op: GREATER_THAN
                 value: 600
       job_clusters:
-        - job_cluster_key: dbw-jc-dbr-16-4lts-sn
+        - job_cluster_key: dbw-jc-dbr-17-3lts-sn
           new_cluster:
-            spark_version: 16.4.x-scala2.13
+            spark_version: 17.3.x-scala2.13
             spark_env_vars:
               DATABRICKS_CATALOG_NAME: ${var.DATABRICKS_CATALOG_NAME}
               DATABRICKS_BUNDLE_NAME: ${bundle.name}

@@ -53,11 +53,11 @@ resources:
               "{{job.parameters.to_date}}",
               "{{job.parameters.sap_plant_id}}"
             ]
-          job_cluster_key: dbw-jc-dbr-16-4lts-l
+          job_cluster_key: dbw-jc-dbr-17-3lts-l
       job_clusters:
-        - job_cluster_key: dbw-jc-dbr-16-4lts-l
+        - job_cluster_key: dbw-jc-dbr-17-3lts-l
           new_cluster:
-            spark_version: 16.4.x-scala2.13
+            spark_version: 17.3.x-scala2.13
             spark_env_vars:
               DATABRICKS_CATALOG_NAME: ${var.DATABRICKS_CATALOG_NAME}
               DATABRICKS_BUNDLE_NAME: ${bundle.name}

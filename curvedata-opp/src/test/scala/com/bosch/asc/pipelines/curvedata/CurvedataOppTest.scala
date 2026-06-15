@@ -11,7 +11,6 @@ package com.bosch.asc.pipelines.curvedata
 import com.bosch.asc.vasapi.testing.{VasapiSparkSessionHelper, VasapiValidator}
 import com.bosch.asc.map.utils.MapUdf
 import com.bosch.asc.vasapi.{Pipeline, Vasapi}
-import com.holdenkarau.spark.testing.DataFrameSuiteBase
 import org.apache.spark.internal.Logging
 import org.apache.spark.sql.{DataFrame, Row, SparkSession}
 import org.apache.spark.sql.functions.col
@@ -28,12 +27,11 @@ class CurvedataOppTest
     with BeforeAndAfter
     with BeforeAndAfterAll
     with VasapiSparkSessionHelper
-    with DataFrameSuiteBase
     with Logging {
 
   // use shared VasapiSparkSessionHelper setup
   override val withDelta: Boolean = true
-  override implicit lazy val spark: SparkSession = vasapiTestSpark
+  implicit lazy val spark: SparkSession = vasapiTestSpark
 
   /** clean up to guarantee idempotent test runs register db and udfs, so that
     * pipeline validation succeeds
@@ -162,9 +160,9 @@ class CurvedataOppTest
           "series_name"
         )
 
-      assertDataFrameEquals(
-        expectedDF,
-        measurementSeriesDF.select(col("series_name"))
+      assert(
+        expectedDF.collect().toSet ==
+          measurementSeriesDF.select(col("series_name")).collect().toSet
       )
 
       measurementSeriesDF.schema.names should contain("series_name")
@@ -219,9 +217,8 @@ class CurvedataOppTest
         expectedSchema
       )
 
-      assertDataFrameEquals(
-        expectedDF,
-        processValues
+      assert(
+        expectedDF.collect().toSet == processValues.collect().toSet
       )
 
       processValues.schema.names should contain("process_value_name")

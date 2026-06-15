@@ -10,7 +10,6 @@ package com.bosch.asc.pipelines.clda
 
 import com.bosch.asc.vasapi.{Pipeline, Vasapi}
 import com.bosch.asc.vasapi.testing.{VasapiSparkSessionHelper, VasapiValidator}
-import com.holdenkarau.spark.testing.DataFrameSuiteBase
 import org.apache.spark.internal.Logging
 import org.apache.spark.sql.SparkSession
 import org.scalatest.{BeforeAndAfter, BeforeAndAfterAll}
@@ -25,11 +24,10 @@ class EnvironmentCabinetTest
     with BeforeAndAfter
     with BeforeAndAfterAll
     with VasapiSparkSessionHelper
-    with DataFrameSuiteBase
     with Logging {
 
   // use shared VasapiSparkSessionHelper setup
-  override implicit lazy val spark: SparkSession = vasapiTestSpark
+  implicit lazy val spark: SparkSession = vasapiTestSpark
 
   /** clean up to guarantee idempotent test runs register db and udfs, so that
     * pipeline validation succeeds

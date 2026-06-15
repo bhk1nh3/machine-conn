@@ -7,9 +7,8 @@
  */
 package com.bosch.asc.pipelines.curvedata
 
-import com.bosch.asc.vasapi.testing.VasapiValidator
+import com.bosch.asc.vasapi.testing.{VasapiSparkSessionHelper, VasapiValidator}
 import com.bosch.asc.vasapi.{Pipeline, Vasapi}
-import com.holdenkarau.spark.testing.DataFrameSuiteBase
 import org.apache.spark.internal.Logging
 import org.apache.spark.sql.{DataFrame, SparkSession}
 import org.scalatest.flatspec.AnyFlatSpec
@@ -21,14 +20,19 @@ import scala.util.{Failure, Success}
 class CurvedataGenericTest
     extends AnyFlatSpec
     with Matchers
-    with DataFrameSuiteBase
     with BeforeAndAfterAll
     with BeforeAndAfterEach
+    with VasapiSparkSessionHelper
     with Logging {
 
-  override implicit lazy val spark: SparkSession = SparkSession
+  implicit lazy val spark: SparkSession = SparkSession
     .builder()
     .master("local[*]")
+    .config(
+      "spark.sql.catalog.spark_catalog",
+      "org.apache.iceberg.spark.SparkSessionCatalog"
+    )
+    .config("spark.sql.catalog.spark_catalog.type", "hive")
     .enableHiveSupport()
     .getOrCreate()
 
