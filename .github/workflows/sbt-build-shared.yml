@@ -67,6 +67,44 @@ jobs:
     # Inheriting secrets from the referred repository
     secrets: inherit
 
+  # Code coverage report - runs on ALL branches including feature/bugfix PRs
+  code-coverage-report:
+    name: "Code Coverage Report"
+    runs-on: [ raas-external-small ]
+    needs: call-sbt-common-build
+    if: ${{ needs.call-sbt-common-build.result == 'success' }}
+    permissions:
+      pull-requests: write
+    steps:
+      - name: "Download coverage artifact"
+        uses: actions/download-artifact@v3.0.2
+        with:
+          name: CODE_COVERAGE_REPORT_ARTIFACT
+          path: ./
+
+      - name: "Generate Code Coverage Report"
+        uses: irongut/CodeCoverageSummary@v1.3.0
+        with:
+          filename: cobertura.xml
+          badge: true
+          format: markdown
+          indicators: true
+          output: both
+          thresholds: "50 75"
+          fail_below_min: false
+          hide_branch_rate: false
+          hide_complexity: false
+
+      - name: "Write Coverage to Job Summary"
+        run: cat code-coverage-results.md >> $GITHUB_STEP_SUMMARY
+
+      - name: "Add Coverage as PR Comment"
+        if: github.event_name == 'pull_request'
+        uses: marocchino/sticky-pull-request-comment@v2
+        with:
+          recreate: true
+          path: code-coverage-results.md
+
   # This job calls the docs and GitHub pages publishing and release process
   call-shared-sbt-gh-build:
     name: "Shared (Pre)release workflow"
@@ -96,7 +134,7 @@ jobs:
     permissions:
       contents: read
     # Use a defined Linux runner with external connections
-    runs-on: [raas-external-small]
+    runs-on: [ raas-external-small ]
     # Run after the successful SBT pipeline artifact build
     needs: call-sbt-common-build
     # Set the default shell to "Bash" for all runs
