@@ -285,7 +285,8 @@ object OppSparkSchema {
         StructField("result", StringType, nullable = true),
         StructField("timestamp", StringType, nullable = true),
         StructField("unit", StringType, nullable = true),
-        StructField("value", DoubleType, nullable = true)
+        StructField("value", DoubleType, nullable = true),
+        StructField("stringValue", StringType, nullable = true)
       )
     )
 
