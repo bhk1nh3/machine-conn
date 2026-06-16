@@ -267,7 +267,6 @@ object OppTransformation {
               lit(null).cast("string")
             )
               .alias("process_value_string"),
-            functions.lit(null).cast("string").alias("process_value_string"),
             col("pv.value").cast("string").alias("process_value"),
             col("pv.unit").alias("process_value_unit"),
             col("pv.phaseId").alias("process_value_phase_id")
