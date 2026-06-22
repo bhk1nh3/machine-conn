@@ -114,7 +114,7 @@ SELECT table_path,
                'date(pipeline_processed_date) BETWEEN date_sub(current_date(), 31) AND date_sub(current_date(), 1)'
 
            WHEN contains(table_path, 'curvedata_generic') THEN
-               'date(pipeline_processed_date) BETWEEN date_sub(current_date(), 31) AND date_sub(current_date(), 1)'
+               'date(machine_processed_date) BETWEEN date_sub(current_date(), 31) AND date_sub(current_date(), 1)'
 
            WHEN contains(table_path, 'environment_cabinet') THEN
                'date(result_date) BETWEEN date_sub(current_date(), 31) AND date_sub(current_date(), 1)'
