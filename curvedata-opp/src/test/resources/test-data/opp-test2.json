@@ -1,0 +1,54 @@
+{
+  "header": {
+    "type": "request",
+    "version": "1.0",
+    "source": {
+      "id": "",
+      "type": "",
+      "context": {
+        "sapPlantId": "0780",
+        "product": "CommonCoreSystem",
+        "processPrefix": "ccs"
+      },
+      "customExtension": {
+        "ccsFileName": "test2_file.xml.gz",
+        "ccsDate": "2025-05-06"
+      }
+    }
+  },
+  "body": {
+    "item": {
+      "identifier": {
+        "id": "TEST2_UNIQUEPART_ID",
+        "type": "uniquePartId"
+      },
+      "typeNumber": "02033S9199"
+    },
+    "domainRequests": [
+      {
+        "type": "",
+        "version": "1.0",
+        "content": {
+          "processEndTimestamp": "2025-05-06 10:00:00.0",
+          "result": {
+            "type": "Ok"
+          },
+          "measurements": [],
+          "processValues": [
+            {
+              "name": "TEST_VALUE",
+              "value": 42.0,
+              "unit": "DoubleValue"
+            },
+            {
+              "name": "TEST_NULL_VALUE",
+              "value": null,
+              "unit": "DoubleValue"
+            }
+          ],
+          "customExtension": {}
+        }
+      }
+    ]
+  }
+}
