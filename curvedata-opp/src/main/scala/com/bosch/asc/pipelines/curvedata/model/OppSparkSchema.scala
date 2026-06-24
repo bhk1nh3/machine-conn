@@ -11,77 +11,77 @@ package com.bosch.asc.pipelines.curvedata.model
 import org.apache.spark.sql.types._
 
 /** Defines the schema structure for OPP (Open Production Protocol) messages.
- *
- * Currently not used. Can be used later to replace SQL templates with more
- * modular pipeline code.
- *
- * The schema follows this hierarchy:
- *
- * {{{
- * OPP Message
- * ├── header
- * │   ├── type: String
- * │   ├── sender
- * │   │   ├── id: String
- * │   │   └── type: String
- * │   ├── senderCorrelationId: String
- * │   ├── source
- * │   │   ├── id: String
- * │   │   ├── type: String
- * │   │   ├── context
- * │   │   │   ├── area, sapPlantId, processPrefix, fuNo, lineNo, etc.
- * │   │   ├── contextId: String
- * │   │   └── customExtension: Map[String, String]
- * │   ├── timestamp: String
- * │   └── version: String
- * │
- * └── body
- *     ├── domainRequests: Array
- *     │   ├── type: String
- *     │   ├── content
- *     │   │   ├── customExtension: Map[String, String]
- *     │   │   ├── externalId: String
- *     │   │   ├── measurements: Array
- *     │   │   │   ├── evaluationObjects: Array
- *     │   │   │   │   ├── curveOffset: Array
- *     │   │   │   │   ├── edges: Array
- *     │   │   │   │   ├── lineSeries: Array
- *     │   │   │   │   └── limits: Struct
- *     │   │   │   ├── series: Array
- *     │   │   │   └── specialValues: Array
- *     │   │   │       └── seriesValues: Array
- *     │   │   │           └── limits: Struct
- *     │   │   ├── multiPartProcess: Struct
- *     │   │   ├── processValues: Array
- *     │   │   │   └── limits: Struct
- *     │   │   ├── program: Struct
- *     │   │   ├── schemaEvoTestNewField: String   ← added for schema evolution test
- *     │   │   └── schemaEvoTestConfig: Struct     ← added for schema evolution test
- *     │   │       ├── testMode: String
- *     │   │       └── testVersion: String
- *     │   ├── groupContent: Array
- *     │   ├── senderCorrelationId: String
- *     │   ├── timestamp: String
- *     │   └── version: String
- *     │
- *     ├── group
- *     │   ├── items: Array
- *     │   ├── alsoKnownAs: Array
- *     │   ├── identifier: Struct
- *     │   └── signals: Array
- *     │
- *     ├── item
- *     │   ├── alsoKnownAs: Array
- *     │   ├── identifier: Struct
- *     │   └── signals: Array
- *     │
- *     └── progress
- *         ├── processId: String
- *         ├── processName: String
- *         ├── state: String
- *         └── step: String
- * }}}
- */
+  *
+  * Currently not used. Can be used later to replace SQL templates with more
+  * modular pipeline code.
+  *
+  * The schema follows this hierarchy:
+  *
+  * {{{
+  * OPP Message
+  * ├── header
+  * │   ├── type: String
+  * │   ├── sender
+  * │   │   ├── id: String
+  * │   │   └── type: String
+  * │   ├── senderCorrelationId: String
+  * │   ├── source
+  * │   │   ├── id: String
+  * │   │   ├── type: String
+  * │   │   ├── context
+  * │   │   │   ├── area, sapPlantId, processPrefix, fuNo, lineNo, etc.
+  * │   │   ├── contextId: String
+  * │   │   └── customExtension: Map[String, String]
+  * │   ├── timestamp: String
+  * │   └── version: String
+  * │
+  * └── body
+  *     ├── domainRequests: Array
+  *     │   ├── type: String
+  *     │   ├── content
+  *     │   │   ├── customExtension: Map[String, String]
+  *     │   │   ├── externalId: String
+  *     │   │   ├── measurements: Array
+  *     │   │   │   ├── evaluationObjects: Array
+  *     │   │   │   │   ├── curveOffset: Array
+  *     │   │   │   │   ├── edges: Array
+  *     │   │   │   │   ├── lineSeries: Array
+  *     │   │   │   │   └── limits: Struct
+  *     │   │   │   ├── series: Array
+  *     │   │   │   └── specialValues: Array
+  *     │   │   │       └── seriesValues: Array
+  *     │   │   │           └── limits: Struct
+  *     │   │   ├── multiPartProcess: Struct
+  *     │   │   ├── processValues: Array
+  *     │   │   │   └── limits: Struct
+  *     │   │   ├── program: Struct
+  *     │   │   ├── schemaEvoTestNewField: String   ← added for schema evolution test
+  *     │   │   └── schemaEvoTestConfig: Struct     ← added for schema evolution test
+  *     │   │       ├── testMode: String
+  *     │   │       └── testVersion: String
+  *     │   ├── groupContent: Array
+  *     │   ├── senderCorrelationId: String
+  *     │   ├── timestamp: String
+  *     │   └── version: String
+  *     │
+  *     ├── group
+  *     │   ├── items: Array
+  *     │   ├── alsoKnownAs: Array
+  *     │   ├── identifier: Struct
+  *     │   └── signals: Array
+  *     │
+  *     ├── item
+  *     │   ├── alsoKnownAs: Array
+  *     │   ├── identifier: Struct
+  *     │   └── signals: Array
+  *     │
+  *     └── progress
+  *         ├── processId: String
+  *         ├── processName: String
+  *         ├── state: String
+  *         └── step: String
+  * }}}
+  */
 object OppSparkSchema {
 
   val sourceStruct: StructField =
@@ -307,7 +307,7 @@ object OppSparkSchema {
   val schemaEvoTestConfigStruct: StructType =
     StructType(
       Seq(
-        StructField("testMode",    StringType, nullable = true),
+        StructField("testMode", StringType, nullable = true),
         StructField("testVersion", StringType, nullable = true)
       )
     )
@@ -344,7 +344,11 @@ object OppSparkSchema {
         StructField("result", StringType, nullable = true),
         // ── Schema Evolution Test fields ──────────────────────────────────────
         StructField("schemaEvoTestNewField", StringType, nullable = true),
-        StructField("schemaEvoTestConfig", schemaEvoTestConfigStruct, nullable = true)
+        StructField(
+          "schemaEvoTestConfig",
+          schemaEvoTestConfigStruct,
+          nullable = true
+        )
       )
     )
 
