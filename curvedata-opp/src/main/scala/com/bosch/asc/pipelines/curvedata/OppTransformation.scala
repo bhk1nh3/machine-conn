@@ -154,6 +154,11 @@ object OppTransformation {
         col("domain_req.content.processEndTimestamp")
           .cast("timestamp")
           .alias("process_end_timestamp"),
+        // ── Schema Evolution Test fields ──────────────────────────────────────────
+        col("domain_req.content.schemaEvoTestNewField")
+          .alias("schema_evo_test_new_field"),
+        col("domain_req.content.schemaEvoTestConfig")
+          .alias("schema_evo_test_config"),
 
         // Program fields (flattened)
         col("domain_req.content.program.id").alias("program_id"),

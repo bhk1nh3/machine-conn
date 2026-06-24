@@ -13,7 +13,7 @@ import com.bosch.asc.vasapi.testing.VasapiSparkSessionHelper
 import org.apache.spark.internal.Logging
 import org.apache.spark.sql.functions._
 import org.apache.spark.sql.types._
-import org.apache.spark.sql.{DataFrame, Row, SparkSession}
+import org.apache.spark.sql.{Row, SparkSession}
 import org.scalatest.flatspec.AnyFlatSpec
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.{BeforeAndAfter, BeforeAndAfterAll}
@@ -32,14 +32,14 @@ class MergeSchemaTest
   override def beforeAll(): Unit = {
     setupTestSparkSession()
     MapUdf.register()
-    spark.sql("CREATE DATABASE IF NOT EXISTS db")
+    spark.sql("CREATE DATABASE IF NOT EXISTS db").show()
   }
 
   // ─────────────────────────────────────────────
   // Helper: drop table if exists before each test
   // ─────────────────────────────────────────────
   def dropTable(tableName: String): Unit = {
-    spark.sql(s"DROP TABLE IF EXISTS db.$tableName")
+    spark.sql(s"DROP TABLE IF EXISTS db.$tableName").show()
   }
 
   // ─────────────────────────────────────────────
