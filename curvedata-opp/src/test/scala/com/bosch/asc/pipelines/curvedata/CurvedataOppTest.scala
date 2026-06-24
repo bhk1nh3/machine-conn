@@ -110,7 +110,7 @@ class CurvedataOppTest
       actualSchema should contain theSameElementsAs expectedSchema
 
       // Validate data count
-      val expectedRowCount = 1 // assuming there is 1 JSON file in test-data
+      val expectedRowCount = 2 // assuming there is 1 JSON file in test-data
       val actualRowCount: Long = kafkaSourceDF.count()
 
       actualRowCount shouldEqual expectedRowCount

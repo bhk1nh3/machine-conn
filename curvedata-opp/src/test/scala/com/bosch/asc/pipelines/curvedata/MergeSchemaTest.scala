@@ -403,36 +403,54 @@ class MergeSchemaTest
     }
 
   // Scenario 7: Special characters in column names
+  // Scenario 7: Special characters in column names
   "mergeSchema TRUE - Scenario 7" should
     "handle special characters like hyphen and space in column names" in {
-      createBaseTable("ms_true_s7")
+    createBaseTable("ms_true_s7")
 
-      val newDF = spark.createDataFrame(
-        spark.sparkContext.parallelize(
-          Seq(Row("Charlie", 28, "Berlin", "Dev"))
-        ),
-        StructType(
-          Seq(
-            StructField("name", StringType, nullable = true),
-            StructField("age", IntegerType, nullable = true),
-            StructField("home-city", StringType, nullable = true), // hyphen
-            StructField("job title", StringType, nullable = true) // space
-          )
+    // Column mapping must be enabled before writing columns with spaces or hyphens
+    spark.sql(
+      "ALTER TABLE db.ms_true_s7 SET TBLPROPERTIES ('delta.columnMapping.mode' = 'name')"
+    )
+
+    val newDF = spark.createDataFrame(
+      spark.sparkContext.parallelize(
+        Seq(Row("Charlie", 28, "Berlin", "Dev"))
+      ),
+      StructType(
+        Seq(
+          StructField("name",      StringType,  nullable = true),
+          StructField("age",       IntegerType, nullable = true),
+          StructField("home-city", StringType,  nullable = true), // hyphen
+          StructField("job title", StringType,  nullable = true)  // space
         )
       )
+    )
 
-      newDF.write
-        .format("delta")
-        .mode("append")
-        .option("mergeSchema", "true")
-        .saveAsTable("db.ms_true_s7")
+    newDF.write
+      .format("delta")
+      .mode("append")
+      .option("mergeSchema", "true")
+      .saveAsTable("db.ms_true_s7")
 
-      val result = spark.sql("SELECT * FROM db.ms_true_s7")
-      result.show(false)
+    val result = spark.sql("SELECT * FROM db.ms_true_s7")
+    result.show(false)
 
-      result.columns should contain("home-city")
-      result.columns should contain("job title")
+    result.columns should contain("home-city")
+    result.columns should contain("job title")
+
+    // old rows have null for new columns
+    val oldRows = result.filter(col("name") === "Alice" || col("name") === "Bob").collect()
+    oldRows.foreach { row =>
+      assert(row.getAs[String]("home-city") == null, "Old rows should have null for home-city")
+      assert(row.getAs[String]("job title") == null, "Old rows should have null for job title")
     }
+
+    // new row has values
+    val newRow = result.filter(col("name") === "Charlie").collect().head
+    newRow.getAs[String]("home-city") shouldEqual "Berlin"
+    newRow.getAs[String]("job title") shouldEqual "Dev"
+  }
 
   // Scenario 8: Add + Drop simultaneously
   "mergeSchema TRUE - Scenario 8" should
@@ -899,7 +917,8 @@ class MergeSchemaTest
 
       // old row skills have null for level
       val oldRow = result.filter(col("name") === "Alice").collect().head
-      val skills = oldRow.getAs[Seq[Row]]("skills")
+      val skills =
+        oldRow.getAs[scala.collection.mutable.ArraySeq[Row]]("skills")
       skills.foreach { skill =>
         assert(skill.getAs[String]("level") == null)
       }
