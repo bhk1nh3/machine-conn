@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="x-ua-compatible" content="ie=edge">
+<meta name="description" content="machine-conn-pipelines">
+<meta name="generator" content="Paradox, paradox-material-theme=0.7.0, mkdocs-material=3.0.3">
+
+<meta name="lang:clipboard.copy" content="Copy to clipboard">
+<meta name="lang:clipboard.copied" content="Copied to clipboard">
+<meta name="lang:search.language" content="">
+<meta name="lang:search.pipeline.stopwords" content="true">
+<meta name="lang:search.pipeline.trimmer" content="true">
+<meta name="lang:search.result.none" content="No matching documents">
+<meta name="lang:search.result.one" content="1 matching document">
+<meta name="lang:search.result.other" content="# matching documents">
+<meta name="lang:search.tokenizer" content="[\s\-]+">
+
+
+<meta name="description" content="machine-conn-pipelines">
+<link rel="shortcut icon" href="../assets/bosch-logo.png">
+<title>Curvedata OPP · Machine Connectivity Pipelines</title>
+<link rel="stylesheet" href="../assets/stylesheets/application.451f80e5.css">
+<link rel="stylesheet" href="../assets/stylesheets/application-palette.22915126.css">
+<link rel="stylesheet" href="../lib/material__tabs/dist/mdc.tabs.min.css">
+<link rel="stylesheet" href="../lib/prettify/prettify.css">
+<script src="../assets/javascripts/modernizr.1aa3b519.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,400i,700|Roboto+Mono">
+<style>
+body,input{font-family:"Roboto","Helvetica Neue",Helvetica,Arial,sans-serif}
+code,kbd,pre{font-family:"Roboto Mono","Courier New",Courier,monospace}
+</style>
+<link rel="stylesheet" href="../assets/fonts/font-awesome.css">
+<link rel="stylesheet" href="../assets/fonts/material-icons.css">
+<link rel="stylesheet" href="../assets/stylesheets/paradox-material-theme.css">
+<link rel="stylesheet" href="../assets/custom.css">
+</head>
+<body
+data-md-color-primary="white"
+data-md-color-accent="blue"
+>
+<input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+<input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+<label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+<header class="md-header" data-md-component="header">
+<nav class="md-header-nav md-grid">
+<div class="md-flex">
+<div class="md-flex__cell md-flex__cell--shrink">
+<a href="../index.html" title="Machine Connectivity Pipelines" class="md-header-nav__button md-logo">
+<img src="../assets/bosch-logo.png" width="24" height="24">
+</a>
+</div>
+<div class="md-flex__cell md-flex__cell--shrink">
+<label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+</div>
+<div class="md-flex__cell md-flex__cell--stretch">
+<div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+<span class="md-header-nav__topic">
+Machine Connectivity Pipelines
+</span>
+<span class="md-header-nav__topic">
+Curvedata OPP
+</span>
+</div>
+</div>
+<div class="md-flex__cell md-flex__cell--shrink">
+<label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+<div class="md-search" data-md-component="search" role="dialog">
+<label class="md-search__overlay" for="__search"></label>
+<div class="md-search__inner" role="search">
+<form class="md-search__form" name="search">
+<input type="text" class="md-search__input" name="query" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="query" data-md-state="active">
+<label class="md-icon md-search__icon" for="__search"></label>
+<button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">&#xE5CD;</button>
+</form>
+<div class="md-search__output">
+<div class="md-search__scrollwrap" data-md-scrollfix>
+<div class="md-search-result" data-md-component="result">
+<div class="md-search-result__meta">
+Type to start searching
+</div>
+<ol class="md-search-result__list"></ol>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+<div class="md-flex__cell md-flex__cell--shrink">
+<div class="md-header-nav__source">
+<a href="https://github.boschdevcloud.com/bios-asc/machine-conn-pipelines"
+title="Go to repository"
+class="md-source"
+data-md-source="">
+<div class="md-source__icon">
+<i class="fa fa-"></i>
+</div>
+<div class="md-source__repository">
+bios-asc/machine-conn-pipelines
+</div>
+</a>
+
+</div>
+</div>
+</div>
+</nav>
+</header>
+
+<div class="md-container">
+<main class="md-main">
+<div class="md-main__inner md-grid" data-md-component="container">
+<div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav class="md-nav md-nav--primary" data-md-level="0" style="visibility: hidden">
+<label class="md-nav__title md-nav__title--site" for="drawer">
+<a href="../index.html" title="Machine Connectivity Pipelines" class="md-nav__button md-logo">
+<span class="md-nav__button md-logo">
+<img src="../assets/bosch-logo.png" width="24" height="24">
+</a>
+<a href="../index.html" title="Machine Connectivity Pipelines">
+Machine Connectivity Pipelines
+</a>
+</label>
+<div class="md-nav__source">
+<a href="https://github.boschdevcloud.com/bios-asc/machine-conn-pipelines"
+title="Go to repository"
+class="md-source"
+data-md-source="">
+<div class="md-source__icon">
+<i class="fa fa-"></i>
+</div>
+<div class="md-source__repository">
+bios-asc/machine-conn-pipelines
+</div>
+</a>
+
+</div>
+<ul>
+  <li><a href="../user-documentation.html" class="page">User Documentation for MAP</a></li>
+  <li><a href="../requirements.html" class="page">Requirements</a>
+  <ul>
+    <li><a href="../curvedata-generic/index.html" class="page">Curvedata Generic</a>
+    <ul>
+      <li><a href="../curvedata-generic/data-products/index.html" class="page">Data Products</a>
+      <ul>
+        <li><a href="../curvedata-generic/data-products/qdas.html" class="page">QDAS</a></li>
+        <li><a href="../curvedata-generic/data-products/servopromess.html" class="page">servopomess</a></li>
+      </ul></li>
+    </ul></li>
+    <li><a href="../curvedata-opp/index.html" class="active page">Curvedata OPP</a>
+    <ul>
+      <li><a href="../curvedata-opp/data-products/index.html" class="page">Data Products</a>
+      <ul>
+        <li><a href="../curvedata-opp/data-products/atlas_copco.html" class="page">Atlas copco</a></li>
+        <li><a href="../curvedata-opp/data-products/bww_kns_bonder.html" class="page">Bww Kns Bonder</a></li>
+        <li><a href="../curvedata-opp/data-products/hybridoptical-bonding.html" class="page">Hybrid Optical Bonding</a></li>
+        <li><a href="../curvedata-opp/data-products/radar.html" class="page">Radar</a></li>
+        <li><a href="../curvedata-opp/data-products/rexorth_tightening.html" class="page">Rexorth Tightening</a></li>
+        <li><a href="../curvedata-opp/data-products/tfm_automolding.html" class="page">TFM Automolding</a></li>
+        <li><a href="../curvedata-opp/data-products/viscom_aoi_haran_xml.html" class="page">Viscom Aoi Haran</a></li>
+        <li><a href="../curvedata-opp/data-products/zwick_measurements.html" class="page">Zwick Measurement Tool App</a></li>
+      </ul></li>
+    </ul></li>
+    <li><a href="../clda/index.html" class="page">CLDA</a>
+    <ul>
+      <li><a href="../clda/data-products/index.html" class="page">Data Products</a>
+      <ul>
+        <li><a href="../clda/data-products/adt_discrete_values.html" class="page">adt_discrete_values</a></li>
+        <li><a href="../clda/data-products/environment_cabinet.html" class="page">environment cabinet</a></li>
+        <li><a href="../clda/data-products/plc_energy_data.html" class="page">plc energy data</a></li>
+        <li><a href="../clda/data-products/smp_discret_values.html" class="page">smp discrete values</a></li>
+        <li><a href="../clda/data-products/twa_discrete_values.html" class="page">twa discrete values</a></li>
+        <li><a href="../clda/data-products/xts_cycletime.html" class="page">xts cycletime</a></li>
+      </ul></li>
+    </ul></li>
+  </ul></li>
+  <li><a href="../architecture.html" class="page">Architecture</a></li>
+</ul>
+<nav class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">Table of contents</label>
+<ul>
+  <li><a href="../curvedata-opp/index.html#curvedata-opp" class="header">Curvedata OPP</a>
+  <ul>
+    <li><a href="../curvedata-opp/index.html#derived-data-products" class="header">Derived Data Products</a></li>
+    <li><a href="../curvedata-opp/index.html#assumption-and-convention" class="header">Assumption and Convention</a></li>
+    <li><a href="../curvedata-opp/index.html#future-improvements" class="header">Future Improvements</a></li>
+  </ul></li>
+</ul>
+</nav>
+
+</nav>
+<ul style="display: none">
+<li class="md-nav__item md-version" id="project.version">
+<label class="md-nav__link" for="__version">
+<i class="md-icon" title="Version">label_outline</i> 2.15.0*
+</label>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">Table of contents</label>
+<ul>
+  <li><a href="../curvedata-opp/index.html#curvedata-opp" class="header">Curvedata OPP</a>
+  <ul>
+    <li><a href="../curvedata-opp/index.html#derived-data-products" class="header">Derived Data Products</a></li>
+    <li><a href="../curvedata-opp/index.html#assumption-and-convention" class="header">Assumption and Convention</a></li>
+    <li><a href="../curvedata-opp/index.html#future-improvements" class="header">Future Improvements</a></li>
+  </ul></li>
+</ul>
+</nav>
+
+</div>
+</div>
+</div>
+<div class="md-content">
+<article class="md-content__inner md-typeset">
+<div class="md-content__searchable">
+<h2><a href="#curvedata-opp" name="curvedata-opp" class="anchor"><span class="anchor-link"></span></a>Curvedata OPP</h2>
+<p>CurveData OPP is a data structure that attempts to standardize machine connectivity data into a standard format named <a href="https://github.boschdevcloud.com/NexeedFoundation/OpenProductionProtocol/tree/master/src/v1.0/content/product-quality/process-result">Open Production Protocol</a></p>
+<p>Example Message:</p>
+<pre class="prettyprint"><code class="language-json">{
+  &quot;header&quot;: {
+    &quot;type&quot;: &quot;request&quot;,
+    &quot;version&quot;: &quot;2.0&quot;,
+    &quot;source&quot;: {
+      &quot;id&quot;: &quot;tfmM921&quot;,
+      &quot;type&quot;: &quot;&quot;,
+      &quot;context&quot;: {
+        &quot;sapPlantId&quot;: &quot;369W&quot;,
+        &quot;product&quot;: &quot;ppe&quot;,
+        &quot;processPrefix&quot;: &quot;tfm&quot;,
+        &quot;processNumber&quot;: &quot;820&quot;,
+        &quot;lineNo&quot;: &quot;604&quot;,
+        &quot;statNo&quot;: &quot;0690&quot;,
+        &quot;statIdx&quot;: &quot;0001&quot;,
+        &quot;area&quot;: &quot;p&quot;,
+        &quot;messageName&quot;: &quot;tfm.processcurve.asmpt.cleaning&quot;,
+        &quot;fuNo&quot;: &quot;1&quot;,
+        &quot;workPos&quot;: &quot;0003&quot;,
+        &quot;toolPos&quot;: &quot;0001&quot;
+      }
+    }
+  },
+  &quot;body&quot;: {
+    &quot;domainRequests&quot;: [
+      {
+        &quot;version&quot;: &quot;2.0&quot;,
+        &quot;content&quot;: {
+          &quot;processEndTimestamp&quot;: &quot;2025-02-27T06:39:51Z&quot;,
+          &quot;referenceId&quot;: &quot;f31f9064-cb8b-4988-8dbe-b92820d64f9f&quot;,
+          &quot;program&quot;: {
+            &quot;name&quot;: &quot;PM6&quot;
+          },
+          &quot;measurements&quot;: [
+            {
+              &quot;name&quot;: &quot;tfmTmpGraph&quot;,
+              &quot;timestamp&quot;: &quot;2025-02-27T06:39:51Z&quot;,
+              &quot;series&quot;: [
+                {
+                  &quot;name&quot;: &quot;tfmGraphTime&quot;,
+                  &quot;xAxis&quot;: true,
+                  &quot;values&quot;: [
+                    0.1,
+                    0.2,
+                    0.3,
+                    0.4,
+                    0.5
+                  ]
+                },
+                {
+                  &quot;name&quot;: &quot;tfmMoldToolTopTmp01&quot;,
+                  &quot;xAxis&quot;: false,
+                  &quot;values&quot;: [
+                    174.9,
+                    174.9,
+                    174.9,
+                    174.9,
+                    174.9
+                  ]
+                },
+                {
+                  &quot;name&quot;: &quot;tfmMoldToolTopTmp02&quot;,
+                  &quot;xAxis&quot;: false,
+                  &quot;values&quot;: [
+                    174.9,
+                    174.9,
+                    174.9,
+                    174.9,
+                    174.9
+                  ]
+                },
+                {
+                  &quot;name&quot;: &quot;tfmMoldToolTopTmp03&quot;,
+                  &quot;xAxis&quot;: false,
+                  &quot;values&quot;: [
+                    174.9,
+                    174.9,
+                    174.9,
+                    174.9,
+                    174.9
+                  ]
+                },
+                {
+                  &quot;name&quot;: &quot;tfmMoldToolTopTmp04&quot;,
+                  &quot;xAxis&quot;: false,
+                  &quot;values&quot;: [
+                    175.0,
+                    175.0,
+                    175.0,
+                    175.0,
+                    175.0
+                  ]
+                },
+                {
+                  &quot;name&quot;: &quot;tfmMoldToolTopTmp05&quot;,
+                  &quot;xAxis&quot;: false,
+                  &quot;values&quot;: [
+                    175.1,
+                    175.1,
+                    175.1,
+                    175.1,
+                    175.1
+                  ]
+                },
+                {
+                  &quot;name&quot;: &quot;tfmMoldToolTopTmp06&quot;,
+                  &quot;xAxis&quot;: false,
+                  &quot;values&quot;: [
+                    180.0,
+                    180.0,
+                    180.0,
+                    180.0,
+                    180.0
+                  ]
+                },
+                {
+                  &quot;name&quot;: &quot;tfmMoldToolBtmTmp01&quot;,
+                  &quot;xAxis&quot;: false,
+                  &quot;values&quot;: [
+                    174.9,
+                    174.9,
+                    174.9,
+                    174.9,
+                    174.9
+                  ]
+                },
+                {
+                  &quot;name&quot;: &quot;tfmMoldToolBtmTmp02&quot;,
+                  &quot;xAxis&quot;: false,
+                  &quot;values&quot;: [
+                    175.1,
+                    175.1,
+                    175.1,
+                    175.1,
+                    175.1
+                  ]
+                },
+                {
+                  &quot;name&quot;: &quot;tfmMoldToolBtmTmp03&quot;,
+                  &quot;xAxis&quot;: false,
+                  &quot;values&quot;: [
+                    175.0,
+                    175.0,
+                    175.0,
+                    175.0,
+                    175.0
+                  ]
+                },
+                {
+                  &quot;name&quot;: &quot;tfmMoldToolBtmTmp04&quot;,
+                  &quot;xAxis&quot;: false,
+                  &quot;values&quot;: [
+                    174.9,
+                    174.9,
+                    174.9,
+                    174.9,
+                    174.9
+                  ]
+                },
+                {
+                  &quot;name&quot;: &quot;tfmMoldToolBtmTmp05&quot;,
+                  &quot;xAxis&quot;: false,
+                  &quot;values&quot;: [
+                    175.0,
+                    175.0,
+                    175.0,
+                    175.0,
+                    175.0
+                  ]
+                },
+                {
+                  &quot;name&quot;: &quot;tfmMoldToolBtmTmp06&quot;,
+                  &quot;xAxis&quot;: false,
+                  &quot;values&quot;: [
+                    175.3,
+                    175.3,
+                    175.3,
+                    175.3,
+                    175.3
+                  ]
+                }
+              ]
+            },
+            {
+              &quot;name&quot;: &quot;tfmMoldGraph&quot;,
+              &quot;timestamp&quot;: &quot;2025-02-27T06:39:51Z&quot;,
+              &quot;series&quot;: [
+                {
+                  &quot;name&quot;: &quot;tfmGraphTime&quot;,
+                  &quot;xAxis&quot;: true,
+                  &quot;values&quot;: [
+                    0.1,
+                    0.2,
+                    0.3,
+                    0.4,
+                    0.5
+                  ]
+                },
+                {
+                  &quot;name&quot;: &quot;tfmTransferPos&quot;,
+                  &quot;xAxis&quot;: false,
+                  &quot;values&quot;: [
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                {
+                  &quot;name&quot;: &quot;tfmTransferPress&quot;,
+                  &quot;xAxis&quot;: false,
+                  &quot;values&quot;: [
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                {
+                  &quot;name&quot;: &quot;tfmTransferSpd&quot;,
+                  &quot;xAxis&quot;: false,
+                  &quot;values&quot;: [
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                {
+                  &quot;name&quot;: &quot;tfmClampForce&quot;,
+                  &quot;xAxis&quot;: false,
+                  &quot;values&quot;: [
+                    -2.2,
+                    -2.1,
+                    -2.1,
+                    -2.1,
+                    -2.2
+                  ]
+                },
+                {
+                  &quot;name&quot;: &quot;tfmClampPos&quot;,
+                  &quot;xAxis&quot;: false,
+                  &quot;values&quot;: [
+                    7.9,
+                    7.9,
+                    7.9,
+                    7.9,
+                    7.9
+                  ]
+                },
+                {
+                  &quot;name&quot;: &quot;tfmTransferVac&quot;,
+                  &quot;xAxis&quot;: false,
+                  &quot;values&quot;: [
+                    1017.2,
+                    1017.2,
+                    1015.8,
+                    1013.0,
+                    1014.4
+                  ]
+                }
+              ]
+            },
+            {
+              &quot;name&quot;: &quot;tfmRPinGraph&quot;,
+              &quot;timestamp&quot;: &quot;2025-02-27T06:39:51Z&quot;,
+              &quot;series&quot;: [
+                {
+                  &quot;name&quot;: &quot;tfmGraphTime&quot;,
+                  &quot;xAxis&quot;: true,
+                  &quot;values&quot;: [
+                    0.1,
+                    0.2,
+                    0.3,
+                    0.4,
+                    0.5
+                  ]
+                },
+                {
+                  &quot;name&quot;: &quot;tfmRPinUpMotorCurrent&quot;,
+                  &quot;xAxis&quot;: false,
+                  &quot;values&quot;: [
+                    0.1,
+                    0.0,
+                    0.6,
+                    1.2,
+                    0.9
+                  ]
+                },
+                {
+                  &quot;name&quot;: &quot;tfmRPinUpMotorPosition&quot;,
+                  &quot;xAxis&quot;: false,
+                  &quot;values&quot;: [
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                }
+              ]
+            }
+          ],
+          &quot;processValues&quot;: [
+            {
+              &quot;name&quot;: &quot;tfmMoldToolSetTmp&quot;,
+              &quot;value&quot;: 175.0
+            },
+            {
+              &quot;name&quot;: &quot;tfmMoldToolTopTmpOff01&quot;,
+              &quot;value&quot;: 31.0
+            },
+            {
+              &quot;name&quot;: &quot;tfmMoldToolTopTmpOff02&quot;,
+              &quot;value&quot;: 31.0
+            },
+            {
+              &quot;name&quot;: &quot;tfmMoldToolTopTmpOff03&quot;,
+              &quot;value&quot;: 31.0
+            },
+            {
+              &quot;name&quot;: &quot;tfmMoldToolTopTmpOff04&quot;,
+              &quot;value&quot;: 31.0
+            },
+            {
+              &quot;name&quot;: &quot;tfmMoldToolTopTmpOff05&quot;,
+              &quot;value&quot;: 29.0
+            },
+            {
+              &quot;name&quot;: &quot;tfmMoldToolTopTmpOff06&quot;,
+              &quot;value&quot;: 29.0
+            },
+            {
+              &quot;name&quot;: &quot;tfmMoldToolBtmTmpOff01&quot;,
+              &quot;value&quot;: 31.0
+            },
+            {
+              &quot;name&quot;: &quot;tfmMoldToolBtmTmpOff02&quot;,
+              &quot;value&quot;: 31.0
+            },
+            {
+              &quot;name&quot;: &quot;tfmMoldToolBtmTmpOff03&quot;,
+              &quot;value&quot;: 31.0
+            },
+            {
+              &quot;name&quot;: &quot;tfmMoldToolBtmTmpOff04&quot;,
+              &quot;value&quot;: 31.0
+            },
+            {
+              &quot;name&quot;: &quot;tfmMoldToolBtmTmpOff05&quot;,
+              &quot;value&quot;: 31.0
+            },
+            {
+              &quot;name&quot;: &quot;tfmMoldToolBtmTmpOff06&quot;,
+              &quot;value&quot;: 31.0
+            },
+            {
+              &quot;name&quot;: &quot;tfmTransferSetPress&quot;,
+              &quot;value&quot;: 60.0
+            },
+            {
+              &quot;name&quot;: &quot;tfmClampSetForce&quot;,
+              &quot;value&quot;: 80.0
+            },
+            {
+              &quot;name&quot;: &quot;tfmPelletPreheatSetTime&quot;,
+              &quot;value&quot;: 3.0
+            },
+            {
+              &quot;name&quot;: &quot;tfmClampEjectionSpd&quot;,
+              &quot;value&quot;: 0.8
+            },
+            {
+              &quot;name&quot;: &quot;tfmTransferEjectionSpd&quot;,
+              &quot;value&quot;: 2.5
+            },
+            {
+              &quot;name&quot;: &quot;tfmRPinEjectionSpd&quot;,
+              &quot;value&quot;: 10.0
+            }
+          ],
+          &quot;customExtension&quot;: {
+            &quot;tfmCleaningShotType&quot;: &quot;Wax&quot;,
+            &quot;tfmMoldToolTopID&quot;: &quot;PMTOP&quot;,
+            &quot;tfmMoldToolBtmID&quot;: &quot;PMBTM&quot;,
+            &quot;mesLocationId&quot;: &quot;01200040000110001000100030001&quot;
+          }
+        }
+      }
+    ]
+  }
+}
+</code></pre>
+<p>The <code>curvedata-opp</code> module in this repository implements a pipeline that transfers machine connectivity data in this format to the Manufacturing Analytics Platform (MAP). It uses the <a href="https://github.boschdevcloud.com/bios-asc/vasapi">vasapi library</a> to consume <code>curvedata-opp</code> messages published to kafka and transport them to MAP (Databricks on Azure).</p>
+<h2><a href="#derived-data-products" name="derived-data-products" class="anchor"><span class="anchor-link"></span></a>Derived Data Products</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Data Product Name </th>
+      <th>View Name(s) </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="data-products/radar.html">Radar MRR XML</a> </td>
+      <td>ccs_xml, mrr_xml_raw_vasapi </td>
+    </tr>
+    <tr>
+      <td><a href="data-products/atlas_copco.html">Atlas Copco Tightening</a> </td>
+      <td>scr_atlas_copco_tightening </td>
+    </tr>
+    <tr>
+      <td><a href="data-products/hybridoptical-bonding.html">Hybrid Optical Bonding</a> </td>
+      <td>hob_locationresults_mitsplc,hob_locationresults_loader,hob_locationresults_unloader </td>
+    </tr>
+    <tr>
+      <td><a href="data-products/zwick_measurements.html">Zwick Measurement Tool</a> </td>
+      <td>tfm_zwickmeasurement </td>
+    </tr>
+    <tr>
+      <td><a href="data-products/tfm_automolding.html">Automold Transfermolding</a> </td>
+      <td>tfm_asmpt_aoi,tfm_asmpt_cleaning,tfm_asmpt_degating,tfm_asmpt_error,tfm_asmpt_media,tfm_asmpt_molding,tfm_asmpt_parameterchange,tfm_asmpt_performance </td>
+    </tr>
+    <tr>
+      <td><a href="data-products/viscom_aoi_haran_xml.html">Viscom AOI Haran XML</a> </td>
+      <td>oi_viscom_xml_events </td>
+    </tr>
+    <tr>
+      <td><a href="data-products/bww_kns_bonder.html">BWW KNS Bonder</a> </td>
+      <td>bww_kns_bonder </td>
+    </tr>
+  </tbody>
+</table>
+<h2><a href="#assumption-and-convention" name="assumption-and-convention" class="anchor"><span class="anchor-link"></span></a>Assumption and Convention</h2>
+<ul>
+  <li>The <code>uniquepart_id</code> column in <strong>opp_base</strong> table is populated only when <code>item.identifier.type</code> is mapped in OPP converter as <strong>uniquePartId</strong>, otherwise this field will contain null.</li>
+  <li>The <code>series_value_count</code> column in <strong>opp_measurement_series</strong> is generated by pipeline.</li>
+  <li>The <code>process_value_double</code> and <code>process_value_string</code> available in <strong>opp_process_values</strong> table is for the mapping <code>values</code> field from prcoess_value array of OPP.</li>
+  <li>The <code>process_value_string</code> is always null as process_value array holds only double values.</li>
+</ul>
+<h2><a href="#future-improvements" name="future-improvements" class="anchor"><span class="anchor-link"></span></a>Future Improvements</h2>
+<ul>
+  <li>data type vs unit → shouldn&rsquo;t we rather introduce data type fields and keep unit null if not available? Now, we&rsquo;re mixing unit and data type in the same col</li>
+</ul>
+</div>
+<div class="print-only">
+<span class="md-source-file md-version">
+2.15.0*
+</span>
+</div>
+</article>
+</div>
+</div>
+</main>
+<footer class="md-footer">
+<div class="md-footer-nav">
+<nav class="md-footer-nav__inner md-grid">
+<a href="../curvedata-generic/data-products/servopromess.html" title="servopomess" class="md-flex md-footer-nav__link md-footer-nav__link--prev" rel="prev">
+<div class="md-flex__cell md-flex__cell--shrink">
+<i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+</div>
+<div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+<span class="md-flex__ellipsis">
+<span class="md-footer-nav__direction">
+Previous
+</span>
+servopomess
+</span>
+</div>
+</a>
+<a href="../curvedata-opp/data-products/index.html" title="Data Products" class="md-flex md-footer-nav__link md-footer-nav__link--next" rel="next">
+<div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+<span class="md-flex__ellipsis">
+<span class="md-footer-nav__direction">
+Next
+</span>
+Data Products
+</span>
+</div>
+<div class="md-flex__cell md-flex__cell--shrink">
+<i class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+</div>
+</a>
+</nav>
+</div>
+<div class="md-footer-meta md-typeset">
+<div class="md-footer-meta__inner md-grid">
+<div class="md-footer-copyright">
+<div class="md-footer-copyright__highlight">
+
+              Copyright <a href="https://www.bosch.in/">© Bosch 2026</a>
+            
+</div>
+Powered by
+<a href="https://github.com/lightbend/paradox">Paradox</a>
+and
+<a href="https://sbt.github.io/sbt-paradox-material-theme/">Paradox Material Theme</a>
+
+</div>
+</div>
+</div>
+</footer>
+
+</div>
+<script src="../assets/javascripts/application.583bbe55.js"></script>
+<script src="../assets/javascripts/paradox-material-theme.js"></script>
+<script>app.initialize({version:"0.17",url:{base:"../."}})</script>
+<script type="text/javascript" src="../lib/prettify/prettify.js"></script>
+<script type="text/javascript" src="../lib/prettify/lang-scala.js"></script>
+<script type="text/javascript">
+document.addEventListener("DOMContentLoaded", function(event) {
+window.prettyPrint && prettyPrint();
+});
+</script>
+</body>
+</html>
