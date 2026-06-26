@@ -30,9 +30,15 @@ class MergeSchemaTest
   implicit lazy val spark: SparkSession = vasapiTestSpark
 
   override def beforeAll(): Unit = {
+    super.beforeAll()
     setupTestSparkSession()
     MapUdf.register()
     spark.sql("CREATE DATABASE IF NOT EXISTS db").show()
+  }
+
+  override def afterAll(): Unit = {
+    cleanUpSparkSession()
+    super.afterAll()
   }
 
   // ─────────────────────────────────────────────
