@@ -48,6 +48,12 @@
             "testVersion": "1.0"
           },
           "schemaEvoTestStructNull": null,
+          "schemaEvoTestPosition":      "position_test_value",
+          "select":                     "reserved_keyword_select",
+          "where":                      "reserved_keyword_where",
+          "order":                      "reserved_keyword_order",
+          "schemaEvoTestCamelCase":     "camel_case_value",
+          "schema_evo_test_snake_case": "snake_case_value",
           "measurements": [
             {
               "name": "sf00231149",

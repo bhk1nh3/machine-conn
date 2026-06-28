@@ -20,10 +20,6 @@ import org.apache.spark.sql.{DataFrame, SparkSession, functions}
   */
 object OppTransformation {
 
-  /** a collection of base fields added to all views that serve as basis for
-    * tables. This ensures a consistent set of fields across all user-facing
-    * tables, to used for selection, joins and aggregation criteria.
-    */
   private[curvedata] val baseFields = Seq(
     "reference_id",
     "uniquepart_id",
@@ -54,24 +50,12 @@ object OppTransformation {
     "processing_code"
   )
 
-  /** a collection of tail fields added to all views that serve as basis for
-    * tables. This ensures a consistent set of fields across all user-facing
-    * tables, to used for selection, joins and aggregation criteria.
-    */
   private[curvedata] val tailFields = Seq(
     "source_custom_extension",
     "sap_plant_id",
     "pipeline_processed_date"
   )
 
-  /** Parses the source DataFrame containing raw OPP messages in JSON format.
-    * Extracts the 'header' and 'body' fields into separate columns.
-    *
-    * @param df
-    *   Input DataFrame with raw OPP messages
-    * @return
-    *   transformed [[DataFrame]]
-    */
   def parseSource(df: DataFrame): DataFrame = {
     df
       .select(
@@ -90,23 +74,12 @@ object OppTransformation {
           "body" -> col("parsed.body")
         )
       )
-      .drop(
-        col("parsed")
-      )
+      .drop(col("parsed"))
   }
 
-  /** Selects everything from a source that is available in the current
-    * SparkContext by name (i.e. a temp view, table or DataFrame). Then passes
-    * it through the parseSource transformation.
-    * @param sourceName
-    *   temp view / table / DataFrame name of the raw source
-    * @param spark
-    *   implicit [[SparkSession]]
-    */
   def rawSource2ParsedView(
       sourceName: String
   )(implicit spark: SparkSession): DataFrame = {
-
     spark
       .sql(s"SELECT * FROM $sourceName")
       .transform(OppTransformation.parseSource)
@@ -206,22 +179,40 @@ object OppTransformation {
         col("topic").alias("kafka_topic"),
         col("timestamp").alias("kafka_timestamp"),
         current_timestamp().alias("pipeline_processed_timestamp"),
-        col("domain_req.content.schemaEvoTestPlain")     .alias("schema_evo_test_plain"),
-        col("domain_req.content.schemaEvoTestPlainNull") .alias("schema_evo_test_plain_null"),
-        col("domain_req.content.schemaEvoTestPlainBlank").alias("schema_evo_test_plain_blank"),
-        col("domain_req.content.schemaEvoTestStruct")    .alias("schema_evo_test_struct"),
-        col("domain_req.content.schemaEvoTestStructNull").alias("schema_evo_test_struct_null"),
+
+        // ── Schema evolution test fields (PJASC-16828) ──────────────────
+        // Plain string types
+        col("domain_req.content.schemaEvoTestPlain")
+          .alias("schema_evo_test_plain"),
+        col("domain_req.content.schemaEvoTestPlainNull")
+          .alias("schema_evo_test_plain_null"),
+        col("domain_req.content.schemaEvoTestPlainBlank")
+          .alias("schema_evo_test_plain_blank"),
+        // Struct types
+        col("domain_req.content.schemaEvoTestStruct")
+          .alias("schema_evo_test_struct"),
+        col("domain_req.content.schemaEvoTestStructNull")
+          .alias("schema_evo_test_struct_null"),
+        // Column position test
+        col("domain_req.content.schemaEvoTestPosition")
+          .alias("schema_evo_test_position"),
+        // Reserved keyword column names
+        col("domain_req.content.select").alias("select"),
+        col("domain_req.content.where").alias("where"),
+        col("domain_req.content.order").alias("order"),
+        // Case change test — camelCase vs snake_case
+        col("domain_req.content.schemaEvoTestCamelCase")
+          .alias("schema_evo_test_camel_case"),
+        col("domain_req.content.schema_evo_test_snake_case")
+          .alias("schema_evo_test_snake_case"),
+        // ────────────────────────────────────────────────────────────────
+
         col("header.source.context.sapPlantId").alias("sap_plant_id"),
         current_date().cast("string").alias("pipeline_processed_date")
       )
   }
 
-  /** Takes a nested DataFrame (corresponding to the opp_base table) and
-    * transforms it into a flattened DataFrame representing the
-    * opp_measurement_series table.
-    */
   def nested2MeasurementSeries(nestedDF: DataFrame): DataFrame = {
-
     nestedDF
       .withColumn("m", explode(col("measurements_array")))
       .withColumn("s", explode(col("m.series")))
@@ -248,13 +239,6 @@ object OppTransformation {
       )
   }
 
-  /** Takes a nested DataFrame (corresponding to the opp_base table) and
-    * transforms it into a flattened DataFrame representing the
-    * opp_process_values table.
-    *
-    * Ensures process_value_double is nullable to match expected schema and
-    * properly includes tailFields in both numerical and string DataFrames
-    */
   def nested2ProcessValues(nestedDF: DataFrame): DataFrame = {
     val numericalDF = nestedDF
       .withColumn("pv", explode(col("process_values_array")))
@@ -312,5 +296,4 @@ object OppTransformation {
 
     numericalDF.union(stringDF)
   }
-
 }

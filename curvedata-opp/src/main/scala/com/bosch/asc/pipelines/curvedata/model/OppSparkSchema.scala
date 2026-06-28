@@ -10,74 +10,6 @@ package com.bosch.asc.pipelines.curvedata.model
 
 import org.apache.spark.sql.types._
 
-/** Defines the schema structure for OPP (Open Production Protocol) messages.
-  *
-  * Currently not used. Can be used later to replace SQL templates with more
-  * modular pipeline code.
-  *
-  * The schema follows this hierarchy:
-  *
-  * {{{
-  * OPP Message
-  * ├── header
-  * │   ├── type: String
-  * │   ├── sender
-  * │   │   ├── id: String
-  * │   │   └── type: String
-  * │   ├── senderCorrelationId: String
-  * │   ├── source
-  * │   │   ├── id: String
-  * │   │   ├── type: String
-  * │   │   ├── context
-  * │   │   │   ├── area, sapPlantId, processPrefix, fuNo, lineNo, etc.
-  * │   │   ├── contextId: String
-  * │   │   └── customExtension: Map[String, String]
-  * │   ├── timestamp: String
-  * │   └── version: String
-  * │
-  * └── body
-  *     ├── domainRequests: Array
-  *     │   ├── type: String
-  *     │   ├── content
-  *     │   │   ├── customExtension: Map[String, String]
-  *     │   │   ├── externalId: String
-  *     │   │   ├── measurements: Array
-  *     │   │   │   ├── evaluationObjects: Array
-  *     │   │   │   │   ├── curveOffset: Array
-  *     │   │   │   │   ├── edges: Array
-  *     │   │   │   │   ├── lineSeries: Array
-  *     │   │   │   │   └── limits: Struct
-  *     │   │   │   ├── series: Array
-  *     │   │   │   └── specialValues: Array
-  *     │   │   │       └── seriesValues: Array
-  *     │   │   │           └── limits: Struct
-  *     │   │   ├── multiPartProcess: Struct
-  *     │   │   ├── processValues: Array
-  *     │   │   │   └── limits: Struct
-  *     │   │   └── program: Struct
-  *     │   ├── groupContent: Array
-  *     │   ├── senderCorrelationId: String
-  *     │   ├── timestamp: String
-  *     │   └── version: String
-  *     │
-  *     ├── group
-  *     │   ├── items: Array
-  *     │   ├── alsoKnownAs: Array
-  *     │   ├── identifier: Struct
-  *     │   └── signals: Array
-  *     │
-  *     ├── item
-  *     │   ├── alsoKnownAs: Array
-  *     │   ├── identifier: Struct
-  *     │   └── signals: Array
-  *     │
-  *     └── progress
-  *         ├── processId: String
-  *         ├── processName: String
-  *         ├── state: String
-  *         └── step: String
-  * }}}
-  */
 object OppSparkSchema {
 
   val sourceStruct: StructField =
@@ -300,10 +232,12 @@ object OppSparkSchema {
     )
 
   val schemaEvoTestStructType: StructType =
-    StructType(Seq(
-      StructField("testMode",    StringType, nullable = true),
-      StructField("testVersion", StringType, nullable = true)
-    ))
+    StructType(
+      Seq(
+        StructField("testMode", StringType, nullable = true),
+        StructField("testVersion", StringType, nullable = true)
+      )
+    )
 
   val contentStruct: StructType =
     StructType(
@@ -335,11 +269,33 @@ object OppSparkSchema {
         StructField("program", programStruct, nullable = true),
         StructField("referenceId", StringType, nullable = true),
         StructField("result", StringType, nullable = true),
-        StructField("schemaEvoTestPlain",      StringType, nullable = true),
-        StructField("schemaEvoTestPlainNull",  StringType, nullable = true),
+
+        // ── Schema evolution test fields (PJASC-16828) ──────────────────
+        // Plain string types
+        StructField("schemaEvoTestPlain", StringType, nullable = true),
+        StructField("schemaEvoTestPlainNull", StringType, nullable = true),
         StructField("schemaEvoTestPlainBlank", StringType, nullable = true),
-        StructField("schemaEvoTestStruct",     schemaEvoTestStructType, nullable = true),
-        StructField("schemaEvoTestStructNull", schemaEvoTestStructType, nullable = true)
+        // Struct types
+        StructField(
+          "schemaEvoTestStruct",
+          schemaEvoTestStructType,
+          nullable = true
+        ),
+        StructField(
+          "schemaEvoTestStructNull",
+          schemaEvoTestStructType,
+          nullable = true
+        ),
+        // Column position test (added in middle of content fields)
+        StructField("schemaEvoTestPosition", StringType, nullable = true),
+        // Reserved keyword column names
+        StructField("select", StringType, nullable = true),
+        StructField("where", StringType, nullable = true),
+        StructField("order", StringType, nullable = true),
+        // Case change test — camelCase vs snake_case (treated as different cols)
+        StructField("schemaEvoTestCamelCase", StringType, nullable = true),
+        StructField("schema_evo_test_snake_case", StringType, nullable = true)
+        // ────────────────────────────────────────────────────────────────
       )
     )
 
