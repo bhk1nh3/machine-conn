@@ -299,6 +299,12 @@ object OppSparkSchema {
       )
     )
 
+  val schemaEvoTestStructType: StructType =
+    StructType(Seq(
+      StructField("testMode",    StringType, nullable = true),
+      StructField("testVersion", StringType, nullable = true)
+    ))
+
   val contentStruct: StructType =
     StructType(
       Seq(
@@ -328,7 +334,12 @@ object OppSparkSchema {
         ),
         StructField("program", programStruct, nullable = true),
         StructField("referenceId", StringType, nullable = true),
-        StructField("result", StringType, nullable = true)
+        StructField("result", StringType, nullable = true),
+        StructField("schemaEvoTestPlain",      StringType, nullable = true),
+        StructField("schemaEvoTestPlainNull",  StringType, nullable = true),
+        StructField("schemaEvoTestPlainBlank", StringType, nullable = true),
+        StructField("schemaEvoTestStruct",     schemaEvoTestStructType, nullable = true),
+        StructField("schemaEvoTestStructNull", schemaEvoTestStructType, nullable = true)
       )
     )
 

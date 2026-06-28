@@ -1,0 +1,86 @@
+{
+  "header": {
+    "type": "request",
+    "version": "1.0",
+    "source": {
+      "id": "",
+      "type": "",
+      "context": {
+        "sapPlantId": "0780",
+        "product": "CommonCoreSystem",
+        "processPrefix": "ccs"
+      },
+      "customExtension": {
+        "ccsFileName": "00974217522100000000215025041402033s1005_20250505183433_7500_ts_xesRZi.xml.gz",
+        "ccsFileCreationDate": "2025-05-05 18:34:43.000",
+        "ccsProductChangeState": "sf00231149",
+        "ccsNrOfProducts": "1",
+        "ccsNrOfParameters": "760",
+        "ccsNrOfParameterSets": "1",
+        "ccsComment": "Initial version: written by PARASET_DATA in testlist",
+        "ccsDate": "2025-05-05",
+        "ccsAuthor": "CCS/ vectorinterpreter"
+      }
+    }
+  },
+  "body": {
+    "item": {
+      "identifier": {
+        "id": "00974217522100000000215025041402033S1005",
+        "type": "uniquePartId"
+      },
+      "typeNumber": "02033S9199"
+    },
+    "domainRequests": [
+      {
+        "type": "",
+        "version": "1.0",
+        "content": {
+          "processEndTimestamp": "2025-05-05 16:34:33.0",
+          "result": {
+            "type": "Ok"
+          },
+          "schemaEvoTestPlain": "schema_evo_plain_value",
+          "schemaEvoTestPlainNull": null,
+          "schemaEvoTestPlainBlank": "",
+          "schemaEvoTestStruct": {
+            "testMode": "schema_evolution",
+            "testVersion": "1.0"
+          },
+          "schemaEvoTestStructNull": null,
+          "measurements": [
+            {
+              "name": "sf00231149",
+              "timestamp": "2025-05-05 16:34:33.0",
+              "series": [
+                {
+                  "name": "VA_6060_MMIC1_RXBAL_PHASEDIFF",
+                  "unit": "DoubleValue",
+                  "values": [
+                    -5.559082031,
+                    -2.658691406
+                  ],
+                  "description": "Written by PARASET_DATA in testlist"
+                }
+              ]
+            }
+          ],
+          "processValues": [
+            {
+              "name": "VA_0000_BLINDNESS_NREF_A",
+              "value": 0.0,
+              "unit": "DoubleValue"
+            }
+          ],
+          "customExtension": {
+            "parameters": {
+              "ADAPTER_VAR_CCS": "R5PREM_001",
+              "DMC_GUT": "00974217522100000000215025041402033S1005",
+              "TIMESTAMP": "2025-05-05 18:34:33"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

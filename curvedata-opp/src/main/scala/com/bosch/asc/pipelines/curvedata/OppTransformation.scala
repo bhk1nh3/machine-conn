@@ -206,6 +206,11 @@ object OppTransformation {
         col("topic").alias("kafka_topic"),
         col("timestamp").alias("kafka_timestamp"),
         current_timestamp().alias("pipeline_processed_timestamp"),
+        col("domain_req.content.schemaEvoTestPlain")     .alias("schema_evo_test_plain"),
+        col("domain_req.content.schemaEvoTestPlainNull") .alias("schema_evo_test_plain_null"),
+        col("domain_req.content.schemaEvoTestPlainBlank").alias("schema_evo_test_plain_blank"),
+        col("domain_req.content.schemaEvoTestStruct")    .alias("schema_evo_test_struct"),
+        col("domain_req.content.schemaEvoTestStructNull").alias("schema_evo_test_struct_null"),
         col("header.source.context.sapPlantId").alias("sap_plant_id"),
         current_date().cast("string").alias("pipeline_processed_date")
       )
