@@ -1,0 +1,75 @@
+# Copyright (c) 2026 Robert Bosch GmbH and its subsidiaries.
+# This program and the accompanying materials are made available under
+# the terms of the Bosch Internal Open Source License v4
+# which accompanies this distribution, and is available at
+# http://bios.intranet.bosch.com/bioslv4.txt
+
+# This is a Databricks asset bundle definition according to the schema:
+# yaml-language-server: $schema=/usr/share/schemas/databricks-bundle-configuration.schema.json
+# See https://docs.databricks.com/dev-tools/bundles/index.html for documentation.
+
+resources:
+  jobs:
+    machine-conn-table-tuning-pipeline:
+      name: Machine Conn Clda Table Tuning Pipeline
+      description: Tune all configured tables in the Machine Conn pipelines.
+      tags:
+        pipeline_name: machine-conn-table-tuning-pipeline
+        pipeline_type: tuning
+      queue:
+        enabled: true
+      max_concurrent_runs: 1
+      schedule:
+        pause_status: ${var.databricks_jobs_pause_status}
+        quartz_cron_expression: "0 0 16 3 * ?"
+        timezone_id: UTC
+      webhook_notifications:
+        on_failure:
+          - id: ${var.teams_notification_channel_id}
+      tasks:
+        - task_key: Parametrize_Machine_Conn_Table_Tuning_Pipeline
+          description: Set the parameters for the Machine Conn Clda Table Tuning Pipeline.
+          run_if: ALL_SUCCESS
+          sql_task:
+            file:
+              path: ${workspace.file_path}/src/sql/parametrize-machine-conn-clda-table-tuning-pipeline.sql
+              source: WORKSPACE
+            parameters:
+              databricks_catalog_name: ${var.DATABRICKS_CATALOG_NAME}
+              databricks_bundle_suffix: ${var.databricks_bundle_suffix}
+            warehouse_id: ${var.databricks_warehouse_id}
+          health:
+            rules:
+              - metric: RUN_DURATION_SECONDS
+                op: GREATER_THAN
+                value: 600
+        - task_key: For_Each_MACHINE_CONN_Table
+          description: Trigger the tuning pipeline for each parametrized MACHINE CONN table.
+          depends_on:
+            - task_key: Parametrize_Machine_Conn_Table_Tuning_Pipeline
+          run_if: ALL_SUCCESS
+          for_each_task:
+            concurrency: 2
+            inputs: "{{tasks.Parametrize_Machine_Conn_Table_Tuning_Pipeline.output.rows}}"
+            task:
+              task_key: Run_Machine_Conn_Table_Tuning_Pipeline
+              description: Run the parametrized tuning pipeline for the specific MACHINE CONN table.
+              run_if: ALL_SUCCESS
+              run_job_task:
+                job_id: ${var.databricks_table_tuning_job_id}
+                job_parameters:
+                  table_path: "{{input.table_path}}"
+                  is_optimize_table_enabled: "{{input.is_optimize_table_enabled}}"
+                  filter_query: "{{input.filter_query}}"
+                  zorder_columns: "{{input.zorder_columns}}"
+                  is_vacuum_table_enabled: "{{input.is_vacuum_table_enabled}}"
+                  is_vacuum_lited: "{{input.is_vacuum_lited}}"
+                  is_analyze_table_enabled: "{{input.is_analyze_table_enabled}}"
+                  is_delta_statistic_enabled: "{{input.is_delta_statistic_enabled}}"
+                  is_column_statistic_enabled: "{{input.is_column_statistic_enabled}}"
+                  statistic_columns: "{{input.statistic_columns}}"
+              health:
+                rules:
+                  - metric: RUN_DURATION_SECONDS
+                    op: GREATER_THAN
+                    value: 600

@@ -21,7 +21,7 @@ resources:
       max_concurrent_runs: 1
       schedule:
         pause_status: ${var.databricks_jobs_pause_status}
-        quartz_cron_expression: "0 0 16 3 * ?"
+        quartz_cron_expression: "0 0 0 ? * SUN *"
         timezone_id: UTC
       webhook_notifications:
         on_failure:
