@@ -269,7 +269,6 @@ object OppSparkSchema {
         StructField("program", programStruct, nullable = true),
         StructField("referenceId", StringType, nullable = true),
         StructField("result", StringType, nullable = true),
-
         StructField("testS1NonNullPlain", StringType, nullable = false),
         StructField("testS1NonNullStruct", testS1StructType, nullable = false)
       )
