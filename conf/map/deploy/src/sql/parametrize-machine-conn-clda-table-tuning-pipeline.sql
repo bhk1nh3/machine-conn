@@ -26,7 +26,7 @@ TEMPORARY TABLE machine_conn_clda_table_tuning_parameters (
 TBLPROPERTIES ('delta.feature.allowColumnDefaults' = 'supported');
 
 INSERT
-OVERWRITE machine_conn_opp_table_tuning_parameters (table_path) VALUES
+OVERWRITE machine_conn_clda_table_tuning_parameters (table_path) VALUES
   (concat(:databricks_catalog_name, '.x_machine_raw_unstructured', '.environment_cabinet_archive', :databricks_bundle_suffix)),
   (concat(:databricks_catalog_name, '.x_machine_raw_unstructured', '.adt_2kscrewpump_dispensing_clda_archive', :databricks_bundle_suffix)),
   (concat(:databricks_catalog_name, '.x_machine_raw_unstructured', '.adt_2kscrewpump_pumpusage_clda_archive', :databricks_bundle_suffix)),
