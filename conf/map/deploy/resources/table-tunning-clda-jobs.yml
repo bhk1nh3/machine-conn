@@ -14,7 +14,7 @@ resources:
       name: Machine Conn Clda Table Tuning Pipeline
       description: Tune all configured tables in the Machine Conn pipelines.
       tags:
-        pipeline_name: machine-conn-table-tuning-pipeline
+        pipeline_name: machine-conn-clda-table-tuning-pipeline
         pipeline_type: tuning
       queue:
         enabled: true
@@ -43,16 +43,16 @@ resources:
               - metric: RUN_DURATION_SECONDS
                 op: GREATER_THAN
                 value: 600
-        - task_key: For_Each_MACHINE_CONN_Table
+        - task_key: For_Each_MACHINE_CONN_CLDA_Table
           description: Trigger the tuning pipeline for each parametrized MACHINE CONN table.
           depends_on:
-            - task_key: Parametrize_Machine_Conn_Table_Tuning_Pipeline
+            - task_key: Parametrize_Machine_Conn_Clda_Table_Tuning_Pipeline
           run_if: ALL_SUCCESS
           for_each_task:
             concurrency: 2
-            inputs: "{{tasks.Parametrize_Machine_Conn_Table_Tuning_Pipeline.output.rows}}"
+            inputs: "{{tasks.Parametrize_Machine_Conn_Clda_Table_Tuning_Pipeline.output.rows}}"
             task:
-              task_key: Run_Machine_Conn_Table_Tuning_Pipeline
+              task_key: Run_Machine_Conn_Clda_Table_Tuning_Pipeline
               description: Run the parametrized tuning pipeline for the specific MACHINE CONN table.
               run_if: ALL_SUCCESS
               run_job_task:
