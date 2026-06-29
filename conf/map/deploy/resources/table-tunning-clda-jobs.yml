@@ -27,7 +27,7 @@ resources:
         on_failure:
           - id: ${var.teams_notification_channel_id}
       tasks:
-        - task_key: Parametrize_Machine_Conn_Table_Tuning_Pipeline
+        - task_key: Parametrize_Machine_Conn_Clda_Table_Tuning_Pipeline
           description: Set the parameters for the Machine Conn Clda Table Tuning Pipeline.
           run_if: ALL_SUCCESS
           sql_task:
