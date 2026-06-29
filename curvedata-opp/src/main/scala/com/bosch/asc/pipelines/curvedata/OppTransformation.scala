@@ -122,10 +122,10 @@ object OppTransformation {
         col("domain_req.content.processTypeId").alias("process_type_id"),
         col("domain_req.content.result").alias("process_result"),
         col("domain_req.content.processStartTimestamp")
-          .cast("timestamp")
+          .try_cast("timestamp")
           .alias("process_start_timestamp"),
         col("domain_req.content.processEndTimestamp")
-          .cast("timestamp")
+          .try_cast("timestamp")
           .alias("process_end_timestamp"),
 
         // Program fields (flattened)
@@ -140,7 +140,7 @@ object OppTransformation {
         col("item.typeVersion").alias("type_version"),
         col("item.batch").alias("batch"),
         col("item.resultCode").cast("string").alias("result_code"),
-        col("item.processingCode").cast("int").alias("processing_code"),
+        col("item.processingCode").try_cast("int").alias("processing_code"),
 
         // Complex nested structures
         col("item.signals").alias("signals"),
@@ -168,7 +168,7 @@ object OppTransformation {
         col("domain_req.type").alias("_domain_request_type"),
         col("domain_req.version").alias("_domain_request_version"),
         col("domain_req.timestamp")
-          .cast("timestamp")
+          .try_cast("timestamp")
           .alias("_domain_request_timestamp"),
         col("domain_req.senderCorrelationId")
           .alias("_domain_request_sender_correlation_id"),
@@ -222,7 +222,9 @@ object OppTransformation {
             col("m.name").alias("measurement_name"),
             col("m.phaseId").alias("measurement_phase_id"),
             col("m.result").alias("measurement_result"),
-            col("m.timestamp").cast("timestamp").alias("measurement_timestamp"),
+            col("m.timestamp")
+              .try_cast("timestamp")
+              .alias("measurement_timestamp"),
             col("m.duration").alias("measurement_duration"),
             col("m.period").alias("measurement_period"),
             col("m.processType").alias("measurement_process_type"),
@@ -247,9 +249,12 @@ object OppTransformation {
           Seq(
             col("pv.name").alias("process_value_name"),
             col("pv.timestamp")
-              .cast("timestamp")
+              .try_cast("timestamp")
               .alias("process_value_timestamp"),
-            coalesce(col("pv.value").cast("double"), lit(null).cast("double"))
+            coalesce(
+              col("pv.value").try_cast("double"),
+              lit(null).cast("double")
+            )
               .alias("process_value_double"),
             coalesce(
               col("pv.stringValue").cast("string"),
