@@ -40,10 +40,10 @@
           "result": {
             "type": "Ok"
           },
-          "testS1NonNullPlain": "s1_valid_value",
-          "testS1NonNullStruct": {
-            "sMode": "s1_mode",
-            "sVersion": "s1_ver"
+          "testS3NullablePlain": "s3_value",
+          "testS4NullableStruct": {
+            "x": "s4_x",
+            "y": "s4_y"
           },
           "measurements": [
             {

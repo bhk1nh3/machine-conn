@@ -231,11 +231,11 @@ object OppSparkSchema {
       )
     )
 
-  val testS1StructType: StructType =
+  val testS4StructType: StructType =
     StructType(
       Seq(
-        StructField("sMode", StringType, nullable = true),
-        StructField("sVersion", StringType, nullable = true)
+        StructField("x", StringType, nullable = true),
+        StructField("y", StringType, nullable = true)
       )
     )
 
@@ -269,8 +269,9 @@ object OppSparkSchema {
         StructField("program", programStruct, nullable = true),
         StructField("referenceId", StringType, nullable = true),
         StructField("result", StringType, nullable = true),
-        StructField("testS1NonNullPlain", StringType, nullable = true),
-        StructField("testS1NonNullStruct", testS1StructType, nullable = true)
+        StructField("testS3NullablePlain", StringType, nullable = true),
+        StructField("testS4NullableStruct", testS4StructType, nullable = true),
+        StructField("testS5NullableNull", StringType, nullable = true)
       )
     )
 
