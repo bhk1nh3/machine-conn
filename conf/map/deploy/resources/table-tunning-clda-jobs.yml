@@ -10,7 +10,7 @@
 
 resources:
   jobs:
-    machine-conn-table-tuning-pipeline:
+    machine-conn-clda-table-tuning-pipeline:
       name: Machine Conn Clda Table Tuning Pipeline
       description: Tune all configured tables in the Machine Conn pipelines.
       tags:
