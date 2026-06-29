@@ -55,38 +55,33 @@ jobs:
   # This job calls the basic build steps carried for SBT project defined here:
   # https://github.boschdevcloud.com/bios-asc/de-shared-workflows
   call-sbt-common-build:
-    name: "Call SBT common build, test and publish"
+    name: 'Call SBT common build, test and publish'
     # Calling the required workflow
-    uses: bios-asc/de-shared-workflows/.github/workflows/sbt-common-build.yml@v0.4.7
+    uses: bios-asc/de-shared-workflows/.github/workflows/sbt-common-build.yml@feature/PJASC-16673-add-sbt-publish-docs-worflow
     with:
-      publish_snapshot: "true"
+      publish_snapshot: 'true'
       skip_release: ${{ github.event.action == 'closed' }}
+      upload_coverage_report: true #TODO: set to false if coverage report is not needed for feature branches
     # Sets permissions for the workflow
     permissions:
       contents: write
     # Inheriting secrets from the referred repository
     secrets: inherit
 
-  # This job calls the docs and GitHub pages publishing and release process
-  call-shared-sbt-gh-build:
-    name: "Shared (Pre)release workflow"
-    # Defining on which branches this job needs to run
-    if: ${{ github.ref == 'refs/heads/develop' || github.ref == 'refs/heads/main' }}
-    # Defining it depends on another workflow
+  # This job generates documentation and publishes it to the MSD Docs Server.
+  # Server routing is automatic (main → Production, develop → Development).
+  call-publish-docs:
+    name: 'Generate and publish docs to MSD Docs Server'
+    if: ${{ github.event.action != 'closed' }}
     needs: call-sbt-common-build
     # Calling out the required workflow file
-    uses: bios-asc/de-shared-workflows/.github/workflows/sbt-gh-pages.yml@v0.4.7
-    # Sets permissions for the workflow
+    uses: bios-asc/de-shared-workflows/.github/workflows/sbt-publish-docs.yml@feature/PJASC-16673-add-sbt-publish-docs-worflow
     permissions:
-      actions: write
-      checks: write
-      contents: write
-      pages: write
-      id-token: write
-      packages: write
-      security-events: write
-      pull-requests: write
-    # Inheriting secrets form the referred repository
+      contents: read
+    with:
+      project_name: machine-conn-pipelines
+      version:      ${{ needs.call-sbt-common-build.outputs.image_tag }}
+      publish_docs_on_feature_branch: true   # uncomment to also publish from feature/bugfix branches
     secrets: inherit
 
   # Prepare the content for the Databricks pipeline deployment
