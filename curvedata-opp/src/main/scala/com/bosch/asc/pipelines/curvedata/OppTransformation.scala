@@ -179,36 +179,10 @@ object OppTransformation {
         col("topic").alias("kafka_topic"),
         col("timestamp").alias("kafka_timestamp"),
         current_timestamp().alias("pipeline_processed_timestamp"),
-
-        // ── Schema evolution test fields (PJASC-16828) ──────────────────
-        // Plain string types
-        col("domain_req.content.schemaEvoTestPlain")
-          .alias("schema_evo_test_plain"),
-        col("domain_req.content.schemaEvoTestPlainNull")
-          .alias("schema_evo_test_plain_null"),
-        col("domain_req.content.schemaEvoTestPlainBlank")
-          .alias("schema_evo_test_plain_blank"),
-        // Struct types
-        col("domain_req.content.schemaEvoTestStruct")
-          .alias("schema_evo_test_struct"),
-        col("domain_req.content.schemaEvoTestStructNull")
-          .alias("schema_evo_test_struct_null"),
-        // Column position test
-        col("domain_req.content.schemaEvoTestPosition")
-          .alias("schema_evo_test_position"),
-        // Reserved keyword column names
-        col("domain_req.content.select").alias("select"),
-        col("domain_req.content.where").alias("where"),
-        col("domain_req.content.order").alias("order"),
-        // Case change test — camelCase vs snake_case
-        col("domain_req.content.schemaEvoTestCamelCase")
-          .alias("schema_evo_test_camel_case"),
-        col("domain_req.content.schema_evo_test_snake_case")
-          .alias("schema_evo_test_snake_case"),
-        // ────────────────────────────────────────────────────────────────
-
         col("header.source.context.sapPlantId").alias("sap_plant_id"),
-        current_date().cast("string").alias("pipeline_processed_date")
+        current_date().cast("string").alias("pipeline_processed_date"),
+        col("domain_req.content.testS1NonNullPlain")  .alias("test_s1_nonnull_plain"),
+        col("domain_req.content.testS1NonNullStruct") .alias("test_s1_nonnull_struct"),
       )
   }
 

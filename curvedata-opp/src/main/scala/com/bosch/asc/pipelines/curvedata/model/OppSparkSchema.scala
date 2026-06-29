@@ -231,11 +231,11 @@ object OppSparkSchema {
       )
     )
 
-  val schemaEvoTestStructType: StructType =
+  val testS1StructType: StructType =
     StructType(
       Seq(
-        StructField("testMode", StringType, nullable = true),
-        StructField("testVersion", StringType, nullable = true)
+        StructField("sMode", StringType, nullable = true),
+        StructField("sVersion", StringType, nullable = true)
       )
     )
 
@@ -270,32 +270,8 @@ object OppSparkSchema {
         StructField("referenceId", StringType, nullable = true),
         StructField("result", StringType, nullable = true),
 
-        // ── Schema evolution test fields (PJASC-16828) ──────────────────
-        // Plain string types
-        StructField("schemaEvoTestPlain", StringType, nullable = true),
-        StructField("schemaEvoTestPlainNull", StringType, nullable = true),
-        StructField("schemaEvoTestPlainBlank", StringType, nullable = true),
-        // Struct types
-        StructField(
-          "schemaEvoTestStruct",
-          schemaEvoTestStructType,
-          nullable = true
-        ),
-        StructField(
-          "schemaEvoTestStructNull",
-          schemaEvoTestStructType,
-          nullable = true
-        ),
-        // Column position test (added in middle of content fields)
-        StructField("schemaEvoTestPosition", StringType, nullable = true),
-        // Reserved keyword column names
-        StructField("select", StringType, nullable = true),
-        StructField("where", StringType, nullable = true),
-        StructField("order", StringType, nullable = true),
-        // Case change test — camelCase vs snake_case (treated as different cols)
-        StructField("schemaEvoTestCamelCase", StringType, nullable = true),
-        StructField("schema_evo_test_snake_case", StringType, nullable = true)
-        // ────────────────────────────────────────────────────────────────
+        StructField("testS1NonNullPlain", StringType, nullable = false),
+        StructField("testS1NonNullStruct", testS1StructType, nullable = false)
       )
     )
 

@@ -40,20 +40,11 @@
           "result": {
             "type": "Ok"
           },
-          "schemaEvoTestPlain": "schema_evo_plain_value",
-          "schemaEvoTestPlainNull": null,
-          "schemaEvoTestPlainBlank": "",
-          "schemaEvoTestStruct": {
-            "testMode": "schema_evolution",
-            "testVersion": "1.0"
+          "testS1NonNullPlain": "s1_valid_value",
+          "testS1NonNullStruct": {
+            "sMode": "s1_mode",
+            "sVersion": "s1_ver"
           },
-          "schemaEvoTestStructNull": null,
-          "schemaEvoTestPosition":      "position_test_value",
-          "select":                     "reserved_keyword_select",
-          "where":                      "reserved_keyword_where",
-          "order":                      "reserved_keyword_order",
-          "schemaEvoTestCamelCase":     "camel_case_value",
-          "schema_evo_test_snake_case": "snake_case_value",
           "measurements": [
             {
               "name": "sf00231149",
