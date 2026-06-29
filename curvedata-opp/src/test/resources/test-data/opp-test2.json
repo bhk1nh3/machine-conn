@@ -40,10 +40,14 @@
           "result": {
             "type": "Ok"
           },
-          "testS3NullablePlain": "s3_value",
-          "testS4NullableStruct": {
-            "x": "s4_x",
-            "y": "s4_y"
+          "testS6Array": [
+            "item1",
+            "item2",
+            "item3"
+          ],
+          "testS7Map": {
+            "key1": "val1",
+            "key2": "val2"
           },
           "measurements": [
             {
