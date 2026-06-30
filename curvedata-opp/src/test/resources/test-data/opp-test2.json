@@ -40,11 +40,8 @@
           "result": {
             "type": "Ok"
           },
-          "testBlankPlain": "",
-          "testBlankStruct": {
-            "sMode": "",
-            "sVersion": ""
-          },
+          "testS8Order": "keyword_test_value",
+          "testS9Numeric": 42.5,
           "measurements": [
             {
               "name": "sf00231149",
