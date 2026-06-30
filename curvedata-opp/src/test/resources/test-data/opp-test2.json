@@ -40,8 +40,11 @@
           "result": {
             "type": "Ok"
           },
-          "testS8Order": "keyword_test_value",
-          "testS9Numeric": 42.5,
+          "testOrder": "keyword_value",
+          "testSelect": {
+            "sMode": "select_mode",
+            "sVersion": "select_ver"
+          },
           "measurements": [
             {
               "name": "sf00231149",
