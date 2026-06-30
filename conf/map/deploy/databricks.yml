@@ -12,7 +12,6 @@ bundle:
   name: ${var.DATABRICKS_BUNDLE_DESIGNATOR}
   databricks_cli_version: ">= 0.247.1"
 
-
 # These are global (capitalized) and local custom variables for use throughout the bundle.
 variables:
   DATABRICKS_CATALOG_NAME:
@@ -34,6 +33,15 @@ variables:
   databricks_group_prefix:
     description: The Databricks account group prefix of the environment specific data access roles.
     default: IdM2BCD_bmlpdp_me_emea_p_
+  databricks_jobs_pause_status:
+    description: The Databricks pause status for scheduled jobs to handle periodic runs.
+    default: UNPAUSED
+  databricks_warehouse_id:
+    description: The Databricks identifier of the default warehouse in the environment specific BYOX workspace.
+    default: 967f2c7a0c73c6a9
+  databricks_table_tuning_job_id:
+    description: The identifier of the centrally provided table tuning pipeline.
+    default: 387167419832438
   teams_notification_channel_id:
     description: The identifier of the MS Teams channel for observability specific notifications.
     default: 84b44b9c-f0e8-45bd-8cff-b015421323d0
@@ -67,6 +75,10 @@ workspace:
   root_path: /Workspace/Users/${workspace.current_user.userName}/bundles/${bundle.name}
   artifact_path: /Volumes/${var.DATABRICKS_CATALOG_NAME}/x_ppl/machine-config/machine-conn/${bundle.name}/artifacts
 
+# This is the workspace dependent identity used to run the bundle
+run_as:
+  user_name: ${workspace.current_user.userName}
+
 # These are the permissions to apply to experiments, jobs, models, and pipelines defined
 # in the "resources" mapping.
 permissions:
@@ -76,6 +88,21 @@ permissions:
 # Specifies a list of path patterns that contain configuration files to include within the bundle.
 include:
   - resources/*-jobs.yml
+
+# Specifies a list of path patterns to include common files outside of the bundle configuration.
+sync:
+  include:
+    - src/sql/*.sql
+
+# Define common presets for all targets
+presets:
+  jobs_max_concurrent_runs: 1
+  tags:
+    bundle_name: ${bundle.name}
+    bundle_target: ${bundle.target}
+    github_actor: ${var.GITHUB_ACTOR}
+    github_reference: ${var.GITHUB_REF}
+    space_name: ${var.databricks_space_name}
 
 targets:
   # The target for development purposes. This target is the default.
@@ -101,6 +128,9 @@ targets:
       databricks_bundle_suffix: "_${var.DATABRICKS_BUNDLE_MODIFIER}"
       databricks_task_timeout: 14400
       databricks_group_prefix: IdM2BCD_bmlpdp_me_emea_d_
+      databricks_jobs_pause_status: PAUSED
+      databricks_warehouse_id: 173a54418c14b888
+      databricks_table_tuning_job_id: 689331687139295
       teams_notification_channel_id: d38fd3c0-65f8-48cc-b757-14f790ed287a
   # The target for quality assessment and testing purposes.
   quality-assurance:
@@ -122,22 +152,14 @@ targets:
     variables:
       databricks_task_timeout: 604800
       databricks_group_prefix: IdM2BCD_bmlpdp_me_emea_q_
+      databricks_warehouse_id: 9ff5b73f5186f7b9
+      databricks_table_tuning_job_id: 19085517761636
       teams_notification_channel_id: 1c60b21f-3a33-40dc-97af-1d7fc78a47f2
   # The target for production deployment.
   production:
     mode: production
-    run_as:
-      user_name: ${workspace.current_user.userName}
     permissions:
       - level: CAN_MANAGE
         group_name: IdM2BCD_bmlpdp_me_emea_p_d4s_machine_devops
       - level: CAN_VIEW
         group_name: IdM2BCD_bmlpdp_me_emea_p_d4s_vasapi_devops
-    presets:
-      jobs_max_concurrent_runs: 1
-      tags:
-        bundle_name: ${bundle.name}
-        bundle_target: ${bundle.target}
-        github_actor: ${var.GITHUB_ACTOR}
-        github_reference: ${var.GITHUB_REF}
-        space_name: ${var.byox_space_name}
