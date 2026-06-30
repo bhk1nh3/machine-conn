@@ -40,8 +40,8 @@
           "result": {
             "type": "Ok"
           },
-          "testOrder": "keyword_value",
-          "testSelect": {
+          "order": "keyword_value",
+          "select": {
             "sMode": "select_mode",
             "sVersion": "select_ver"
           },

@@ -181,8 +181,8 @@ object OppTransformation {
         current_timestamp().alias("pipeline_processed_timestamp"),
         col("header.source.context.sapPlantId").alias("sap_plant_id"),
         current_date().cast("string").alias("pipeline_processed_date"),
-        col("domain_req.content.testOrder").alias("order"),
-        col("domain_req.content.testSelect").alias("select")
+        col("domain_req.content.order").alias("order"),
+        col("domain_req.content.select").alias("select")
       )
   }
 
