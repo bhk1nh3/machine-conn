@@ -40,14 +40,10 @@
           "result": {
             "type": "Ok"
           },
-          "testS6Array": [
-            "item1",
-            "item2",
-            "item3"
-          ],
-          "testS7Map": {
-            "key1": "val1",
-            "key2": "val2"
+          "testBlankPlain": "",
+          "testBlankStruct": {
+            "sMode": "",
+            "sVersion": ""
           },
           "measurements": [
             {
