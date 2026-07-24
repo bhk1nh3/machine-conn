@@ -102,7 +102,7 @@ presets:
     bundle_target: ${bundle.target}
     github_actor: ${var.GITHUB_ACTOR}
     github_reference: ${var.GITHUB_REF}
-    space_name: ${var.byox_space_name}
+    space_name: ${var.databricks_space_name}
 
 targets:
   # The target for development purposes. This target is the default.
