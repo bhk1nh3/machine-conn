@@ -96,7 +96,7 @@ jobs:
     permissions:
       contents: read
     # Use a defined Linux runner with external connections
-    runs-on: [ raas-external-small ]
+    runs-on: [raas-external-small]
     # Run after the successful SBT pipeline artifact build
     needs: call-sbt-common-build
     # Set the default shell to "Bash" for all runs
