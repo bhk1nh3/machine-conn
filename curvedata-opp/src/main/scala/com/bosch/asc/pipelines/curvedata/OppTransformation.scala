@@ -317,103 +317,57 @@ object OppTransformation {
     */
   def nested2Curvedata(nestedDF: DataFrame): DataFrame = {
 
-    // Fields that identify a single measurement ("subset"). One curvedata
-    // row is produced per distinct combination of these.
-    val measurementFields = Seq(
-      "measurement_name",
-      "measurement_phase_id",
-      "measurement_result",
-      "measurement_timestamp",
-      "measurement_duration",
-      "measurement_period",
-      "measurement_process_type",
-      "measurement_previous",
-      "measurement_special_values"
-    )
-
-    val exploded = nestedDF
-      .withColumn("m", explode(col("measurements_array")))
-      .withColumn("s", explode(col("m.series")))
-      .select(
-        baseFields.map(col) ++
-          tailFields.map(col) ++
-          Seq(
-            col("_domain_request_type"),
-            col("_domain_request_version"),
-            col("content_custom_extension"),
-            col("kafka_offset"),
-            col("kafka_partition"),
-            col("pipeline_processed_timestamp"),
-            col("m.name").alias("measurement_name"),
-            col("m.phaseId").alias("measurement_phase_id"),
-            col("m.result").alias("measurement_result"),
-            col("m.timestamp")
+    // Row-wise (no explode/groupBy): for each measurement, split its
+    // series into the x-axis one (x_s) and the y-axis ones (y_s, capped
+    // at maxYSeries), directly via array higher-order functions. This
+    // avoids any streaming aggregation, so it works under Structured
+    // Streaming with outputMode("append") and no watermark required —
+    // unlike an explode(m) -> explode(s) -> groupBy(...).agg(...)
+    // approach, which Spark treats as a stateful streaming aggregation.
+    val withXY = nestedDF.withColumn(
+      "m_xy",
+      transform(
+        col("measurements_array"),
+        (m: Column) =>
+          struct(
+            m.getField("name").alias("measurement_name"),
+            m.getField("phaseId").alias("measurement_phase_id"),
+            m.getField("result").alias("measurement_result"),
+            m.getField("timestamp")
               .try_cast("timestamp")
               .alias("measurement_timestamp"),
-            col("m.duration").alias("measurement_duration"),
-            col("m.period").alias("measurement_period"),
-            col("m.processType").alias("measurement_process_type"),
-            col("m.previousMeasurement").alias("measurement_previous"),
-            col("m.specialValues").alias("measurement_special_values"),
-            col("s.name").alias("series_name"),
-            col("s.unit").alias("series_unit"),
-            col("s.xAxis").alias("series_is_x_axis"),
-            col("s.values").alias("series_values")
-          ): _*
+            m.getField("duration").alias("measurement_duration"),
+            m.getField("period").alias("measurement_period"),
+            m.getField("processType").alias("measurement_process_type"),
+            m.getField("previousMeasurement").alias("measurement_previous"),
+            m.getField("specialValues").alias("measurement_special_values"),
+            element_at(
+              filter(m.getField("series"), (s: Column) => s.getField("xAxis")),
+              1
+            ).alias("x_s"),
+            slice(
+              filter(m.getField("series"), (s: Column) => !s.getField("xAxis")),
+              1,
+              maxYSeries
+            ).alias("y_s")
+          )
       )
-
-    val seriesStruct = struct(
-      col("series_name").alias("name"),
-      col("series_unit").alias("unit"),
-      col("series_values").alias("values")
     )
-
-    // Group back up to one row per measurement. Only group on scalar
-    // identifying columns; the pass-through columns (kafka offsets,
-    // content_custom_extension, etc.) are constant within a group, so they
-    // ride along via first() rather than being part of the grouping key
-    // (content_custom_extension in particular may be a map type, which
-    // Spark cannot group by directly).
-    val groupKeyFields = baseFields ++ measurementFields
-
-    val firstAggExpr: Column =
-      first(col("_domain_request_type")).alias("_domain_request_type")
-
-    val remainingAggExprs: Seq[Column] = Seq(
-      first(col("_domain_request_version")).alias("_domain_request_version"),
-      first(col("content_custom_extension")).alias("content_custom_extension"),
-      first(col("kafka_offset")).alias("kafka_offset"),
-      first(col("kafka_partition")).alias("kafka_partition"),
-      first(col("pipeline_processed_timestamp"))
-        .alias("pipeline_processed_timestamp"),
-      first(
-        when(col("series_is_x_axis") === true, seriesStruct),
-        ignoreNulls = true
-      )
-        .alias("x_s"),
-      collect_list(when(col("series_is_x_axis") === false, seriesStruct))
-        .alias("y_s")
-    ) ++ tailFields.map(f => first(col(f)).alias(f))
-
-    val grouped = exploded
-      .groupBy(groupKeyFields.map(col): _*)
-      .agg(firstAggExpr, remainingAggExprs: _*)
-      .withColumn("y_s", slice(col("y_s"), 1, maxYSeries))
 
     val yNameUnitExprs = (1 to maxYSeries)
       .map { y =>
-        s"""IF(SIZE(y_s) > ${y - 1}, y_s[${y - 1}].name, CAST(NULL AS STRING)) AS y${y}_name,
-         |            IF(SIZE(y_s) > ${y - 1}, y_s[${y - 1}].unit, CAST(NULL AS STRING)) AS y${y}_unit""".stripMargin
+        s"""IF(SIZE(m.y_s) > ${y - 1}, m.y_s[${y - 1}].name, CAST(NULL AS STRING)) AS y${y}_name,
+         |        IF(SIZE(m.y_s) > ${y - 1}, m.y_s[${y - 1}].unit, CAST(NULL AS STRING)) AS y${y}_unit""".stripMargin
       }
-      .mkString(",\n            ")
+      .mkString(",\n        ")
 
     val yValueExprs = (1 to maxYSeries)
       .map { y =>
-        s"IF(SIZE(y_s) > ${y - 1}, y_s[${y - 1}].values[idx], CAST(NULL AS DOUBLE)) AS y${y}"
+        s"IF(SIZE(m.y_s) > ${y - 1}, m.y_s[${y - 1}].values[idx], CAST(NULL AS DOUBLE)) AS y${y}"
       }
-      .mkString(",\n                ")
+      .mkString(",\n            ")
 
-    grouped.selectExpr(
+    withXY.selectExpr(
       "_domain_request_type                                                     AS message_name",
       "_domain_request_version                                                  AS version",
       "uuid()                                                                   AS unique_id",
@@ -431,15 +385,16 @@ object OppTransformation {
       "CAST(NULL AS STRING)                                                     AS event_metadata",
       "CAST(NULL AS STRING)                                                     AS event_result_value",
       s"""
-      ARRAY(
-        STRUCT(
-          measurement_name                                                   AS subset_name,
+      TRANSFORM(
+        m_xy,
+        m -> STRUCT(
+          m.measurement_name                                                 AS subset_name,
           'plc'                                                              AS data_source_type,
-          x_s.name                                                           AS x_name,
-          x_s.unit                                                           AS x_unit,
+          m.x_s.name                                                         AS x_name,
+          m.x_s.unit                                                         AS x_unit,
           $yNameUnitExprs,
           TRANSFORM(
-            x_s.values,
+            m.x_s.values,
             (x_val, idx) -> STRUCT(
               x_val AS x,
               $yValueExprs
