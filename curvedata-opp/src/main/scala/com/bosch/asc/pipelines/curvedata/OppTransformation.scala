@@ -376,8 +376,10 @@ object OppTransformation {
     // Spark cannot group by directly).
     val groupKeyFields = baseFields ++ measurementFields
 
-    val aggExprs: Seq[Column] = Seq(
-      first(col("_domain_request_type")).alias("_domain_request_type"),
+    val firstAggExpr: Column =
+      first(col("_domain_request_type")).alias("_domain_request_type")
+
+    val remainingAggExprs: Seq[Column] = Seq(
       first(col("_domain_request_version")).alias("_domain_request_version"),
       first(col("content_custom_extension")).alias("content_custom_extension"),
       first(col("kafka_offset")).alias("kafka_offset"),
@@ -395,9 +397,7 @@ object OppTransformation {
 
     val grouped = exploded
       .groupBy(groupKeyFields.map(col): _*)
-      .agg(aggExprs.head, aggExprs.tail: _*)
-      // explicitly cap y_s at maxYSeries — any y-series beyond the 10th are
-      // dropped here rather than just being silently unreferenced later
+      .agg(firstAggExpr, remainingAggExprs: _*)
       .withColumn("y_s", slice(col("y_s"), 1, maxYSeries))
 
     val yNameUnitExprs = (1 to maxYSeries)
