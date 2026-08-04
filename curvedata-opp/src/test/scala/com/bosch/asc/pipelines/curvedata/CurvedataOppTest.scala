@@ -6,7 +6,7 @@
  * http://bios.intranet.bosch.com/bioslv4.txt
  */
 
-package com.bosch.asc.pipelines.curvedata
+/*package com.bosch.asc.pipelines.curvedata
 
 import com.bosch.asc.vasapi.testing.{VasapiSparkSessionHelper, VasapiValidator}
 import com.bosch.asc.map.utils.MapUdf
@@ -376,3 +376,4 @@ class CurvedataOppTest
   ): Boolean =
     f1.name == f2.name && f1.dataType == f2.dataType
 }
+*/

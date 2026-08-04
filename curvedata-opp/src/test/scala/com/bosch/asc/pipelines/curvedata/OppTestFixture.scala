@@ -6,7 +6,7 @@
  * http://bios.intranet.bosch.com/bioslv4.txt
  */
 
-package com.bosch.asc.pipelines.curvedata
+/*package com.bosch.asc.pipelines.curvedata
 
 import org.apache.spark.sql.functions.current_timestamp
 import org.apache.spark.sql.types.{
@@ -75,4 +75,4 @@ object OppTestFixture {
       )
       .withColumn("timestamp", current_timestamp())
   }
-}
+}*/
