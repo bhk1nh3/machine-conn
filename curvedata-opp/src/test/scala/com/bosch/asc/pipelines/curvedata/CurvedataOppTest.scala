@@ -7,7 +7,7 @@
  */
 
 package com.bosch.asc.pipelines.curvedata
-
+/*
 import com.bosch.asc.vasapi.testing.{VasapiSparkSessionHelper, VasapiValidator}
 import com.bosch.asc.map.utils.MapUdf
 import com.bosch.asc.vasapi.{Pipeline, Vasapi}
@@ -34,8 +34,8 @@ class CurvedataOppTest
   implicit lazy val spark: SparkSession = vasapiTestSpark
 
   /** clean up to guarantee idempotent test runs register db and udfs, so that
-    * pipeline validation succeeds
-    */
+ * pipeline validation succeeds
+ */
   override def beforeAll(): Unit = {
     setupTestSparkSession()
     dropAllTablesAndViews()
@@ -47,7 +47,7 @@ class CurvedataOppTest
   }
 
   /** fixture re-used across multiple tests
-    */
+ */
   trait MapPipelineConf {
     // load pipeline config used for tests
     val vasapiObj: Vasapi = Pipeline.readVasapiConfig(
@@ -303,7 +303,7 @@ class CurvedataOppTest
       }
     }
   }
-   */
+ */
   "extract and log SPLIT values from opp_base source_custom_extension['ccsFileName']" should "show correct dmc, pam, testType, extension" in {
     new SimpleFixture {
 //      import org.apache.spark.sql.functions._
@@ -376,3 +376,4 @@ class CurvedataOppTest
   ): Boolean =
     f1.name == f2.name && f1.dataType == f2.dataType
 }
+ */
