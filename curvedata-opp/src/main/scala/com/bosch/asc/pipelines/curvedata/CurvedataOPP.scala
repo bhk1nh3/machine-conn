@@ -79,14 +79,16 @@ object CurvedataOPP extends BasePipeline {
       baseTableData.transform(nested2MeasurementSeries)
     val processValuesData: DataFrame =
       baseTableData.transform(nested2ProcessValues)
-    val curvedataFormatmeasurementSeries: DataFrame = baseTableData.transform(nested2Curvedata)
+    val curvedataFormatmeasurementSeries: DataFrame =
+      baseTableData.transform(nested2Curvedata)
 
     // register temp views so that sinks can refer to them
     // TODO: check if spark can detect DF names directly without temp views
     Map(
       "baseTableData" -> baseTableData,
       "measurementSeriesData" -> measurementSeriesData,
-      "processValuesData" -> processValuesData
+      "processValuesData" -> processValuesData,
+      "curvedataFormatmeasurementSeries" -> curvedataFormatmeasurementSeries
     ).foreach { case (viewName, df) =>
       df.createOrReplaceTempView(viewName)
       logInfo(s"created temp view: $viewName")

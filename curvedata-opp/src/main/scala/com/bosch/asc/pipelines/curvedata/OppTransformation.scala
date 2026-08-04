@@ -3,14 +3,14 @@ package com.bosch.asc.pipelines.curvedata
 import org.apache.spark.sql.{Column, DataFrame, SparkSession, functions}
 import org.apache.spark.sql.functions._
 import org.apache.spark.sql.types.{MapType, StringType}
-import  com.bosch.asc.pipelines.curvedata.model.OppSparkSchema
+import com.bosch.asc.pipelines.curvedata.model.OppSparkSchema
 
 object OppTransformation {
 
   /** a collection of base fields added to all views that serve as basis for
-   * tables. This ensures a consistent set of fields across all user-facing
-   * tables, to used for selection, joins and aggregation criteria.
-   */
+    * tables. This ensures a consistent set of fields across all user-facing
+    * tables, to used for selection, joins and aggregation criteria.
+    */
   private[curvedata] val baseFields = Seq(
     "reference_id",
     "uniquepart_id",
@@ -42,9 +42,9 @@ object OppTransformation {
   )
 
   /** a collection of tail fields added to all views that serve as basis for
-   * tables. This ensures a consistent set of fields across all user-facing
-   * tables, to used for selection, joins and aggregation criteria.
-   */
+    * tables. This ensures a consistent set of fields across all user-facing
+    * tables, to used for selection, joins and aggregation criteria.
+    */
   private[curvedata] val tailFields = Seq(
     "source_custom_extension",
     "sap_plant_id",
@@ -55,13 +55,13 @@ object OppTransformation {
   private val maxYSeries = 10
 
   /** Parses the source DataFrame containing raw OPP messages in JSON format.
-   * Extracts the 'header' and 'body' fields into separate columns.
-   *
-   * @param df
-   *   Input DataFrame with raw OPP messages
-   * @return
-   *   transformed [[DataFrame]]
-   */
+    * Extracts the 'header' and 'body' fields into separate columns.
+    *
+    * @param df
+    *   Input DataFrame with raw OPP messages
+    * @return
+    *   transformed [[DataFrame]]
+    */
   def parseSource(df: DataFrame): DataFrame = {
     df
       .select(
@@ -86,16 +86,16 @@ object OppTransformation {
   }
 
   /** Selects everything from a source that is available in the current
-   * SparkContext by name (i.e. a temp view, table or DataFrame). Then passes
-   * it through the parseSource transformation.
-   * @param sourceName
-   *   temp view / table / DataFrame name of the raw source
-   * @param spark
-   *   implicit [[SparkSession]]
-   */
+    * SparkContext by name (i.e. a temp view, table or DataFrame). Then passes
+    * it through the parseSource transformation.
+    * @param sourceName
+    *   temp view / table / DataFrame name of the raw source
+    * @param spark
+    *   implicit [[SparkSession]]
+    */
   def rawSource2ParsedView(
-                            sourceName: String
-                          )(implicit spark: SparkSession): DataFrame = {
+      sourceName: String
+  )(implicit spark: SparkSession): DataFrame = {
 
     spark
       .sql(s"SELECT * FROM $sourceName")
@@ -202,9 +202,9 @@ object OppTransformation {
   }
 
   /** Takes a nested DataFrame (corresponding to the opp_base table) and
-   * transforms it into a flattened DataFrame representing the
-   * opp_measurement_series table.
-   */
+    * transforms it into a flattened DataFrame representing the
+    * opp_measurement_series table.
+    */
   def nested2MeasurementSeries(nestedDF: DataFrame): DataFrame = {
 
     nestedDF
@@ -236,12 +236,12 @@ object OppTransformation {
   }
 
   /** Takes a nested DataFrame (corresponding to the opp_base table) and
-   * transforms it into a flattened DataFrame representing the
-   * opp_process_values table.
-   *
-   * Ensures process_value_double is nullable to match expected schema and
-   * properly includes tailFields in both numerical and string DataFrames
-   */
+    * transforms it into a flattened DataFrame representing the
+    * opp_process_values table.
+    *
+    * Ensures process_value_double is nullable to match expected schema and
+    * properly includes tailFields in both numerical and string DataFrames
+    */
   def nested2ProcessValues(nestedDF: DataFrame): DataFrame = {
     val numericalDF = nestedDF
       .withColumn("pv", explode(col("process_values_array")))
@@ -304,16 +304,17 @@ object OppTransformation {
   }
 
   /** Takes a nested DataFrame (corresponding to the opp_base table, i.e. the
-   * output of parsedSource2Nested) and transforms it into the curvedata
-   * table shape: one row per measurement ("subset"), with the x-axis series
-   * and up to maxYSeries y-axis series zipped into a `curve` array of points.
-   *
-   * Unlike nested2MeasurementSeries, this reads directly off nestedDF rather
-   * than off the flattened opp_measurement_series table, because curvedata
-   * needs several columns (kafka_offset, kafka_partition, _domain_request_type,
-   * _domain_request_version, content_custom_extension) that
-   * nested2MeasurementSeries does not carry through into baseFields/tailFields.
-   */
+    * output of parsedSource2Nested) and transforms it into the curvedata table
+    * shape: one row per measurement ("subset"), with the x-axis series and up
+    * to maxYSeries y-axis series zipped into a `curve` array of points.
+    *
+    * Unlike nested2MeasurementSeries, this reads directly off nestedDF rather
+    * than off the flattened opp_measurement_series table, because curvedata
+    * needs several columns (kafka_offset, kafka_partition,
+    * _domain_request_type, _domain_request_version, content_custom_extension)
+    * that nested2MeasurementSeries does not carry through into
+    * baseFields/tailFields.
+    */
   def nested2Curvedata(nestedDF: DataFrame): DataFrame = {
 
     // Fields that identify a single measurement ("subset"). One curvedata
@@ -346,7 +347,9 @@ object OppTransformation {
             col("m.name").alias("measurement_name"),
             col("m.phaseId").alias("measurement_phase_id"),
             col("m.result").alias("measurement_result"),
-            col("m.timestamp").try_cast("timestamp").alias("measurement_timestamp"),
+            col("m.timestamp")
+              .try_cast("timestamp")
+              .alias("measurement_timestamp"),
             col("m.duration").alias("measurement_duration"),
             col("m.period").alias("measurement_period"),
             col("m.processType").alias("measurement_process_type"),
@@ -379,8 +382,12 @@ object OppTransformation {
       first(col("content_custom_extension")).alias("content_custom_extension"),
       first(col("kafka_offset")).alias("kafka_offset"),
       first(col("kafka_partition")).alias("kafka_partition"),
-      first(col("pipeline_processed_timestamp")).alias("pipeline_processed_timestamp"),
-      first(when(col("series_is_x_axis") === true, seriesStruct), ignoreNulls = true)
+      first(col("pipeline_processed_timestamp"))
+        .alias("pipeline_processed_timestamp"),
+      first(
+        when(col("series_is_x_axis") === true, seriesStruct),
+        ignoreNulls = true
+      )
         .alias("x_s"),
       collect_list(when(col("series_is_x_axis") === false, seriesStruct))
         .alias("y_s")
@@ -393,14 +400,18 @@ object OppTransformation {
       // dropped here rather than just being silently unreferenced later
       .withColumn("y_s", slice(col("y_s"), 1, maxYSeries))
 
-    val yNameUnitExprs = (1 to maxYSeries).map { y =>
-      s"""IF(SIZE(y_s) > ${y - 1}, y_s[${y - 1}].name, CAST(NULL AS STRING)) AS y${y}_name,
+    val yNameUnitExprs = (1 to maxYSeries)
+      .map { y =>
+        s"""IF(SIZE(y_s) > ${y - 1}, y_s[${y - 1}].name, CAST(NULL AS STRING)) AS y${y}_name,
          |            IF(SIZE(y_s) > ${y - 1}, y_s[${y - 1}].unit, CAST(NULL AS STRING)) AS y${y}_unit""".stripMargin
-    }.mkString(",\n            ")
+      }
+      .mkString(",\n            ")
 
-    val yValueExprs = (1 to maxYSeries).map { y =>
-      s"IF(SIZE(y_s) > ${y - 1}, y_s[${y - 1}].values[idx], CAST(NULL AS DOUBLE)) AS y${y}"
-    }.mkString(",\n                ")
+    val yValueExprs = (1 to maxYSeries)
+      .map { y =>
+        s"IF(SIZE(y_s) > ${y - 1}, y_s[${y - 1}].values[idx], CAST(NULL AS DOUBLE)) AS y${y}"
+      }
+      .mkString(",\n                ")
 
     grouped.selectExpr(
       "_domain_request_type                                                     AS message_name",
