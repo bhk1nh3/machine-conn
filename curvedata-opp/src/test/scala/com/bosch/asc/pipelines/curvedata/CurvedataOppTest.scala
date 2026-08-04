@@ -6,7 +6,7 @@
  * http://bios.intranet.bosch.com/bioslv4.txt
  */
 
-/*package com.bosch.asc.pipelines.curvedata
+package com.bosch.asc.pipelines.curvedata
 
 import com.bosch.asc.vasapi.testing.{VasapiSparkSessionHelper, VasapiValidator}
 import com.bosch.asc.map.utils.MapUdf
@@ -225,7 +225,7 @@ class CurvedataOppTest
     }
   }
 
-  ("the final view for opp_base" should "match with its create table statement") in {
+  /* ("the final view for opp_base" should "match with its create table statement") in {
     new SimpleFixture {
       val tableDF: DataFrame = spark.sql("SELECT * FROM db.opp_base")
       tableDF.show(false)
@@ -303,7 +303,7 @@ class CurvedataOppTest
       }
     }
   }
-
+   */
   "extract and log SPLIT values from opp_base source_custom_extension['ccsFileName']" should "show correct dmc, pam, testType, extension" in {
     new SimpleFixture {
 //      import org.apache.spark.sql.functions._
@@ -376,4 +376,3 @@ class CurvedataOppTest
   ): Boolean =
     f1.name == f2.name && f1.dataType == f2.dataType
 }
-*/
