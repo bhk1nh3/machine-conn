@@ -13,8 +13,7 @@
 The following sections show a high-level design of the Machine Connectivity pipeline and how it evolved over time.
 Not every version introduced architectural changes, so only selected versions are depicted here.
 
-## Detailed Design
-
+# Detailed Design
 ## Version 2.0 – Flow + MAP
 
 With this version pipeline was migrated to MAP with Confluent Cloud Kafka and Delta tables on Azure
@@ -46,6 +45,15 @@ In hadoop, individual process/machine data was processed as depicted below( sepa
 
 ---
 
+# EPIC Details
+
+| EPIC Type          | EPIC Link                                                 |
+|--------------------|-----------------------------------------------------------|
+| Migration to cloud | https://rb-tracker.bosch.com/tracker01/browse/PJASC-14595 | 
+| Pipeline on MAP    | https://rb-tracker.bosch.com/tracker01/browse/PJASC-15701 |
+
+---
+
 # Design Documents
 This section contains design documents that provide detailed insights into the architecture, design decisions, and implementation strategies for the pipeline.
 These documents are intended to guide developers and stakeholders in understanding the rationale behind the design choices and how they contribute to the overall functionality and performance of the converters.
@@ -56,11 +64,3 @@ These documents are intended to guide developers and stakeholders in understandi
 @@@
 
 @@toc { depth=1 }
-
-# EPIC's
-
-| EPIC Type          | EPIC Link                                                 |
-|--------------------|-----------------------------------------------------------|
-| Migration to cloud | https://rb-tracker.bosch.com/tracker01/browse/PJASC-14595 | 
-| Pipeline on MAP    | https://rb-tracker.bosch.com/tracker01/browse/PJASC-15701 |
-
