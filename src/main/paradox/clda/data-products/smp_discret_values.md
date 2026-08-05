@@ -1,9 +1,8 @@
-# smp discrete values
-To Be Added
+# SMP Discrete Values
+
 # Requirements
 
 
 
 
 
-# Logical Design

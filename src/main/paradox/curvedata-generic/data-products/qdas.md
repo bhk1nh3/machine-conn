@@ -1,4 +1,5 @@
-# QDAS
+# Q-DAS
+
 Q-DAS GmbH is a company providing several solutions for SW based technical statistics. It is widely used within Bosch for various applications such as general statistics, machine capability calculations (cmk/ cpk values), SPC measurement and tracking (Statistical process control) or measurement equipment capability calculations.
 
 All calculation backgrounds such as statistically allowed distribution models etc. are centrally defined in collaboration with the central quality departments and pre-defined and pre-selected for all RB users.

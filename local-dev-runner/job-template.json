@@ -1,0 +1,52 @@
+{
+  "name": "MACHINE_CONN_Pipeline_16866",
+  "tags": {
+    "bundle_target": "development",
+    "pipeline_type": "local-dev-publish",
+    "github_actor": "nap1nh3",
+    "pipeline_name": "machine-collective-pipeline"
+  },
+  "job_clusters": [
+    {
+      "job_cluster_key": "local_dev_cluster",
+      "new_cluster": {
+        "spark_version": "16.4.x-scala2.13",
+        "node_type_id": "Standard_D4d_v4",
+        "is_single_node": true,
+        "num_workers": 0,
+        "azure_attributes": {
+          "availability": "ON_DEMAND_AZURE"
+        },
+        "runtime_engine": "STANDARD",
+        "enable_elastic_disk": true,
+        "kind": "CLASSIC_PREVIEW",
+        "data_security_mode": "DATA_SECURITY_MODE_DEDICATED",
+        "single_user_name": "nap1nh3@bosch.com",
+        "spark_env_vars": {
+          "DATABRICKS_CATALOG_NAME": "bmlpdp_x_me_emea_d",
+          "DATABRICKS_BUNDLE_NAME": "machine-collective-pipeline",
+          "DATABRICKS_BUNDLE_SUFFIX": "_16866",
+          "DATABRICKS_GROUP_PREFIX": "IdM2BCD_bmlpdp_me_emea_d_",
+          "DATABRICKS_PIPELINE_NAME": "machine-collective-pipeline"
+        }
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "task_key": "curvedata-pipeline-streams",
+      "job_cluster_key": "local_dev_cluster",
+      "spark_jar_task": {
+        "main_class_name": "com.bosch.asc.pipelines.curvedata.CurvedataOPP",
+        "parameters": [
+          "map-curvedata-opp/process.tables.application.conf"
+        ]
+      },
+      "libraries": [
+        {
+          "jar": "/Volumes/bmlpdp_x_me_emea_d/x_ppl/local-dev-testing/machine-conn-pipelines_2.13-2.12.1-SNAPSHOT-assembly.jar"
+        }
+      ]
+    }
+  ]
+}

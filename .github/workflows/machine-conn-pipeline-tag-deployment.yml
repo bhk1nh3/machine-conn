@@ -19,7 +19,7 @@ on:
 jobs:
   call-sbt-common-build:
     name: 'Call SBT common build (tag)'
-    uses: bios-asc/de-shared-workflows/.github/workflows/sbt-common-build.yml@v0.4.7
+    uses: bios-asc/de-shared-workflows/.github/workflows/sbt-common-build.yml@v0.5.7
     with:
       publish_snapshot: 'false'
       skip_release: true

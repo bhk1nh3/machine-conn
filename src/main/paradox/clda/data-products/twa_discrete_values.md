@@ -1,5 +1,4 @@
-# twa discrete values
-To Be Added
+# TWA Discrete Values
 
 # Requirements
 
@@ -7,4 +6,3 @@ To Be Added
 
 
 
-# Logical Design

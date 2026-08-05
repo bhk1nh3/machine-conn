@@ -1,9 +1,7 @@
-# plc energy data
-To Be Added
+# PLC Energy Data
+
 # Requirements
 
 
 
 
-
-# Logical Design

@@ -57,14 +57,32 @@ jobs:
   call-sbt-common-build:
     name: "Call SBT common build, test and publish"
     # Calling the required workflow
-    uses: bios-asc/de-shared-workflows/.github/workflows/sbt-common-build.yml@v0.4.7
+    uses: bios-asc/de-shared-workflows/.github/workflows/sbt-common-build.yml@v0.5.7
     with:
       publish_snapshot: "true"
       skip_release: ${{ github.event.action == 'closed' }}
+      upload_coverage_report: true #TODO: enable once coverage report is generated
+      build_vulnerability_report: true
     # Sets permissions for the workflow
     permissions:
       contents: write
     # Inheriting secrets from the referred repository
+    secrets: inherit
+
+  # This job generates documentation and publishes it to the MSD Docs Server.
+  # Server routing is automatic (main → Production, develop → Development).
+  call-publish-docs:
+    name: 'Generate and publish docs to MSD Docs Server'
+    if: ${{ github.event.action != 'closed' }}
+    needs: call-sbt-common-build
+    # Calling out the required workflow file
+    uses: bios-asc/de-shared-workflows/.github/workflows/sbt-publish-docs.yml@v0.5.7
+    permissions:
+      contents: read
+    with:
+      project_name: machine-conn-pipelines
+      version: ${{ needs.call-sbt-common-build.outputs.image_tag }}
+      publish_docs_on_feature_branch: true   #TODO: uncomment to also publish from feature/bugfix branches
     secrets: inherit
 
   # This job calls the docs and GitHub pages publishing and release process
@@ -75,7 +93,7 @@ jobs:
     # Defining it depends on another workflow
     needs: call-sbt-common-build
     # Calling out the required workflow file
-    uses: bios-asc/de-shared-workflows/.github/workflows/sbt-gh-pages.yml@v0.4.7
+    uses: bios-asc/de-shared-workflows/.github/workflows/sbt-gh-pages.yml@v0.5.7
     # Sets permissions for the workflow
     permissions:
       actions: write
