@@ -1,7 +1,3 @@
-@@@ index
-* [Data Products](data-products/index.md)
-@@@
-
 ## Curvedata OPP
 
 CurveData OPP is a data structure that attempts to standardize machine connectivity data into a standard format named [Open Production Protocol](https://github.boschdevcloud.com/NexeedFoundation/OpenProductionProtocol/tree/master/src/v1.0/content/product-quality/process-result)
@@ -431,3 +427,7 @@ It uses the [vasapi library](https://github.boschdevcloud.com/bios-asc/vasapi) t
 ## Future Improvements
 
 * data type vs unit → shouldn't we rather introduce data type fields and keep unit null if not available? Now, we're mixing unit and data type in the same col
+
+@@@ index
+* [Data Products](data-products/index.md)
+@@@
