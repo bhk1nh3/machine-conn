@@ -8,41 +8,44 @@
 
 -->
 
-# User Documentation for MAP
+# User Documentation
 
 ## Data Access
 
-This chapter helps users find, understand, and use data provided by this pipeline.
-You can find generic information on required IdM roles for MAP [here](https://pages.github.boschdevcloud.com/TPE7RT/map_tutorial/index.html).
+This chapter helps users find, understand and use data provided by this pipeline.
+You can find generic information related to MAP [here](https://pages.github.boschdevcloud.com/TPE7RT/map_tutorial/index.html).
 
 ---
 
+
 ## Rollout Status
 
-**Legend:**
+Legend:
 
 - ✓ – done
 - ★ – planned
 - ✖ – not planned
 - – – not applicable (e.g. value stream does not exist)
 
-**Rollout overview:**
+Rollout overview:
 
-| MAP‑Databricks    | Plant | Status | Available since version |
-|-------------------|-------|--------|------------------------|
-| dbw-me-bmlp-d4s-p | RtP2  | ✓      | v2.0.0                 |
-| dbw-me-bmlp-d4s-p | BrgP  | ✓      | v2.0.0                 |
-| dbw-me-bmlp-d4s-p | SzP   | ✓      | v2.0.0                 |
-| dbw-me-bmlp-d4s-p | AnP   | ✓      | v2.0.0                 |
-| dbw-me-bmlp-d4s-p | HtvP  | ✓      | v2.0.0                 |
-| dbw-me-bmlp-d4s-p | CeaP  | ✓      | v2.0.0                 |
-| dbw-me-bmlp-d4s-p | SzhP1 | ✓      | v2.0.0                 |
-| dbw-me-bmlp-d4s-p | Nh3P  | ✓      | v2.0.0                 |
-| dbw-me-bmlp-d4s-p | MdP   | ✖      |                        |
-| dbw-me-bmlp-d4s-p | CljP  | ✖      |                        |
-| dbw-me-bmlp-d4s-p | JuP1  | ✓      | v2.0.0                 |
-| dbw-me-bmlp-d4s-p | PgP   | ✓      | v2.0.0                 |
-| dbw-me-bmlp-d4s-p | WuJ   | ✖      |                        |
+| Plant  | Status | Available since version |
+|--------|--------|------------------------|
+| RtP2   | ✓      | v2.0.0                 |
+| BrgP   | ✓      | v2.0.0                 |
+| SzP    | ✓      | v2.0.0                 |
+| AnP    | ✓      | v2.0.0                 |
+| HtvP   | ✓      | v2.0.0                 |
+| CeaP   | ✓      | v2.0.0                 |
+| SzhP1  | ✓      | v2.0.0                 |
+| Nh3P   | ✓      | v2.0.0                 |
+| MdP    | ✖      |                        |
+| CljP   | ✖      |                        |
+| JuP1   | ✓      | v2.0.0                 |
+| PgP    | ✓      | v2.0.0                 |
+| WuJ    | ✖      |                        |
+
+---
 
 **Pipeline/Data Product wise Rollout Overview:**
 
@@ -78,9 +81,17 @@ In this section, an entity‑relationship-like model should be given, showing ho
 
 The tables below are created and optimized for analytical purposes.
 
+> Example
+>
+> select * from bmlpdp_x_me_emea_p.x_machine_harmonization.opp_base where sap_plant_id='plant_id' and process_prefix='process_prefix'
+
 ---
 
 ## Available Delta Tables / Views
+
+The following views are available for users interested in MWS data.
+
+
 
 | Pipeline/Source                    | Catalog/Database                              | Table/View (Live)                     | Historic Data                             | End User Access | Comment                                                                                  |
 |------------------------------------|-----------------------------------------------|---------------------------------------|--------------------------------------------|----------------|------------------------------------------------------------------------------------------|
@@ -137,9 +148,3 @@ The tables below are created and optimized for analytical purposes.
 
 
 ---
-
-## Contacts Us
-
-- **Operations:** [Shanjeev Rajendran (ME/MSD-DA2-IN)](mailto:rajendran.shanjeev@in.bosch.com)
-- **New requirements & enhancements:** [Durgappa Naik Poornima (ME/MSD-DA2-IN)](mailto:PoornimaDurgappa.Naik@in.bosch.com)
-- **Overall product ownership:** [Kreitschmann Andreas (ME/MSD-DA1-IN)](mailto:andreas.kreitschmann@de.bosch.com), [Kumar Rahul (ME/MSD-DA2-IN)](mailto:rahul.kumar2@in.bosch.com)

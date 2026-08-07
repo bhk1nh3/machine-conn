@@ -9,7 +9,7 @@
 -->
 # Requirements
 
-This page summarizes the functional and non-functional requirements for the Machine Connectivity pipeline across versions.
+This page summarizes the functional and non-functional requirements for the MWS pipeline across versions.
 
 ---
 
@@ -24,7 +24,7 @@ The requirements are grouped by release version. For each version you will find:
 
 ---
 
-## Generic Requirements
+## Requirements Table
 
 | Version | Type           | Title                                          | Description                                                                                                                                                                                     | References                                                                      |
 |---------|----------------|------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------|

@@ -1,4 +1,9 @@
-# servopomess
+# ServoPromess
+
+Press-in processes with electrical servopresses are used in many AE products.
+The detailed process data with xy-curves (e.g. force over distance), sensor data and information about the program steps provide valuable information for the process engineers for optimization of parameters, IDC reduction and anomaly detection.
+
+If data is made available in the analytical platform , many usecases for data analytics and data science can be based on this standardized data.
 
 # Requirements
 | Version | Type | Title | Description | References |

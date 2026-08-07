@@ -9,3 +9,9 @@
 
 # Data Products
 
+This page provides more details of the sub-products related to the CLDA project.
+Each sub-product is described in a separate page.
+
+> Note: The data pipelines grouped under CLDA is under migration to OPP architecture - https://rb-tracker.bosch.com/tracker01/browse/PJASC-15398
+
+

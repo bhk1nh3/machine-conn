@@ -1,5 +1,4 @@
-# Atlas copco
-
+# Atlas Copco
 
 # Requirements
 
