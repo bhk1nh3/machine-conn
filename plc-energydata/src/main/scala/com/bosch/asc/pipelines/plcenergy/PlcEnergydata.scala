@@ -6,7 +6,7 @@
  * http://bios.intranet.bosch.com/bioslv4.txt
  */
 
-package com.bosch.asc.pipelines.clda
+package com.bosch.asc.pipelines.plcenergy
 
 import com.bosch.asc.pipelines.machineconn.BasePipeline
 
