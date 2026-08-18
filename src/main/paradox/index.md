@@ -102,11 +102,11 @@ The pipelines where in machine data from ME(Mobility Electronics) plants is forw
 
 ## Pipeline Responsible
 
-| Role                        | Name                                                                                                                                                              |
-|-----------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **Product Owner**           | TBD                                                                                                                                                               |
-| **Technical Product Owner** | [Durgappa Naik Poornima (ME/MSD-DA2-IN)](mailto:poornimadurgappa.naik@in.bosch.com)|
-| **Contributors**            | [Mansoor Beig Muskan](mailto:MansoorBeig.Muskan@in.bosch.com)|
-| **Pipeline Architect**      | [Kreitschmann Andreas (ME/MSD-DA1-IN)](mailto:andreas.kreitschmann@de.bosch.com)       |
-| **Operations Responsible**  | [Shanjeev Rajendran (ME/MSD-DA2-IN)](mailto:rajendran.shanjeev@in.bosch.com)                                                                                      |
-| **ME Global Pipeline**      | Yes                                                                                                                                                               |
+| Role                        | Name                                                                                |
+|-----------------------------|-------------------------------------------------------------------------------------|
+| **Product Owner**           | TBD                                                                                 |
+| **Technical Product Owner** | [Durgappa Naik Poornima (ME/MSD-DA2-IN)](mailto:poornimadurgappa.naik@in.bosch.com) |
+| **Contributors**            | [Mansoor Beig Muskan](mailto:MansoorBeig.Muskan@in.bosch.com)                       |
+| **Pipeline Architect**      | [Kreitschmann Andreas (ME/MSD-DA1-IN)](mailto:andreas.kreitschmann@de.bosch.com)    |
+| **Operations Responsible**  | [Shanjeev Rajendran (ME/MSD-DA2-IN)](mailto:rajendran.shanjeev@in.bosch.com)        |
+| **ME Global Pipeline**      | Yes                                                                                 |

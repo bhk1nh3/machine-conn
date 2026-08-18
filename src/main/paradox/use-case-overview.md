@@ -10,6 +10,6 @@
 
 # Usecase Overview
 
- Usecase                                          | Description                                                                                                  |
+| Usecase                                          | Description                                                                                                  |
 |--------------------------------------------------|--------------------------------------------------------------------------------------------------------------|
 | Machine data availability in analytical platform | The data availability in required format supports in deriving process improvement topics related to machine. |
