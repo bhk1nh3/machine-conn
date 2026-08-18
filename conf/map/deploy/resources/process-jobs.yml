@@ -120,7 +120,7 @@ resources:
           libraries:
             - jar: ../artifacts/machine-conn-pipelines*-assembly.jar
           spark_jar_task:
-            main_class_name: com.bosch.asc.pipelines.clda.PlcEnergydata
+            main_class_name: com.bosch.asc.pipelines.plcenergy.PlcEnergydata
             parameters: ["map-plc-energydata/process.tables.application.conf"]
           job_cluster_key: dbw-jc-dbr-17-3lts-xs
           timeout_seconds: ${var.databricks_task_timeout}

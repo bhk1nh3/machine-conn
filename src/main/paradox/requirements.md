@@ -40,4 +40,5 @@ The requirements are grouped by release version. For each version you will find:
 * [CurveData Generic](curvedata-generic/index.md)
 * [CurveData OPP](curvedata-opp/index.md)
 * [CLDA](clda/index.md)
+* [PLC-EnergyData](plc-energydata/index.md)
 @@@

@@ -47,7 +47,7 @@ lazy val core = (project in file("."))
     chatbotEnabled := false,
     chatbotSearchIndexUrl := "https://me-flow-msd-docs.rng-d05.rb-dcs.bosch.com/docs/machine-conn-pipelines/latest/index.html",
     projectRepositoryUrl := "https://github.boschdevcloud.com/bios-asc/machine-conn-pipelines/",
-    paradoxRootFiles := List("index.html","code-coverage-results.html")
+    paradoxRootFiles := List("index.html")
   )
   .enablePlugins(
     CustomArtifactUrl
