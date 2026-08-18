@@ -89,9 +89,7 @@ The tables below are created and optimized for analytical purposes.
 
 ## Available Delta Tables / Views
 
-The following views are available for users interested in MWS data.
-
-
+The following views are available for users interested in machine connectivity data.
 
 | Pipeline/Source                    | Catalog/Database                              | Table/View (Live)                    | Historic Data                                | End User Access | Comment                                                                                  |
 |------------------------------------|-----------------------------------------------|--------------------------------------|----------------------------------------------|-----------------|------------------------------------------------------------------------------------------|

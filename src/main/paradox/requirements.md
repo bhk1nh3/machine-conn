@@ -9,7 +9,7 @@
 -->
 # Requirements
 
-This page summarizes the functional and non-functional requirements for the MWS pipeline across versions.
+This page summarizes the functional and non-functional requirements for the machine connectivity pipeline across versions.
 
 ---
 
