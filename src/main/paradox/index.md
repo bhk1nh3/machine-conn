@@ -47,7 +47,28 @@ The pipelines where in machine data from ME(Mobility Electronics) plants is forw
   </div>
 </div>
 
-### Explore the Documentation
+## Pipeline Modules
+
+<div class="bottom-cards">
+  <div class="wide-card">
+    <h3> Curvedata Generic</h3>
+    <p><a href="curvedata-generic/index.html"><strong>View Overview</strong></a></p>
+  </div>
+  <div class="wide-card">
+    <h3> Curvedata OPP</h3>
+    <p><a href="curvedata-opp/index.html"><strong>View Overview</strong></a></p>
+  </div>
+  <div class="wide-card">
+    <h3> CLDA</h3>
+    <p><a href="clda/index.html"><strong>View Overview</strong></a></p>
+  </div>
+  <div class="wide-card">
+    <h3> PLC Energydata</h3>
+    <p><a href="plc-energydata/index.html"><strong>View Overview</strong></a></p>
+  </div>
+</div>
+
+### Quick Navigation
 
 <div class="callout tip">
   <div class="callout-title">Quick Start</div>
@@ -61,6 +82,8 @@ The pipelines where in machine data from ME(Mobility Electronics) plants is forw
       <li><a href="user-documentation.html">User documentation</a></li>
       <li><a href="user-documentation.html#data-access">Data Access</a></li>
       <li><a href="user-documentation.html#rollout-status">Rollout status</a></li>
+      <li><a href="testing-strategy.html">Testing Strategy</a></li>
+      <li><a href="releases.html">Releases & Changelog</a></li>
     </ul>
   </div>
   <div class="wide-card">
@@ -69,6 +92,8 @@ The pipelines where in machine data from ME(Mobility Electronics) plants is forw
       <li><a href="scaladoc-index.html">API documentation</a></li>
       <li><a href="architecture.html">Architecture Guide</a></li>
       <li><a href="https://pages.github.boschdevcloud.com/bios-asc/flow-connectors/machine-process-converters/opp/index.html" target="_blank" rel="noopener noreferrer">OPP Converter</a></li>
+      <li><a href="operations.html">Operational Guides</a></li>
+      <li><a href="developer-reference.html">Developer Reference</a></li>
     </ul>
   </div>
 </div>
@@ -77,11 +102,11 @@ The pipelines where in machine data from ME(Mobility Electronics) plants is forw
 
 ## Pipeline Responsible
 
-| Role                        | Name                                                                                                                                                              |
-|-----------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **Product Owner**           | TBD                                                                                                                                                               |
-| **Technical Product Owner** | [Durgappa Naik Poornima (ME/MSD-DA2-IN)](mailto:poornimadurgappa.naik@in.bosch.com)|
-| **Contributors**            | [Mansoor Beig Muskan](mailto:MansoorBeig.Muskan@in.bosch.com)|
-| **Pipeline Architect**      | [Kreitschmann Andreas (ME/MSD-DA1-IN)](mailto:andreas.kreitschmann@de.bosch.com)       |
-| **Operations Responsible**  | [Shanjeev Rajendran (ME/MSD-DA2-IN)](mailto:rajendran.shanjeev@in.bosch.com)                                                                                      |
-| **ME Global Pipeline**      | Yes                                                                                                                                                               |
+| Role                        | Name                                                                                |
+|-----------------------------|-------------------------------------------------------------------------------------|
+| **Product Owner**           | TBD                                                                                 |
+| **Technical Product Owner** | [Durgappa Naik Poornima (ME/MSD-DA2-IN)](mailto:poornimadurgappa.naik@in.bosch.com) |
+| **Contributors**            | [Mansoor Beig Muskan](mailto:MansoorBeig.Muskan@in.bosch.com)                       |
+| **Pipeline Architect**      | [Kreitschmann Andreas (ME/MSD-DA1-IN)](mailto:andreas.kreitschmann@de.bosch.com)    |
+| **Operations Responsible**  | [Shanjeev Rajendran (ME/MSD-DA2-IN)](mailto:rajendran.shanjeev@in.bosch.com)        |
+| **ME Global Pipeline**      | Yes                                                                                 |
