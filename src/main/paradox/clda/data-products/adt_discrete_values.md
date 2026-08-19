@@ -1,9 +1,6 @@
-# adt_discrete_values
-To Be Added
+# ADT Discrete Values
+
 # Requirements
 
 
 
-
-
-# Logical Design

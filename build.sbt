@@ -8,8 +8,8 @@
 
 import Settings.pipelineSettings
 import Packaging.packageSettings
-import CustomParadoxSettings.paradoxSettings
 import Settings.*
+import com.bosch.asc.chatbot.config.ChatbotPosition
 
 lazy val buildSettings = Seq(
   organization := "com.bosch.asc.pipelines",
@@ -19,6 +19,7 @@ lazy val buildSettings = Seq(
 )
 
 enablePlugins(
+  ChatbotPlugin,
   ParadoxPlugin,
   SitePreviewPlugin,
   ParadoxSitePlugin,
@@ -26,7 +27,7 @@ enablePlugins(
   ScoverageSbtPlugin,
   ParadoxMaterialThemePlugin,
   ScalafixPlugin,
-  CustomTasks
+  CustomArtifactUrl
 )
 
 lazy val core = (project in file("."))
@@ -36,11 +37,20 @@ lazy val core = (project in file("."))
     addArtifact(assembly / artifact, assembly),
     buildSettings,
     pipelineSettings,
-    paradoxSettings,
-    packageSettings
+    packageSettings,
+    chatbotName := "Machine Connectivity Pipeline Assistant",
+    chatbotDescription := "Ask me anything about MAP Pipeline.",
+    chatbotApiEndpoint := "http://localhost:5050/chat",
+    chatbotPrimaryColor := "#005691",
+    chatbotPosition := ChatbotPosition.BottomRight,
+    chatbotPlaceholder := "Type your question...",
+    chatbotEnabled := false,
+    chatbotSearchIndexUrl := "https://me-flow-msd-docs.rng-d05.rb-dcs.bosch.com/docs/machine-conn-pipelines/latest/index.html",
+    projectRepositoryUrl := "https://github.boschdevcloud.com/bios-asc/machine-conn-pipelines/",
+    paradoxRootFiles := List("index.html","code-coverage-results.html")
   )
   .enablePlugins(
-    CustomTasks
+    CustomArtifactUrl
   )
   .dependsOn(
     basePipeline
@@ -111,11 +121,11 @@ lazy val environmentCabinet = (project in file("clda/environment_cabinet"))
     basePipeline
   )
 
-lazy val plcEnergydata = (project in file("clda/plc_energydata"))
+lazy val plcEnergydata = (project in file("plc-energydata"))
   .settings(
     name := "plc-energydata-pipeline",
     publishArtifact := false,
-    assembly / mainClass := Some(s"$organization.clda.PlcEnergydata"),
+    assembly / mainClass := Some(s"$organization.plcenergy.PlcEnergydata"),
     buildSettings,
     pipelineSettings,
     packageSettings
@@ -217,4 +227,3 @@ lazy val radar = (project in file("radar"))
   .dependsOn(
     basePipeline
   )
-

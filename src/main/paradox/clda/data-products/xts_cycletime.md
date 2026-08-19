@@ -1,9 +1,8 @@
-# xts cycletime
-To Be Added
+# XTS Cycletime
+
 # Requirements
 
 
 
 
 
-# Logical Design

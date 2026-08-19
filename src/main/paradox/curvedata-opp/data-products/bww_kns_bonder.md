@@ -15,18 +15,19 @@
 
 
 
+
 # Logical Design
 
 ### (0)  Machine Configuration
 
 Source machine:
 
-| Name                         | value                                                                                          |
-|------------------------------|------------------------------------------------------------------------------------------------|
+| Name                         | value                                                                                                                                                                                                                                                                                                                        |
+|------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Data source mes location     | 154.60.179 (PM5 spacer-bonding)<br>154.91.181 (PM5 aluminium-bonding I)<br>154.93.181 (PM5 aluminium-bonding II)<br>154.101.187 (PM5 copper-bonding I)<br>154.103.187 (PM5 copper-bonding II)<br>154.105.187 (PM5 copper-bonding III)<br>166.520.181 (PM6 aluminium-bonding I)<br>166.530.181 (PM6 aluminium-bonding II)<br> |
-| Data source machine supplier | KnS                                                                                            |
-| Data source type             | .CSV (processed by machine application)                                                        |
-| Process prefix               | bww  <br/>                                                                                     |
+| Data source machine supplier | KnS                                                                                                                                                                                                                                                                                                                          |
+| Data source type             | .CSV (processed by machine application)                                                                                                                                                                                                                                                                                      |
+| Process prefix               | bww  <br/>                                                                                                                                                                                                                                                                                                                   |
 
 
 
