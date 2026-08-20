@@ -166,11 +166,18 @@ bios-asc/machine-conn-pipelines/
       <ul>
         <li><a href="clda/data-products/adt_discrete_values.html" class="page">ADT Discrete Values</a></li>
         <li><a href="clda/data-products/environment_cabinet.html" class="page">Environment Cabinet</a></li>
-        <li><a href="clda/data-products/plc_energy_data.html" class="page">PLC Energy Data</a></li>
         <li><a href="clda/data-products/smp_discret_values.html" class="page">SMP Discrete Values</a></li>
         <li><a href="clda/data-products/twa_discrete_values.html" class="page">TWA Discrete Values</a></li>
         <li><a href="clda/data-products/xts_cycletime.html" class="page">XTS Cycletime</a></li>
       </ul></li>
+    </ul></li>
+    <li><a href="plc-energydata/index.html" class="page">PLC Energydata Pipeline</a>
+    <ul>
+      <li><a href="plc-energydata/user-documentation.html" class="page">User Documentation</a></li>
+      <li><a href="plc-energydata/use-case-overview.html" class="page">Usecase Overview</a></li>
+      <li><a href="plc-energydata/requirements.html" class="page">Requirements</a></li>
+      <li><a href="plc-energydata/architecture.html" class="page">Design and Architecture</a></li>
+      <li><a href="plc-energydata/customer-reviews.html" class="page">Customer Feedback</a></li>
     </ul></li>
   </ul></li>
   <li><a href="architecture.html" class="page">Design and Architecture</a>
@@ -189,7 +196,10 @@ bios-asc/machine-conn-pipelines/
 <ul>
   <li><a href="index.html#machine-connectivity-pipeline" class="header">Machine Connectivity pipeline</a>
   <ul>
-    <li><a href="index.html#explore-the-documentation" class="header">Explore the Documentation</a></li>
+    <li><a href="index.html#pipeline-modules" class="header">Pipeline Modules</a>
+    <ul>
+      <li><a href="index.html#quick-navigation" class="header">Quick Navigation</a></li>
+    </ul></li>
     <li><a href="index.html#pipeline-responsible" class="header">Pipeline Responsible</a></li>
   </ul></li>
 </ul>
@@ -199,7 +209,7 @@ bios-asc/machine-conn-pipelines/
 <ul style="display: none">
 <li class="md-nav__item md-version" id="project.version">
 <label class="md-nav__link" for="__version">
-<i class="md-icon" title="Version">label_outline</i> 2.19.0*
+<i class="md-icon" title="Version">label_outline</i> 2.20.0*
 </label>
 </li>
 </ul>
@@ -214,7 +224,10 @@ bios-asc/machine-conn-pipelines/
 <ul>
   <li><a href="index.html#machine-connectivity-pipeline" class="header">Machine Connectivity pipeline</a>
   <ul>
-    <li><a href="index.html#explore-the-documentation" class="header">Explore the Documentation</a></li>
+    <li><a href="index.html#pipeline-modules" class="header">Pipeline Modules</a>
+    <ul>
+      <li><a href="index.html#quick-navigation" class="header">Quick Navigation</a></li>
+    </ul></li>
     <li><a href="index.html#pipeline-responsible" class="header">Pipeline Responsible</a></li>
   </ul></li>
 </ul>
@@ -256,7 +269,26 @@ bios-asc/machine-conn-pipelines/
     </div>
   </div>
 </div>
-<h3><a href="#explore-the-documentation" name="explore-the-documentation" class="anchor"><span class="anchor-link"></span></a>Explore the Documentation</h3>
+<h2><a href="#pipeline-modules" name="pipeline-modules" class="anchor"><span class="anchor-link"></span></a>Pipeline Modules</h2>
+<div class="bottom-cards">
+  <div class="wide-card">
+    <h3> Curvedata Generic</h3>
+    <p><a href="curvedata-generic/index.html"><strong>View Overview</strong></a></p>
+  </div>
+  <div class="wide-card">
+    <h3> Curvedata OPP</h3>
+    <p><a href="curvedata-opp/index.html"><strong>View Overview</strong></a></p>
+  </div>
+  <div class="wide-card">
+    <h3> CLDA</h3>
+    <p><a href="clda/index.html"><strong>View Overview</strong></a></p>
+  </div>
+  <div class="wide-card">
+    <h3> PLC Energydata</h3>
+    <p><a href="plc-energydata/index.html"><strong>View Overview</strong></a></p>
+  </div>
+</div>
+<h3><a href="#quick-navigation" name="quick-navigation" class="anchor"><span class="anchor-link"></span></a>Quick Navigation</h3>
 <div class="callout tip">
   <div class="callout-title">Quick Start</div>
   <p>Use the navigation menu on the left to explore user documentation, architecture, and lifecycle guides.</p>
@@ -268,6 +300,8 @@ bios-asc/machine-conn-pipelines/
       <li><a href="user-documentation.html">User documentation</a></li>
       <li><a href="user-documentation.html#data-access">Data Access</a></li>
       <li><a href="user-documentation.html#rollout-status">Rollout status</a></li>
+      <li><a href="testing-strategy.html">Testing Strategy</a></li>
+      <li><a href="releases.html">Releases & Changelog</a></li>
     </ul>
   </div>
   <div class="wide-card">
@@ -276,6 +310,8 @@ bios-asc/machine-conn-pipelines/
       <li><a href="scaladoc-index.html">API documentation</a></li>
       <li><a href="architecture.html">Architecture Guide</a></li>
       <li><a href="https://pages.github.boschdevcloud.com/bios-asc/flow-connectors/machine-process-converters/opp/index.html" target="_blank" rel="noopener noreferrer">OPP Converter</a></li>
+      <li><a href="operations.html">Operational Guides</a></li>
+      <li><a href="developer-reference.html">Developer Reference</a></li>
     </ul>
   </div>
 </div>
@@ -295,11 +331,11 @@ bios-asc/machine-conn-pipelines/
     </tr>
     <tr>
       <td><strong>Technical Product Owner</strong> </td>
-      <td><a href="mailto:poornimadurgappa.naik@in.bosch.com">Durgappa Naik Poornima (ME/MSD-DA2-IN)</a></td>
+      <td><a href="mailto:poornimadurgappa.naik@in.bosch.com">Durgappa Naik Poornima (ME/MSD-DA2-IN)</a> </td>
     </tr>
     <tr>
       <td><strong>Contributors</strong> </td>
-      <td><a href="mailto:MansoorBeig.Muskan@in.bosch.com">Mansoor Beig Muskan</a></td>
+      <td><a href="mailto:MansoorBeig.Muskan@in.bosch.com">Mansoor Beig Muskan</a> </td>
     </tr>
     <tr>
       <td><strong>Pipeline Architect</strong> </td>
@@ -318,7 +354,7 @@ bios-asc/machine-conn-pipelines/
 </div>
 <div class="print-only">
 <span class="md-source-file md-version">
-2.19.0*
+2.20.0*
 </span>
 </div>
 </article>
