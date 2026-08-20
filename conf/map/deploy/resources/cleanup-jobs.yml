@@ -19,8 +19,10 @@ resources:
       webhook_notifications:
         on_failure:
           - id: ${var.teams_notification_channel_id}
+          - id: ${var.opsbuddy_webhook_notification_id}
         on_success:
           - id: ${var.teams_notification_channel_id}
+          - id: ${var.opsbuddy_webhook_notification_id}
       tasks:
         - task_key: Cleanup_curve_data_Generic_Pipeline_Tables
           description: Drop all related curve data pipeline tables and views.
@@ -79,8 +81,10 @@ resources:
       webhook_notifications:
         on_failure:
           - id: ${var.teams_notification_channel_id}
+          - id: ${var.opsbuddy_webhook_notification_id}
         on_success:
           - id: ${var.teams_notification_channel_id}
+          - id: ${var.opsbuddy_webhook_notification_id}
       tasks:
         - task_key: Cleanup_clda_Pipeline_Tables_EnvironmentCabinet
           description: Drop all related CLDA pipeline tables and views.

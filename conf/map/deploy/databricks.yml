@@ -42,6 +42,9 @@ variables:
   databricks_table_tuning_job_id:
     description: The identifier of the centrally provided table tuning pipeline.
     default: 387167419832438
+  opsbuddy_webhook_notification_id:
+    description: The identifier of the webhook notification for AI monitoring agent OpsBuddy
+    default: 0ad0ffaf-5060-4790-a008-4e1683d34518
   teams_notification_channel_id:
     description: The identifier of the MS Teams channel for observability specific notifications.
     default: 84b44b9c-f0e8-45bd-8cff-b015421323d0
@@ -122,6 +125,7 @@ targets:
       databricks_jobs_pause_status: PAUSED
       databricks_warehouse_id: 173a54418c14b888
       databricks_table_tuning_job_id: 689331687139295
+      opsbuddy_webhook_notification_id: 424c1ed2-f57e-4a66-9122-f5a366c142b6
       teams_notification_channel_id: d38fd3c0-65f8-48cc-b757-14f790ed287a
   # The target for quality assessment and testing purposes.
   quality-assurance:
@@ -135,6 +139,7 @@ targets:
       databricks_group_prefix: IdM2BCD_bmlpdp_me_emea_q_
       databricks_warehouse_id: 9ff5b73f5186f7b9
       databricks_table_tuning_job_id: 19085517761636
+      opsbuddy_webhook_notification_id: fcc62a32-3497-4529-9de4-7aba1eb18585
       teams_notification_channel_id: 1c60b21f-3a33-40dc-97af-1d7fc78a47f2
   # The target for production deployment.
   production:

@@ -29,8 +29,10 @@ resources:
       webhook_notifications:
         on_failure:
           - id: ${var.teams_notification_channel_id}
+          - id: ${var.opsbuddy_webhook_notification_id}
         on_success:
           - id: ${var.teams_notification_channel_id}
+          - id: ${var.opsbuddy_webhook_notification_id}
       parameters:
         - name: source_type
           default: archive
