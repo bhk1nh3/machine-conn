@@ -121,11 +121,11 @@ lazy val environmentCabinet = (project in file("clda/environment_cabinet"))
     basePipeline
   )
 
-lazy val plcEnergydata = (project in file("clda/plc_energydata"))
+lazy val plcEnergydata = (project in file("plc-energydata"))
   .settings(
     name := "plc-energydata-pipeline",
     publishArtifact := false,
-    assembly / mainClass := Some(s"$organization.clda.PlcEnergydata"),
+    assembly / mainClass := Some(s"$organization.plcenergy.PlcEnergydata"),
     buildSettings,
     pipelineSettings,
     packageSettings
@@ -227,4 +227,3 @@ lazy val radar = (project in file("radar"))
   .dependsOn(
     basePipeline
   )
-

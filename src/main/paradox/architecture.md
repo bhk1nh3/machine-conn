@@ -38,10 +38,10 @@ In hadoop, individual process/machine data was processed as depicted below( sepa
 ## Design Considerations
 ### Handling of Date & Time
 
-| Column                    | Time zone | Type      | Description                                                                       |
-|---------------------------|-----------|-----------|-----------------------------------------------------------------------------------|
-| `process_end_timestamp`   | UTC       | timestamp | Event time as received from the source system, converted to UTC in flow converters.|
-| `pipeline_processed_date` | UTC       | string    | Date derived from `current_date()`, used as partition column            |
+| Column                    | Time zone | Type      | Description                                                                         |
+|---------------------------|-----------|-----------|-------------------------------------------------------------------------------------|
+| `process_end_timestamp`   | UTC       | timestamp | Event time as received from the source system, converted to UTC in flow converters. |
+| `pipeline_processed_date` | UTC       | string    | Date derived from `current_date()`, used as partition column                        |
 
 ---
 
